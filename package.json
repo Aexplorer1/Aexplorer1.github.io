@@ -11,6 +11,7 @@
     "dev": "astro check && astro dev",
     "build": "astro check && astro build --force && pnpm apply-lqip",
     "preview": "astro preview",
+    "studio": "node scripts/studio/server.mjs",
     "astro": "astro",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -19,7 +20,7 @@
     "format-posts": "tsx scripts/format-posts.ts",
     "import-obsidian": "tsx scripts/import-obsidian-notes.ts",
     "check": "astro check",
-    "verify": "node scripts/verify-dist.mjs && node --test scripts/verify-content.mjs",
+    "verify": "node scripts/verify-dist.mjs && node --test scripts/verify-content.mjs scripts/studio/verify-inbox.mjs",
     "test": "pnpm run lint && pnpm run build && pnpm run verify"
   },
   "dependencies": {

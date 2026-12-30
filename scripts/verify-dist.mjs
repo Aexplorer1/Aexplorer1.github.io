@@ -67,7 +67,12 @@ function scanPage(file, source) {
     if (id)
       pageIds.add(id)
     const card = /\sdata-field-card\b/.test(tag) && attrs.get('aria-label')
-    for (const key of ['href', 'src', 'poster']) {
+    for (const key of [
+      'href',
+      'src',
+      'poster',
+      'data-viewer-src',
+    ]) {
       if (attrs.has(key)) {
         references.push([
           file,

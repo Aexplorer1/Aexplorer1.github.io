@@ -3,14 +3,14 @@ import type { CollectionEntry } from 'astro:content'
 import type { Language } from '@/i18n/config'
 import { getCollection, render } from 'astro:content'
 import PostDate from '@/components/PostDate.astro'
-import BackButton from '@/components/Widgets/BackButton.astro'
 import TOC from '@/components/Widgets/TOC.astro'
 import { allLocales } from '@/config'
 import { getLangFromLocale, getLangRouteParam } from '@/i18n/lang'
-import { getTagPath } from '@/i18n/path'
+import { getLocalizedPath, getTagPath } from '@/i18n/path'
 import Layout from '@/layouts/Layout.astro'
 import { checkPostSlugDuplication } from '@/utils/content'
 import { getPostDescription } from '@/utils/description'
+import { fieldForPost, isFieldPost } from '@/utils/personal-field'
 
 export async function getStaticPaths() {
   const posts: CollectionEntry<'posts'>[] = await getCollection('posts')
@@ -80,18 +80,39 @@ const currentLang = getLangFromLocale(Astro.currentLocale)
 const slug = post.data.abbrlink || post.id
 const description = getPostDescription(post, 'meta')
 const { Content, headings, remarkPluginFrontmatter } = await render(post)
+const home = getLocalizedPath('/', currentLang)
+const parentSection = fieldForPost(slug)
+const backTo = parentSection
+? getLocalizedPath(`/life/${parentSection}/`, currentLang)
+: `${home}#index`
+const yearEnd = slug === 'road-to-the-library'
+const winter = slug === 'no-one-checked'
+const playful = slug === 'stay-playful'
+const isEssay = yearEnd || winter || playful
 ---
 
 <Layout
+  backTo={backTo}
   postTitle={post.data.title}
   postDescription={description}
   postSlug={post.id}
   supportedLangs={supportedLangs}
 >
-  <article class="reading">
+  <article class="reading" data-essay={isEssay ? slug : undefined}>
     <header class="reading-heading">
-      <BackButton />
-      <h1 class="post-title">
+      <div class="post-name">
+        {yearEnd && (
+          <div class="year-inscription" aria-label="2025 岁末自述">
+            <time datetime="2025">2025</time>
+            <svg viewBox="0 0 240 46" fill="none" aria-hidden="true">
+              <path d="M5 27 C38 31 45 8 73 16 S116 40 144 28 S183 9 203 13 Q219 15 235 20" />
+              <circle cx="5" cy="27" r="3.8" />
+              <circle cx="235" cy="20" r="3.8" />
+            </svg>
+            <span>岁末自述</span>
+          </div>
+        )}
+        <h1 class="post-title">
         <span
           transition:name={`post-${slug}${currentLang
             ? `-${currentLang}`
@@ -100,12 +121,15 @@ const { Content, headings, remarkPluginFrontmatter } = await render(post)
         >
           {post.data.title}
         </span>
-      </h1>
+        </h1>
+      </div>
     </header>
     {post.data.toc && <TOC headings={headings} mathHeadings={remarkPluginFrontmatter.mathHeadings} />}
     <aside class="reading-meta" aria-label="文章信息">
       <div id="post-date">
-        <span class="meta-label">发布</span>
+        <span class="meta-label">{yearEnd
+? '写于'
+: isEssay ? '收录' : '发布'}</span>
         <div>
           <PostDate
             date={post.data.published}
@@ -129,6 +153,12 @@ const { Content, headings, remarkPluginFrontmatter } = await render(post)
     </aside>
     <div id="post-content" class="heti">
       <Content />
+      {isFieldPost(slug) && (
+        <nav class="field-return no-heti" aria-label="返回图谱或索引">
+          <a href={`${home}#field`}><span aria-hidden="true">←</span> 生活图谱</a>
+          <a href={`${home}#index`}>文章索引 <span aria-hidden="true">↗</span></a>
+        </nav>
+      )}
     </div>
   </article>
 </Layout>

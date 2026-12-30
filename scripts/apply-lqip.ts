@@ -12,7 +12,7 @@ import glob from 'fast-glob'
 import { parse } from 'node-html-parser'
 import sharp from 'sharp'
 
-const distDir = 'dist'
+const distDir = process.argv[2] || 'dist'
 const assetsDir = '.astro'
 const lqipMapPath = path.join(assetsDir, 'lqip-map.json')
 

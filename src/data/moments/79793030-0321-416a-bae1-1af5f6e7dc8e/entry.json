@@ -1,0 +1,15 @@
+{
+  "section": "cat",
+  "kind": "猫的照片",
+  "title": "和书排排坐",
+  "date": "",
+  "url": "",
+  "images": [
+    {
+      "id": "a8dd44923b8bb043ca62c6b211981180",
+      "sideways": true,
+      "alt": "横幅画面里，床头一摞书旁边坐着一只小猫"
+    }
+  ],
+  "order": 1
+}

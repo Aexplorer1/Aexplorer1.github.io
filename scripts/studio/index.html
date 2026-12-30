@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="life-session" content="STUDIO_SECRET">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="icon" href="/brand.svg">
+  <title>整理素材 · Aexplorer</title>
+  <script type="module" src="/client.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="brand">Aexplorer <i>/</i> <span>整理素材</span></div>
+    <nav aria-label="本地工作区">
+      <button id="browse" class="plain" type="button">我的记录 <span id="count">0</span></button>
+      <a class="plain" id="map" target="_blank" rel="noopener" href="http://127.0.0.1:4321/#field">生活图谱 ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <p class="index">LIFE / LOCAL</p>
+        <h1 id="headline">记一件小事</h1>
+      </div>
+      <button type="button" class="plain" id="fresh">＋ 新建记录</button>
+    </section>
+    <form id="form" novalidate>
+      <fieldset id="fields">
+        <legend class="visually-hidden">编辑生活记录</legend>
+        <fieldset id="areas"><legend class="visually-hidden">选择一个栏目</legend></fieldset>
+        <div class="columns">
+          <div class="write">
+            <div class="pair">
+              <label class="block">类型<select id="kind" name="kind"></select></label>
+              <label class="block">日期<input name="date" id="date" type="date"></label>
+            </div>
+            <label class="block"><span id="title-label">标题</span>
+              <input id="title" name="title" maxlength="100" autocomplete="off" placeholder="照片、链接或一句话都可以先存">
+            </label>
+            <div class="drop" id="drop">
+              <input type="file" id="files" accept=".png,.jpeg,.jpg,.heic,.heif,.webp,.avif,.md,.markdown,.txt" hidden multiple>
+              <button type="button" id="choose"><span class="plus" aria-hidden="true">＋</span><span>添加照片或导入文章</span></button>
+              <p>可拖放或粘贴照片，也可以选择 Markdown 和 TXT 文件</p>
+            </div>
+            <div id="photos"></div>
+            <label class="block" id="copy-label">文字 <small>支持 Markdown</small>
+              <textarea name="body" id="body" rows="6" maxlength="100000" placeholder="想留下什么？"></textarea>
+            </label>
+            <label class="block" id="source-label">原文或项目链接 <small>选填</small>
+              <input name="url" id="url" type="url" maxlength="2048" placeholder="https://" autocomplete="off">
+            </label>
+          </div>
+          <aside class="preview" aria-label="记录预览">
+            <p class="index">PREVIEW / 预览</p>
+            <div class="preview-inside">
+              <div class="print"><img id="print" alt=""><span id="caption">栏目封面</span></div>
+              <div class="words">
+                <p id="preview-meta"></p>
+                <h2 id="preview-title"></h2>
+                <div id="preview-body"></div>
+                <p id="preview-link" hidden></p>
+              </div>
+            </div>
+            <div class="privacy">
+              <p>原图和草稿仅保存在这台电脑上。</p>
+              <p>加入图谱会将选中的文字和去掉定位信息的图片副本写入本地站点源码。不会自动推送。</p>
+            </div>
+          </aside>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <div class="status-area">
+          <p id="status" aria-live="polite" role="status">先存草稿，想展示时再加入图谱。</p>
+          <a id="result" target="_blank" rel="noopener" hidden>查看记录 ↗</a>
+        </div>
+        <div class="buttons">
+          <button type="button" class="plain" id="withdraw" hidden>撤回图谱记录</button>
+          <button type="submit" class="primary" id="save" disabled>保存草稿</button>
+          <button type="button" id="include" disabled>加入本地图谱</button>
+        </div>
+      </div>
+    </form>
+  </main>
+  <dialog id="drawer" aria-labelledby="drawer-title">
+    <header><h2 id="drawer-title">我的记录</h2><button type="button" class="plain" id="close" aria-label="关闭">×</button></header>
+    <input type="search" id="filter" placeholder="搜标题或栏目" aria-label="搜标题或栏目">
+    <div id="items"></div>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">继续操作</h2>
+    <p id="confirm-note"></p>
+    <div class="buttons">
+      <button type="button" id="cancel">取消</button>
+      <button type="button" class="primary" id="accept">确定</button>
+    </div>
+  </dialog>
+</body>
+</html>

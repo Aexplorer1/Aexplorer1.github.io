@@ -1,24 +1,18 @@
 ---
-import type { ImageMetadata } from 'astro'
+import type { FieldCard } from '@/utils/personal-field'
 import { Image } from 'astro:assets'
-
-interface FieldCard {
-  eyebrow: string
-  title: string
-  note: string
-  href: string
-  image: ImageMetadata
-  alt: string
-  external?: boolean
-  position: string
-  labelPosition: string
-}
 
 interface Props {
   cards: FieldCard[]
 }
 
 const { cards } = Astro.props
+// Avoid reading an asset's .src during comparison. It would emit the unscaled
+// original in dist in addition to the optimized photographs.
+const records = cards.map(card => [
+  ...card.items.filter(record => record.images[0]?.image !== card.image),
+  ...card.items.filter(record => record.images[0]?.image === card.image),
+])
 function compactPosition(index: number) {
   const column = index % 2
   const row = Math.floor(index / 2)
@@ -70,30 +64,31 @@ const lineRoutes = [
   ['49', '72', '62', '70'],
   ['62', '70', '78', '76'],
 ]
+// Parent collection, record slot, photo position and size.
 const satelliteNodes = [
-  [0, '8,22', '30px'],
-  [2, '22,14', '28px'],
-  [4, '42,12', '30px'],
-  [5, '57,10', '28px'],
-  [0, '22,72', '32px'],
-  [1, '32,80', '30px'],
-  [2, '40,66', '38px'],
-  [3, '49,72', '30px'],
-  [5, '60,86', '28px'],
-  [1, '77,38', '30px'],
-  [2, '86,30', '32px'],
-  [3, '92,45', '28px'],
-  [5, '98,37', '26px'],
+  [0, 0, '8,22', '30px'],
+  [2, 0, '22,14', '32px'],
+  [2, 1, '42,12', '33px'],
+  [4, 0, '57,10', '32px'],
+  [0, 1, '22,72', '32px'],
+  [1, 2, '32,80', '30px'],
+  [2, 2, '40,66', '38px'],
+  [3, 0, '49,72', '30px'],
+  [5, 1, '60,86', '32px'],
+  [4, 1, '77,38', '32px'],
+  [4, 2, '86,30', '32px'],
+  [3, 1, '92,45', '28px'],
+  [5, 0, '98,37', '26px'],
 ] as const
 ---
 
 <section id="field" class="field-map" data-field-map aria-labelledby="field-map-title">
-  <h2 id="field-map-title" class="sr-only">A connected field of notes, projects, and questions</h2>
+  <h2 id="field-map-title" class="sr-only">生活图谱，六个生活主题</h2>
 
   <div class="field-map__canvas">
     <div class="field-map__meta" aria-hidden="true">
       <span>01 / PERSONAL FIELD</span>
-      <span>click an image to follow a thread</span>
+      <span class="field-map__hint"><b>大图看栏目 · 小图看记录</b><i>轻点图片看生活</i></span>
     </div>
 
     <div class="field-map__graph" data-field-map-graph>
@@ -116,8 +111,6 @@ const satelliteNodes = [
             data-node={index}
             href={card.href}
             tabindex="-1"
-            target={card.external ? '_blank' : undefined}
-            rel={card.external ? 'noopener noreferrer' : undefined}
             style={`${compactPosition(index)};--label-x:${card.labelPosition.split(',')[0]}%;--label-y:${card.labelPosition.split(',')[1]}%`}
           >
             <span class="field-label__eyebrow">{card.eyebrow}</span>
@@ -133,35 +126,59 @@ const satelliteNodes = [
             class="field-card"
             data-node={index}
             data-field-card
+            data-life={card.key}
+            data-sideways={card.sideways || undefined}
             href={card.href}
-            aria-label={`${card.title}: ${card.note}`}
+            aria-label={`${card.title} · ${card.note}`}
             style={`${compactPosition(index)};--card-x:${card.position.split(',')[0]}%;--card-y:${card.position.split(',')[1]}%`}
-            target={card.external ? '_blank' : undefined}
-            rel={card.external ? 'noopener noreferrer' : undefined}
           >
             <span class="field-card__media">
-              <Image src={card.image} width={256} height={256} format="webp" quality={84} fit="cover" alt={card.alt} loading="lazy" />
+              <Image src={card.image} width={196} height={196} format="webp" quality={84} fit="cover" alt={card.alt} loading="lazy" />
               <span class="field-card__marker" aria-hidden="true"></span>
             </span>
           </a>
         ))}
-        {satelliteNodes.map(([cardIndex, position, size], index) => {
+        {satelliteNodes.map(([cardIndex, itemIndex, position, size], index) => {
           const card = cards[cardIndex]
-          return card && (
+          const item = records[cardIndex][itemIndex]
+          if (!item)
+            return null
+          const thumbnail = item.images[0] ?? card
+          const href = item.post || `${card.href}#${item.id}`
+          return (
             <a
               class="field-card field-card--satellite"
               data-field-card
               data-satellite-index={index}
               data-node={cardIndex}
-              tabindex="-1"
-              href={card.href}
-              aria-label={`Related image for ${card.title}`}
+              data-chapter={item.title}
+              data-life-item={item.id}
+              data-sideways={thumbnail.sideways || undefined}
+              data-sample={item.sample || undefined}
+              data-fragment={itemIndex}
+              href={href}
+              aria-label={`${card.title} · ${item.sample ? '示例 · ' : ''}${item.title}`}
               style={`--card-x:${position.split(',')[0]}%;--card-y:${position.split(',')[1]}%;--node-size:${size}`}
-              target={card.external ? '_blank' : undefined}
-              rel={card.external ? 'noopener noreferrer' : undefined}
             >
               <span class="field-card__media">
-                <Image src={card.image} width={256} height={256} format="webp" quality={84} fit="cover" alt="" loading="lazy" />
+                <span class:list={[
+'field-card__detail',
+{ 'field-card__detail--crop': thumbnail.image === card.image },
+]}
+                >
+                  <Image
+                    src={thumbnail.image}
+                    width={120}
+                    height={120}
+                    format={thumbnail.image.format === 'svg'
+? 'svg'
+: 'webp'}
+                    quality={84}
+                    fit="cover"
+                    alt=""
+                    loading="lazy"
+                  />
+                </span>
               </span>
             </a>
           )
@@ -170,7 +187,7 @@ const satelliteNodes = [
     </div>
 
     <div class="field-map__controls">
-      <span>FIELD / 06</span>
+      <span><a class="field-map__index" href="#index">文章索引 <span aria-hidden="true">↗</span></a></span>
       <span class="field-map__zoom" aria-label="调整卡片大小">
         <span aria-hidden="true">zoom</span>
         <button type="button" data-field-zoom="in" aria-label="放大卡片" title="放大">+</button>
@@ -197,18 +214,35 @@ function linkLabels() {
   graph.dataset.bound = 'true'
   const nodes = Array.from(graph.querySelectorAll<HTMLElement>('[data-node]'))
   const select = connectField(graph)
+  const captions = nodes.filter(node => node.classList.contains('field-label')).map((node) => {
+    const caption = node.querySelector<HTMLElement>('.field-label__note')!
+    return { key: node.dataset.node, caption, text: caption.textContent }
+  })
+  function preview(target: HTMLElement | null) {
+    const key = target?.dataset.node
+    select?.(key)
+    for (const node of nodes)
+      node.classList.toggle('is-linked', key != null && key === node.dataset.node)
+    for (const item of captions) {
+      const chapter = item.key === key
+        ? target?.dataset.chapter
+        : undefined
+      const next = chapter
+        ? `↳ ${target?.hasAttribute('data-sample')
+          ? '示例 · '
+          : ''}${chapter}`
+        : item.text
+      if (item.caption.textContent !== next)
+        item.caption.textContent = next
+    }
+  }
   const update = (event: Event) => {
     const target = event.target instanceof Element
       ? event.target.closest<HTMLElement>('[data-node]')
       : null
-    const key = target?.dataset.node
-    select?.(key)
-    for (const node of nodes) node.classList.toggle('is-linked', key != null && key === node.dataset.node)
+    preview(target)
   }
-  const reset = () => {
-    select?.()
-    nodes.forEach(node => node.classList.remove('is-linked'))
-  }
+  const reset = () => preview(null)
   graph.addEventListener('pointerover', update)
   graph.addEventListener('focusin', update)
   graph.addEventListener('pointerleave', reset)

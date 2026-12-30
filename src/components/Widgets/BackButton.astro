@@ -1,33 +1,82 @@
 ---
-import GoBackIcon from '@/assets/icons/go-back.svg';
+import { getPageInfo } from '@/utils/page'
+
+interface Props { backTo?: string }
+const { isHome, isTag, getLocalizedPath } = getPageInfo(Astro.url.pathname)
+const home = getLocalizedPath('/')
+const fallback = isTag
+  ? Astro.url.pathname === getLocalizedPath('/tags/')
+    ? `${home}#topics`
+    : getLocalizedPath('/tags/')
+  : `${home}#field`
 ---
 
-<button type="button" id="back-button" aria-label="返回上一页" title="返回上一页">
-  <GoBackIcon aria-hidden="true" fill="currentColor" />
-</button>
+{!isHome && (
+  <nav class="corner-nav" aria-label="快捷导航">
+    <a id="back-button" href={Astro.props.backTo || fallback} aria-label="返回上一级">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
+        <path d="M20 12H4m7-7-7 7 7 7" />
+      </svg>
+    </a>
+    <span aria-hidden="true"></span>
+    <a href={home} aria-label="返回首页" data-home-button>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
+        <path d="m2.75 10.2 8.3-7.05a1.48 1.48 0 0 1 1.9 0l8.3 7.05M5 8.6v10.7c0 .9.65 1.45 1.48 1.45H10v-6.3h4v6.3h3.52c.83 0 1.48-.55 1.48-1.45V8.6" />
+      </svg>
+    </a>
+  </nav>
+)}
 
 <script>
-function handleBackButtonClick(e: MouseEvent) {
-  if (!(e.target instanceof Element)) {
-    return
-  }
-
-  if (!e.target.closest('#back-button')) {
-    return
-  }
-
-  // Navigate back if history exists
-  if (window.history.length > 1) {
-    window.history.back()
-    return
-  }
-
-  // Fallback to homepage
-  const siteTitleLink = document.getElementById('site-title-link')
-  if (siteTitleLink) {
-    siteTitleLink.click()
-  }
+// Only traverse history entries observed in this site's Astro session.
+// Anchor changes within one article do not constitute a parent page.
+const seen = new Map<string, string>()
+function routeKey(sequence: string, index: number) {
+  return `aexplorer:route:${sequence}:${index}`
 }
-
-document.addEventListener('click', handleBackButtonClick)
+function rememberRoute() {
+  const { sequence, index } = history.state ?? {}
+  if (!sequence || !Number.isInteger(index))
+    return
+  const key = routeKey(sequence, index)
+  seen.set(key, location.pathname)
+  try {
+    sessionStorage.setItem(key, location.pathname)
+  }
+  catch {}
+}
+function previousPage() {
+  const { sequence, index } = history.state ?? {}
+  if (!sequence || !Number.isInteger(index))
+    return 0
+  for (let distance = 1; distance <= index && distance < history.length; distance++) {
+    const key = routeKey(sequence, index - distance)
+    let path = seen.get(key)
+    try {
+      path ??= sessionStorage.getItem(key) ?? undefined
+    }
+    catch {}
+    if (!path)
+      return 0
+    if (path !== location.pathname)
+      return distance
+  }
+  return 0
+}
+document.addEventListener('astro:page-load', rememberRoute)
+document.addEventListener('astro:after-swap', rememberRoute)
+window.addEventListener('pageshow', rememberRoute)
+window.addEventListener('hashchange', rememberRoute)
+rememberRoute()
+document.addEventListener('click', (event) => {
+  if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+    return
+  if (!(event.target instanceof Element) || !event.target.closest('#back-button'))
+    return
+  const distance = previousPage()
+  if (distance) {
+    event.preventDefault()
+    history.go(-distance)
+  }
+}, { capture: true })
 </script>

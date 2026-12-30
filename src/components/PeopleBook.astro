@@ -1,0 +1,379 @@
+---
+import { Image } from 'astro:assets'
+import { people } from '@/data/people'
+import PeoplePrint from './PeoplePrint.astro'
+import RecordPrint from './RecordPrint.astro'
+
+const groups = Array.from(new Set(people.map(person => person.group)))
+const page = (n: number) => String(n + 1).padStart(2, '0')
+---
+
+<people-book>
+  <div class="tools">
+    <button type="button" class="names-toggle" aria-controls="names" aria-expanded="false">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h2m3 0h11M2 10h2m3 0h11M2 16h2m3 0h11" /></svg>
+      <span>全部 {people.length} 人</span>
+    </button>
+    <div class="counter">
+      <button type="button" data-step="-1" aria-label="上一位">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3l7-7m-7 7 7 7" /></svg>
+      </button>
+      <span><b>01</b> / {people.length}</span>
+      <button type="button" data-step="1" aria-label="下一位">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18l-7-7m7 7-7 7" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="spread">
+    <nav id="names" aria-label="人物索引">
+      {groups.map((group, i) => (
+        <div class="group">
+          <span class="domain"><i>{page(i)}</i>{group}</span>
+          <div class="names">
+            {people.filter(person => person.group === group).map(person => (
+              <a href={`#${person.id}`} data-person>{person.name}</a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </nav>
+    <svg class="filament" aria-hidden="true"><path /></svg>
+    <div class="leaves" aria-live="polite" aria-atomic="true">
+      {people.map((person, i) => (
+        <article id={person.id} data-life-entry data-leaf aria-labelledby={`person-${person.id}`}>
+          <div class="spread-content">
+            <figure class:list={[
+'print',
+{ 'print-long': person.id === 'faker' },
+]}
+            >
+              <span class="pin" aria-hidden="true"></span>
+              {person.picture
+                ? (
+<Image
+  src={person.picture.image}
+  alt={person.picture.alt}
+  width={Math.min(person.picture.image.width, 540)}
+  loading={i === 0
+? 'eager'
+: 'lazy'}
+  format={person.picture.image.format === 'svg'
+? 'svg'
+: 'webp'}
+  quality={90}
+/>
+)
+                : person.tracks
+? <RecordPrint id={person.id} />
+: <PeoplePrint id={person.id} />}
+            </figure>
+            <div class="caption">
+              <small>{person.group}</small>
+              <h2 id={`person-${person.id}`} tabindex="-1">{person.name}</h2>
+              {person.detail && <span class="detail">{person.detail}</span>}
+              {person.line && <p>{person.line}</p>}
+              {person.tracks && (
+                <ol class="tracks" aria-label={`${person.name}的选曲`}>
+                  {person.tracks.map((track, index) => (
+                    <li>
+                      <i aria-hidden="true">{page(index)}</i>
+                      <div>
+                        <span>《{track.title}》</span>
+                        <small>{track.album}</small>
+                      </div>
+                      <time datetime={String(track.year)}>{track.year}</time>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {person.source && (
+                <a class="read" href={person.source.href}>
+                  {person.source.href.includes('/reading/')
+? '书架'
+: '随笔'} · 《{person.source.label}》<span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          </div>
+          <a href={`#${person.pair}`} class="pair" data-person>
+            <span>{person.thread}</span>
+            <i aria-hidden="true"></i>
+            <strong>{people.find(p => p.id === person.pair)!.name} <span aria-hidden="true">→</span></strong>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</people-book>
+
+<script>
+class PeopleBook extends HTMLElement {
+  private close?: () => void
+
+  connectedCallback() {
+    if (this.close)
+      return
+    const names = Array.from(this.querySelectorAll<HTMLAnchorElement>('#names a'))
+    const leaves = Array.from(this.querySelectorAll<HTMLElement>('[data-leaf]'))
+    const toggle = this.querySelector<HTMLButtonElement>('.names-toggle')!
+    const path = this.querySelector<SVGPathElement>('.filament path')!
+    const count = this.querySelector<HTMLElement>('.counter b')!
+    const narrow = matchMedia('(max-width: 900px)')
+    const stop = new AbortController()
+    const { signal } = stop
+    let current = 0
+    const draw = () => {
+      if (narrow.matches || !this.isConnected)
+        return
+      const parent = path.ownerSVGElement!.getBoundingClientRect()
+      const name = names[current].closest('.group')!.getBoundingClientRect()
+      const pin = leaves[current].querySelector('.pin')!.getBoundingClientRect()
+      const x = name.right - parent.left
+      const y = name.top + name.height / 2 - parent.top
+      const u = pin.left + pin.width / 2 - parent.left
+      const v = pin.top + pin.height / 2 - parent.top
+      const mid = (x + u) / 2
+      path.setAttribute('d', `M${x} ${y}C${mid} ${y} ${mid} ${v} ${u} ${v}`)
+    }
+    const menu = (open: boolean) => {
+      this.toggleAttribute('data-open', open)
+      toggle.setAttribute('aria-expanded', String(open))
+      toggle.querySelector('span')!.textContent = open
+        ? '收起名单'
+        : `全部 ${names.length} 人`
+    }
+    const choose = (index: number, update = true) => {
+      current = (index + leaves.length) % leaves.length
+      leaves.forEach((leaf, i) => {
+        leaf.hidden = i !== current
+        if (i === current)
+          names[i].setAttribute('aria-current', 'true')
+        else
+          names[i].removeAttribute('aria-current')
+      })
+      count.textContent = String(current + 1).padStart(2, '0')
+      menu(false)
+      if (update)
+        history.replaceState(history.state, '', names[current].hash)
+      draw()
+      if (update && !matchMedia('(prefers-reduced-motion: reduce)').matches && !narrow.matches) {
+        path.animate([
+          { strokeDashoffset: '18' },
+          { strokeDashoffset: '0' },
+        ], { duration: 440, easing: 'ease-out' })
+      }
+    }
+    // A pasted fragment on this same document creates a stateless history entry.
+    // Keep the current Astro page state so returning from an essay still swaps the DOM.
+    let pageState = history.state
+    let pagePath = location.pathname
+    const followHash = () => {
+      const index = names.findIndex(a => a.hash === location.hash)
+      choose(Math.max(0, index), false)
+    }
+    this.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || !(e.target instanceof Element))
+        return
+      const step = e.target.closest<HTMLButtonElement>('[data-step]')
+      if (step) {
+        choose(current + Number(step.dataset.step))
+        return
+      }
+      const anchor = e.target.closest<HTMLAnchorElement>('[data-person]')
+      if (!anchor)
+        return
+      const index = names.findIndex(a => a.hash === anchor.hash)
+      if (index < 0)
+        return
+      e.preventDefault()
+      choose(index)
+      if (narrow.matches || !names.includes(anchor)) {
+        leaves[current].querySelector('h2')!.focus({ preventScroll: true })
+        if (this.getBoundingClientRect().top < 58)
+          this.scrollIntoView({ block: 'start' })
+      }
+    }, { signal })
+    this.addEventListener('keydown', (e) => {
+      if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey)
+        return
+      if (e.key === 'Escape' && this.hasAttribute('data-open')) {
+        menu(false)
+        toggle.focus()
+      }
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')
+        return
+      e.preventDefault()
+      choose(current + (e.key === 'ArrowRight'
+        ? 1
+        : -1))
+      if (narrow.matches)
+        toggle.focus({ preventScroll: true })
+      else
+        names[current].focus({ preventScroll: true })
+    }, { signal })
+    toggle.addEventListener('click', () => menu(!this.hasAttribute('data-open')), { signal })
+    document.addEventListener('astro:after-swap', () => {
+      pageState = history.state
+      pagePath = location.pathname
+      followHash()
+    }, { signal })
+    window.addEventListener('hashchange', () => {
+      if (pagePath !== location.pathname)
+        return
+      if (!history.state && pageState && names.some(a => a.hash === location.hash))
+        history.replaceState(pageState, '')
+      followHash()
+    }, { signal })
+    window.addEventListener('pageshow', followHash, { signal })
+    narrow.addEventListener('change', () => menu(false), { signal })
+    this.setAttribute('data-ready', '')
+    followHash()
+    const observer = new ResizeObserver(draw)
+    observer.observe(this)
+    for (const group of this.querySelectorAll('.group'))
+      observer.observe(group)
+    this.close = () => {
+      stop.abort()
+      observer.disconnect()
+    }
+  }
+
+  disconnectedCallback() {
+    this.close?.()
+    this.close = undefined
+  }
+}
+if (!customElements.get('people-book'))
+  customElements.define('people-book', PeopleBook)
+</script>
+
+<style>
+  people-book {
+    display:block; position:relative; scroll-margin:4.5rem;
+    border-top:1px solid var(--site-rule);
+    font-family:var(--site-reading);
+    --spine:clamp(4.6rem,7vw,7.5rem);
+  }
+  @media(min-width:901px) {
+    :global(.life-section[data-collection="people"] .life-head) { padding-block:1.3rem 1.5rem; }
+  }
+  .tools, .names-toggle, [hidden] { display:none; }
+  [data-ready] .tools { display:flex; align-items:center; justify-content:space-between; position:absolute; right:0; top:1rem; z-index:2; }
+  .counter, button { display:flex; align-items:center; justify-content:center; }
+  .counter span { font:italic 1rem/1 Georgia,serif; margin-inline:.4rem; color:var(--site-muted); }
+  .counter b { color:var(--site-accent); font-weight:400; }
+  button { height:44px; min-width:44px; color:inherit; padding:0; background:none; border:0; cursor:pointer; }
+  button svg { width:1.22rem; height:1.22rem; fill:none; stroke:currentColor; stroke-width:1.3; }
+  button:hover, button:focus-visible { color:var(--site-accent); }
+  .spread { position:relative; display:grid; grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr); column-gap:var(--spine); }
+  #names { align-self:start; padding:1.24rem 0 1.8rem .4rem; }
+  .group { padding:.55rem 0 .42rem 1.7rem; position:relative; }
+  .group::before { content:''; position:absolute; width:1px; top:0; bottom:0; left:0; background:var(--fibre); }
+  .group:first-child::before { top:1.25rem; }
+  .group:last-child::before { bottom:calc(100% - 1.25rem); }
+  .domain { font:.76rem/1.35 var(--site-sans); letter-spacing:.075em; color:var(--site-muted); display:flex; align-items:center; gap:.6rem; }
+  .domain i { font:italic .8rem Georgia,serif; }
+  .domain::before, .group:has([aria-current])::after, .pin {
+    content:''; position:absolute; display:block; width:8px; height:8px; border:1px solid var(--site-muted);
+    background:var(--site-paper); border-radius:50%; left:.5px; transform:translateX(-50%); box-shadow:0 0 0 3px var(--site-paper);
+  }
+  .group:has([aria-current]) .domain { color:var(--site-accent); }
+  .group:has([aria-current]) .domain::before,.group:has([aria-current])::after,.pin {
+    border-color:var(--site-accent); background:var(--site-accent);
+  }
+  .group:has([aria-current])::after { top:calc(50% - 3px); width:6px; height:6px; left:100%; }
+  .names { display:flex; align-items:center; flex-wrap:wrap; gap:0 clamp(1.1rem,1.65vw,1.8rem); margin-top:.13rem; padding-right:.65rem; }
+  .names a {
+    font:500 clamp(1.05rem,1.48vw,1.42rem)/1.3 STIX,var(--site-reading); display:inline-flex;
+    min-height:2.65rem; align-items:center; text-wrap:balance;
+  }
+  .names a[aria-current] { color:var(--site-accent); text-decoration:underline; text-underline-offset:.34em; text-decoration-thickness:1px; }
+  .filament { position:absolute; top:0; left:0; width:100%; height:100%; fill:none; stroke:var(--site-accent); stroke-dasharray:2 4; stroke-linecap:round; opacity:.85; pointer-events:none; }
+  .leaves { min-width:0; display:grid; }
+  article { display:grid; grid-template-rows:1fr auto; align-items:center; padding:4.15rem 0 1.8rem; scroll-margin-top:12rem; }
+  /* A selected name is a view of the whole book. Keep the title and index
+     in frame on fragment entry, even before the script upgrades the element. */
+  article:target { scroll-margin-top:32rem; }
+  .spread-content {
+    display:grid; grid-template-columns:minmax(0, .83fr) minmax(0, 1.17fr);
+    align-items:center; gap:clamp(1.8rem,3vw,3.5rem); padding-bottom:1.15rem;
+  }
+  .print {
+    width:100%; max-width:226px; margin:0; padding:7px; background:var(--mount);
+    outline:1px solid var(--site-rule); box-shadow:1px 4px 13px #33210f10; position:relative;
+    transform:rotate(-1.9deg);
+  }
+  .print-long { max-width:155px; transform:rotate(1.6deg); justify-self:center; }
+  .print img { display:block; width:100%; height:auto; margin:0; border-radius:0; }
+  .pin { height:9px; width:9px; top:32%; z-index:1; box-shadow:0 0 0 3px var(--site-paper),0 0 0 4px var(--site-accent); }
+  .caption small { font:.8rem/1.4 var(--site-sans); color:var(--site-accent); letter-spacing:.15em; }
+  h2 { font:500 clamp(2.2rem,3.5vw,3.8rem)/1.15 STIX,var(--site-reading); margin:.38em 0 .26em; overflow-wrap:anywhere; text-wrap:balance; }
+  h2:focus { outline:none; }
+  .detail { display:block; color:var(--site-muted); font:italic 1rem/1.45 Georgia,var(--site-reading); }
+  p { font:400 clamp(1.05rem,1.34vw,1.24rem)/1.95 var(--site-reading); margin:1.25em 0 .55em; text-wrap:pretty; }
+  .read { display:inline-flex; align-items:center; min-height:2.6rem; color:var(--site-accent); font:.9rem/1.55 var(--site-reading); }
+  .read:hover { text-decoration:underline; text-underline-offset:.3em; }
+  .read span { margin-left:.3em; }
+  .tracks { margin:1.3rem 0 0; padding:0; list-style:none; }
+  .tracks li {
+    display:grid; grid-template-columns:1.1rem minmax(0,1fr) auto; align-items:baseline;
+    gap:.8rem; padding:.75rem 0; border-top:1px solid var(--site-rule);
+  }
+  .tracks i { font:italic .82rem Georgia,serif; color:var(--site-accent); }
+  .tracks span { display:block; margin-left:-.5em; font:500 clamp(1rem,1.4vw,1.28rem)/1.45 STIX,var(--site-reading); }
+  .tracks time, .tracks li small { color:var(--site-muted); font:.76rem/1.45 var(--site-sans); letter-spacing:.04em; }
+  .tracks li small { display:block; margin-top:.16rem; }
+  .tracks time { font-variant-numeric:tabular-nums; }
+  .pair { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem 1.1rem; min-height:3rem; }
+  .pair > span { font:.89rem/1.6 var(--site-sans); color:var(--site-muted); }
+  .pair i { flex:1; min-width:1em; height:1px; background:var(--fibre); }
+  .pair strong { font:500 1.17rem/1.55 STIX,var(--site-reading); }
+  .pair strong span { color:var(--site-accent); margin-left:.4em; }
+  @media(min-width:901px) and (max-width:1140px) {
+    people-book { --spine:3.7rem; }
+    .names { column-gap:.95rem; }
+    .group { padding-left:1.25rem; }
+    .spread-content { grid-template-columns:minmax(0, .73fr) minmax(0,1.27fr); gap:1.6rem; }
+    .caption h2 { font-size:2.1rem; }
+  }
+  @media(max-width:900px) {
+    .spread { display:block; }
+    article { scroll-margin-top:5rem; }
+    .filament,.group:has([aria-current])::after,[data-ready]:not([data-open]) #names { display:none; }
+    [data-ready] .tools { position:static; margin:.5rem -.6rem .5rem 0; }
+    .names-toggle { display:flex; gap:.55rem; font:1rem/1.3 var(--site-reading); }
+    #names { padding:.5rem 0 1.25rem .4rem; border-bottom:1px solid var(--site-rule); }
+    .group { padding:.52rem 0 .6rem 1.18rem; }
+    .names { column-gap:1.15rem; padding:0; }
+    .names a { min-height:2.5rem; }
+    .group:first-child::before { top:1.05rem; }
+    .group:last-child::before { bottom:calc(100% - 1.05rem); }
+    article { padding:1.25rem 0; }
+    .spread-content { max-width:680px; margin:auto; }
+    .print { justify-self:center; max-width:185px; }
+    .print-long { max-width:135px; }
+    .pair { margin-top:.65rem; }
+  }
+  @media(max-width:615px) {
+    .spread-content { grid-template-columns:minmax(0, .82fr) minmax(0, 1.18fr); gap:1.3rem; padding:0; margin:0; }
+    .print { grid-row:1 / 4; grid-column:1; padding:4px; max-width:152px; }
+    .print-long { max-width:98px; }
+    .caption { display:contents; }
+    .caption small, h2, .detail { grid-column:2; }
+    .caption small { align-self:end; margin-top:1rem; }
+    h2 { margin:-.35rem 0; font-size:clamp(1.8rem,7.7vw,2.45rem); }
+    .detail { align-self:start; margin-bottom:1rem; font-size:.87rem; }
+    .caption p, .read, .tracks { grid-column:1 / -1; }
+    .tracks { margin:.35rem 0 0; }
+    .caption h2:has(+ .tracks) { grid-row:2 / 4; align-self:start; margin-bottom:1rem; }
+    p { margin:.2rem 0 0; line-height:1.9; }
+    .read { margin-top:-1rem; }
+    .pair { gap:.35rem .6rem; margin-top:1.3rem; }
+    .pair > span { font-size:.78rem; }
+    .pair strong { font-size:1rem; }
+    .print .pin { width:6px; height:6px; }
+    .counter span { margin:0; font-size:.93rem; }
+    article { padding:.9rem 0 1.35rem; }
+  }
+</style>

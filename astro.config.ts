@@ -17,6 +17,7 @@ import { rehypeMermaid } from './src/plugins/rehype-mermaid.mjs'
 import { remarkContainerDirectives } from './src/plugins/remark-container-directives.mjs'
 import { remarkDisplayMath } from './src/plugins/remark-display-math.mjs'
 import { remarkLeafDirectives } from './src/plugins/remark-leaf-directives.mjs'
+import { remarkReadingChoices } from './src/plugins/remark-reading-choices.mjs'
 import { remarkReadingTime } from './src/plugins/remark-reading-time.mjs'
 
 const { url: site } = themeConfig.site
@@ -61,6 +62,7 @@ export default defineConfig({
         remarkDirective,
         remarkMath,
         remarkDisplayMath,
+        remarkReadingChoices,
         remarkContainerDirectives,
         remarkLeafDirectives,
         remarkReadingTime,

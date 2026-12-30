@@ -7,17 +7,26 @@ import { createMarkdownProcessor } from '@astrojs/markdown-remark'
 import { parse } from 'node-html-parser'
 import rehypeKatex from 'rehype-katex'
 import rehypeSlug from 'rehype-slug'
+import remarkDirective from 'remark-directive'
 import remarkMath from 'remark-math'
 import { rehypeHeadingAnchor } from '../src/plugins/rehype-heading-anchor.mjs'
 import { rehypeImageProcessor } from '../src/plugins/rehype-image-processor.mjs'
 import { rehypeMermaid } from '../src/plugins/rehype-mermaid.mjs'
 import { remarkDisplayMath } from '../src/plugins/remark-display-math.mjs'
+import { remarkReadingChoices } from '../src/plugins/remark-reading-choices.mjs'
 
+import { lifeText } from '../src/utils/life-text.mjs'
+import { sections, validateMoment } from '../src/utils/life.mjs'
 import { notePreview } from '../src/utils/note-preview.ts'
 
 const processor = await createMarkdownProcessor({
   syntaxHighlight: false,
-  remarkPlugins: [remarkMath, remarkDisplayMath],
+  remarkPlugins: [
+    remarkDirective,
+    remarkMath,
+    remarkDisplayMath,
+    remarkReadingChoices,
+  ],
   rehypePlugins: [
     rehypeKatex,
     rehypeMermaid,
@@ -174,4 +183,267 @@ test('the old editor handle is dropped, but a real image and authored descriptio
   const body = '先看 $x=1$。\n\n## 矩阵与向量\n\n## 特征值'
   assert.equal(notePreview(body), '矩阵与向量 · 特征值')
   assert.equal(notePreview(body, '手动摘要'), '手动摘要')
+})
+
+test('life covers open six collections and each detail reaches a distinct record or linked post', () => {
+  const dist = fileURLToPath(new URL('../dist/', import.meta.url))
+  const open = route => parse(readFileSync(join(dist, route, 'index.html'), 'utf8'))
+  const root = open('/')
+  const cards = root.querySelectorAll('[data-field-card]')
+  const main = cards.filter(a => a.hasAttribute('data-life'))
+  assert.equal(main.length, 6)
+  assert.equal(new Set(cards.map(a => a.getAttribute('href'))).size, cards.length)
+  const slots = [2, 1, 3, 2, 3, 2]
+  for (const [i, card] of main.entries()) {
+    const section = sections[i]
+    assert.equal(card.getAttribute('data-life'), section.key)
+    const route = card.getAttribute('href')
+    assert.equal(route, `/life/${section.key}/`)
+    const label = root.querySelector(`.field-label[data-node="${i}"]`)
+    assert.equal(label.getAttribute('href'), route)
+    const page = open(route)
+    assert.equal(page.querySelector('h1').text.trim(), section.title)
+    assert.equal(section.title, label.querySelector('.field-label__title').text.trim())
+    assert.equal(page.querySelector('.life-return').getAttribute('href'), '/#field')
+    const entries = page.querySelectorAll('[data-life-entry]')
+    assert.ok(entries.length || page.querySelector('.life-empty'))
+    assert.equal(new Set(entries.map(a => a.id)).size, entries.length)
+    if (entries.some(a => a.hasAttribute('data-sample')))
+      assert.ok(entries.every(a => a.hasAttribute('data-sample')))
+    const linked = cards.filter(a => a.getAttribute('data-node') === String(i) && a.hasAttribute('data-life-item'))
+    assert.equal(linked.length, Math.min(slots[i], entries.length))
+    for (const detail of linked) {
+      const href = detail.getAttribute('href')
+      const id = detail.getAttribute('data-life-item')
+      const entry = entries.find(a => a.id === id)
+      assert.ok(entry)
+      const title = entry.querySelector('h2,h3').text.trim()
+      assert.equal(title, detail.getAttribute('data-chapter'))
+      assert.equal(detail.hasAttribute('data-sample'), entry.hasAttribute('data-sample'))
+      if (href.startsWith('/posts/')) {
+        assert.equal(entry.querySelector('h2 a').getAttribute('href'), href)
+        assert.equal(open(href).querySelector('h1').text.trim(), title)
+      }
+      else {
+        assert.equal(href, `${route}#${id}`)
+      }
+    }
+  }
+})
+
+test('inbox-only details and unselected embeds cannot be rendered from a life entry', () => {
+  const data = {
+    section: 'kitchen',
+    kind: '一餐',
+    title: '晚饭',
+    images: [],
+    privateNote: 'omit',
+  }
+  assert.equal('privateNote' in validateMoment(data), false)
+  assert.throws(() => validateMoment({ ...data, url: 'javascript:alert(1)' }))
+  assert.throws(() => validateMoment({ ...data, date: '2026-02-30' }))
+  assert.throws(() => validateMoment({
+    ...data,
+    images: [
+      { id: '../etc' },
+    ],
+  }))
+  const pasted = parse(lifeText('# 随笔\n\n<img src=x>\n\n![abc](https://example.org/raw.jpg)\n\n**保留**'))
+  assert.equal(pasted.querySelector('strong').text, '保留')
+  assert.equal(pasted.querySelectorAll('img,script,h1').length, 0)
+  assert.equal(pasted.querySelector('h3').text, '随笔')
+})
+
+test('choice groups have independent names, labelled controls and the intended initial state', async () => {
+  const example = '[试一试]\n- **甲** 第一个解释\n- **乙** 第二个解释\n:::'
+  const { code } = await processor.render(`:::choice${example}\n\n:::views${example}`)
+  const root = parse(code)
+  const groups = root.querySelectorAll('.reading-choices')
+  assert.equal(groups.length, 2)
+  assert.equal(groups[0].querySelectorAll('[checked]').length, 0)
+  assert.equal(groups[1].querySelectorAll('[checked]').length, 1)
+  const inputs = root.querySelectorAll('input')
+  assert.equal(new Set(inputs.map(n => n.id)).size, 4)
+  assert.equal(new Set(inputs.map(n => n.getAttribute('name'))).size, 2)
+  for (const item of inputs) {
+    assert.ok(root.querySelector(`label[for="${item.id}"]`))
+    assert.ok(root.querySelector(`#${item.getAttribute('aria-controls')}`))
+  }
+})
+
+test('topic counts and examples agree with the linked articles in both archives', () => {
+  const dist = fileURLToPath(new URL('../dist/', import.meta.url))
+  const root = parse(readFileSync(join(dist, 'index.html'), 'utf8'))
+  const topics = root.querySelectorAll('[data-topic]')
+  const archives = topics.map((topic) => {
+    const path = decodeURIComponent(topic.getAttribute('href'))
+    const page = parse(readFileSync(join(dist, path, 'index.html'), 'utf8'))
+    const articles = page.querySelectorAll('.topic-posts a').map(a => ({
+      path: a.getAttribute('href'),
+      title: a.querySelector('.topic-title').text.trim(),
+    }))
+    assert.equal(Number.parseInt(topic.querySelector('sup').text), articles.length, path)
+    return articles
+  })
+  assert.ok(topics.length > 1)
+  for (const [i, topic] of topics.entries()) {
+    const sample = topic.getAttribute('data-example')
+    if (!sample)
+      continue
+    const j = Number(topic.getAttribute('data-peer'))
+    assert.ok(i !== j && archives[j])
+    const common = archives[i].filter(a => archives[j].some(b => b.path === a.path))
+    assert.ok(common.some(a => sample.endsWith(` · ${a.title}`)), sample)
+    assert.ok(root.querySelector(`[data-joins="${Math.min(i, j)} ${Math.max(i, j)}"]`), sample)
+  }
+})
+
+test('local article illustrations and feed fallbacks survive a production build', () => {
+  const dist = fileURLToPath(new URL('../dist/', import.meta.url))
+  const page = parse(readFileSync(join(dist, 'posts/six-points/index.html'), 'utf8'))
+  const comparison = page.querySelectorAll('[data-kind="compare"] figure img')
+  assert.equal(comparison.length, 2)
+  for (const image of comparison) {
+    assert.ok(image.getAttribute('alt'))
+    assert.match(image.getAttribute('src'), /^\/_astro\/field-/)
+  }
+  for (const file of ['rss.xml', 'atom.xml']) {
+    const feed = readFileSync(join(dist, file), 'utf8')
+    assert.doesNotMatch(feed, /:::(?:choice|views|compare)\[/)
+    assert.doesNotMatch(feed, /src="\.\/_images\//)
+  }
+})
+
+test('the three essays keep their requested covers, original still and article order', () => {
+  const dist = fileURLToPath(new URL('../dist/', import.meta.url))
+  const page = route => parse(readFileSync(join(dist, route, 'index.html'), 'utf8'))
+  const essays = page('life/essays')
+  const published = essays.querySelectorAll('[data-life-entry]').filter(entry => entry.querySelector('h2 a'))
+  const expected = [
+    ['road-to-the-library', 'postcard'],
+    ['no-one-checked', 'bouquet'],
+    ['stay-playful', 'portrait'],
+  ]
+  assert.deepEqual(published.map(item => item.id), expected.map(([slug]) => slug))
+  for (const [slug, cover] of expected) {
+    const image = essays.querySelector(`#${slug} .life-photos img`)
+    for (const attribute of ['src', 'data-viewer-src'])
+      assert.ok(image.getAttribute(attribute).startsWith(`/_astro/${cover}.`))
+  }
+  const still = page('posts/no-one-checked').querySelector('#post-content img')
+  assert.ok(still.getAttribute('src').startsWith('/_astro/winter-still.'))
+  const letter = page('posts/road-to-the-library')
+  assert.equal(letter.querySelector('.year-inscription time').text.trim(), '2025')
+  assert.equal(letter.querySelector('.year-inscription span').text.trim(), '岁末自述')
+})
+
+test('books keep their shelf order and the article has a dedicated section and shortcut', () => {
+  const dist = fileURLToPath(new URL('../dist/', import.meta.url))
+  const page = parse(readFileSync(join(dist, 'life/reading/index.html'), 'utf8'))
+  const shelf = page.querySelector('#shelf-books')
+  const expected = [
+    '卡拉马佐夫兄弟',
+    '百年孤独',
+    '霍乱时期的爱情',
+    '万历十五年',
+    '人类群星闪耀时',
+  ]
+  assert.equal(shelf.querySelectorAll('[data-pin]').length, 0)
+  assert.deepEqual(shelf.querySelectorAll('h2').slice(0, 5).map(n => n.text.trim()), expected)
+  assert.ok(shelf.querySelectorAll('.shelf-board').length >= 5)
+  assert.ok(page.querySelector('.reading-jump a[href="#articles"]'))
+  const links = page.querySelector('#articles')
+  assert.equal(links.querySelector('h2').text.trim(), '文章')
+  const rows = links.querySelectorAll('a.reading-link')
+  const count = page.querySelector('.reading-jump a[href="#articles"] sup')
+  assert.equal(Number(count.text.trim()), rows.length)
+  assert.deepEqual(rows.slice(0, 2).map(row => [
+    row.querySelector('small').text.trim(),
+    row.querySelector('h3').text.trim(),
+    row.getAttribute('href'),
+  ]), [
+    ['Long Now', '《Richard Feynman and The Connection Machine》', 'https://longnow.org/ideas/richard-feynman-and-the-connection-machine/'],
+    ['正面AI', '《模型一代》', 'https://mp.weixin.qq.com/s/Znh_iOBH8QyllmcELcqRUw'],
+  ])
+})
+
+test('development keeps both profiles, five original labs in project order and local field notes', () => {
+  const page = parse(readFileSync(new URL('../dist/life/code/index.html', import.meta.url), 'utf8'))
+  const csdn = 'https://blog.csdn.net/weixin_49614712'
+  const profiles = page.querySelectorAll('.dev-profiles a')
+  const labs = page.querySelectorAll('.course ol a')
+  assert.deepEqual(profiles.map(a => a.getAttribute('href')), ['https://github.com/Aexplorer1', csdn])
+  const ids = [
+    141129442,
+    142899300,
+    143774289,
+    143818840,
+    144061184,
+  ]
+  assert.deepEqual(labs.map(a => a.getAttribute('href')), ids.map(id => `${csdn}/article/details/${id}`))
+  for (const a of [
+    ...profiles,
+    ...labs,
+  ]) {
+    assert.equal(a.getAttribute('target'), '_blank')
+    assert.match(a.getAttribute('rel'), /noopener/)
+  }
+  for (const slug of [
+    'three-entries',
+    'move-delete',
+    'six-points',
+    'two-views',
+    'another-computer',
+  ])
+    assert.ok(page.querySelector(`#${slug} h2 a[href="/posts/${slug}/"]`))
+})
+
+test('the people index links every name and every reading thread to an existing leaf', () => {
+  const page = parse(readFileSync(new URL('../dist/life/people/index.html', import.meta.url), 'utf8'))
+  const names = page.querySelectorAll('#names a[data-person]')
+  const leaves = page.querySelectorAll('[data-leaf]')
+  assert.equal(names.length, 17)
+  assert.equal(leaves.length, names.length)
+  assert.equal(page.querySelectorAll('#names .group').length, 6)
+  assert.equal(new Set(names.map(a => a.text.trim())).size, names.length)
+  leaves.forEach((leaf, index) => {
+    assert.equal(names[index].getAttribute('href'), `#${leaf.id}`)
+    assert.equal(leaf.querySelector('h2').text.trim(), names[index].text.trim())
+    const target = leaf.querySelector('.pair').getAttribute('href')
+    assert.notEqual(target, `#${leaf.id}`)
+    assert.ok(leaves.some(a => `#${a.id}` === target))
+    assert.ok(leaf.querySelector('figure img, figure svg'))
+  })
+})
+
+test('literary prints have their own artwork and keep the original shelf destinations', () => {
+  const people = parse(readFileSync(new URL('../dist/life/people/index.html', import.meta.url), 'utf8'))
+  const shelf = parse(readFileSync(new URL('../dist/life/reading/index.html', import.meta.url), 'utf8'))
+  for (const [id, book, title] of [
+    ['marquez', 'solitude', '百年孤独'],
+    ['dostoevsky', 'karamazov', '卡拉马佐夫兄弟'],
+  ]) {
+    const leaf = people.querySelector(`#${id}`)
+    const entry = shelf.querySelector(`#${book}`)
+    assert.equal(leaf.querySelector('.read').getAttribute('href'), `/life/reading/#${book}`)
+    const print = leaf.querySelector('.print img')
+    assert.ok(print.getAttribute('alt'))
+    assert.match(print.getAttribute('src'), /\.svg$/)
+    assert.notEqual(print.getAttribute('src'), entry.querySelector('img').getAttribute('src'))
+    assert.equal(entry.querySelector('h2').text.trim(), title)
+  }
+})
+
+test('record prints accompany the selected songs in their original order', () => {
+  const people = parse(readFileSync(new URL('../dist/life/people/index.html', import.meta.url), 'utf8'))
+  const records = {
+    daniel: ['Always (Explicit)', 'Who Knows'],
+    jay: ['晴天', '兰亭序', '七里香'],
+    frank: ['White Ferrari'],
+  }
+  for (const [id, songs] of Object.entries(records)) {
+    const leaf = people.querySelector(`#${id}`)
+    assert.ok(leaf.querySelector('.print svg'))
+    assert.deepEqual(leaf.querySelectorAll('.tracks li span').map(track => track.text.trim()), songs.map(song => `《${song}》`))
+  }
 })

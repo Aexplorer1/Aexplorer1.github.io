@@ -9,6 +9,7 @@ import { parse } from 'node-html-parser'
 import sanitizeHtml from 'sanitize-html'
 import { base, defaultLocale, themeConfig } from '@/config'
 import { memoize } from '@/utils/cache'
+import { comparePostOrder } from '@/utils/content'
 import { getPostDescription } from '@/utils/description'
 
 const markdownParser = new MarkdownIt()
@@ -67,6 +68,12 @@ const getAbsoluteImageUrl = memoize(_getAbsoluteImageUrl)
  */
 async function fixRelativeImagePaths(htmlContent: string, baseUrl: string): Promise<string> {
   const htmlDoc = parse(htmlContent)
+  // Reader applications have no site root for absolute-path references.
+  for (const link of htmlDoc.querySelectorAll('a[href]')) {
+    const href = link.getAttribute('href')
+    if (href?.startsWith('/') && !href.startsWith('//'))
+      link.setAttribute('href', new URL(href, baseUrl).href)
+  }
   const images = htmlDoc.getElementsByTagName('img')
   const imagePromises = []
 
@@ -128,7 +135,7 @@ export async function generateFeed({ lang }: { lang?: Language } = {}) {
 
   // Sort posts by published date in descending order and limit to the latest 25
   const recentPosts = [...posts]
-    .sort((a, b) => new Date(b.data.published).getTime() - new Date(a.data.published).getTime())
+    .sort(comparePostOrder)
     .slice(0, 25)
 
   // Republishing identical content should not mark the feed as updated.
@@ -171,8 +178,11 @@ export async function generateFeed({ lang }: { lang?: Language } = {}) {
     const postContent = post.body
       ? sanitizeHtml(
           await fixRelativeImagePaths(
-            // Remove HTML comments before rendering markdown
-            markdownParser.render(post.body.replace(/<!--[\s\S]*?-->/g, '')),
+            // Preserve the labels and choices in feed readers without the interactive markup.
+            markdownParser.render(post.body
+              .replace(/<!--[\s\S]*?-->/g, '')
+              .replace(/^:::(?:choice|views|compare)\[([^\n]+)\][ \t]*\r?\n([\s\S]*?)^:::[ \t]*$/gm, '**$1**\n\n$2')
+              .replace(/^:::gallery[ \t]*\r?\n([\s\S]*?)^:::[ \t]*$/gm, '$1')),
             `${url}${base}/`,
           ),
           {

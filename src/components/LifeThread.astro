@@ -1,0 +1,108 @@
+<script>
+const svgNamespace = 'http://www.w3.org/2000/svg'
+function connectNodes(root: HTMLElement) {
+  if (root.hasAttribute('data-wired'))
+    return
+  const pins = Array.from(root.querySelectorAll<HTMLElement>('[data-pin]')).filter(pin => pin.closest('[data-thread]') === root)
+  if (pins.length < 2)
+    return
+
+  const items = pins.map(pin => pin.closest<HTMLElement>('[data-life-entry],button')!)
+  const mode = root.dataset.thread
+  const track = document.createElementNS(svgNamespace, 'svg')
+  track.setAttribute('class', 'life-thread')
+  track.setAttribute('aria-hidden', 'true')
+  track.setAttribute('focusable', 'false')
+  root.dataset.wired = ''
+  root.prepend(track)
+  const edges = pins.slice(1).map((_, i) => {
+    const path = document.createElementNS(svgNamespace, 'path')
+    path.setAttribute('pathLength', '1')
+    path.setAttribute('data-edge', String(i))
+    track.append(path)
+    return path
+  })
+  let frame = 0
+  let disconnected = false
+  const draw = () => {
+    frame = 0
+    const stage = track.getBoundingClientRect()
+    if (!stage.width || !stage.height || disconnected)
+      return
+    const points = pins.map((pin) => {
+      const r = pin.getBoundingClientRect()
+      return { x: r.left + r.width / 2 - stage.left, y: r.top + r.height / 2 - stage.top }
+    })
+    edges.forEach((edge, i) => {
+      const { x, y } = points[i]
+      const { x: u, y: v } = points[i + 1]
+      const dx = u - x
+      const dy = v - y
+      const bend = i % 2 === 0
+        ? -1
+        : 1
+      let d = ''
+      if (mode === 'notes') {
+        const offset = Math.min(14, stage.width * 0.015) * bend
+        d = `C ${x + offset} ${y + dy * 0.32}, ${u - offset} ${v - dy * 0.32}, ${u} ${v}`
+      }
+      else if (dy > 115 && Math.abs(dx) < dy * 0.85) {
+        // Move to the clear margin before descending past a cover or caption.
+        const r = items[i].getBoundingClientRect()
+        const sign = x > stage.width / 2
+          ? -1
+          : 1
+        const gap = Math.min(30, stage.width * 0.06)
+        const gutter = sign > 0
+          ? r.right - stage.left + gap
+          : r.left - stage.left - gap
+        const turn = Math.min(dy * 0.32, 52)
+        d = `C ${x + (gutter - x) * 0.64} ${y - 8}, ${gutter} ${y - 6}, ${gutter} ${y + turn} S ${gutter - sign * 6} ${v - turn}, ${gutter} ${v - turn / 2} Q ${gutter} ${v + 5} ${u} ${v}`
+      }
+      else {
+        const lift = Math.min(22, Math.abs(dx) * 0.095) * bend
+        d = `C ${x + dx * 0.45} ${y + lift}, ${u - dx * 0.45} ${v + lift}, ${u} ${v}`
+      }
+      edge.setAttribute('d', `M ${x} ${y} ${d}`)
+    })
+  }
+  const schedule = () => {
+    if (!frame && !disconnected)
+      frame = requestAnimationFrame(draw)
+  }
+
+  const observer = new ResizeObserver(schedule)
+  const stop = new AbortController()
+  const { signal } = stop
+  const mark = (active: number) => {
+    edges.forEach((edge, i) => edge.classList.toggle('is-warm', active === i || active === i + 1))
+    items.forEach((item, i) => item.classList.toggle('is-current', active === i))
+  }
+  const restore = () => mark(items.findIndex(item => item.matches(':hover,:focus-within,:target')))
+  items.forEach((item, i) => {
+    observer.observe(item)
+    item.addEventListener('pointerenter', () => mark(i), { signal })
+    item.addEventListener('focusin', () => mark(i), { signal })
+    item.addEventListener('pointerleave', restore, { signal })
+    item.addEventListener('focusout', () => requestAnimationFrame(restore), { signal })
+  })
+  observer.observe(root)
+  window.addEventListener('resize', schedule, { signal, passive: true })
+  window.addEventListener('hashchange', restore, { signal })
+  document.fonts.ready.then(schedule)
+  draw()
+  restore()
+  document.addEventListener('astro:before-swap', () => {
+    disconnected = true
+    cancelAnimationFrame(frame)
+    stop.abort()
+    observer.disconnect()
+  }, { once: true })
+}
+
+function initializeThreads() {
+  document.querySelectorAll<HTMLElement>('[data-thread]').forEach(connectNodes)
+}
+document.addEventListener('astro:page-load', initializeThreads)
+initializeThreads()
+</script>

@@ -14,11 +14,87 @@ function openPreview(source: HTMLImageElement) {
   close.textContent = '×'
   close.setAttribute('aria-label', '关闭图片预览')
   const image = new Image()
-  image.src = source.currentSrc || source.src
+  image.src = source.dataset.viewerSrc || source.currentSrc || source.src
   image.alt = source.alt
   image.className = 'zoom-img'
   dialog.append(close, image)
   document.body.append(dialog)
+
+  const album = source.closest('[data-photo-wall]')
+  const photos = Array.from(album?.querySelectorAll<HTMLImageElement>('.print-frame img') ?? [])
+  let ignoreClickUntil = 0
+  if (album && photos.length > 1) {
+    let current = photos.indexOf(source)
+    dialog.classList.add('zoom-album')
+    const label = document.createElement('span')
+    label.className = 'zoom-photo-label'
+    label.setAttribute('aria-live', 'polite')
+    const step = (direction: number) => {
+      current = (current + direction + photos.length) % photos.length
+      const photo = photos[current]
+      image.src = photo.dataset.viewerSrc || photo.currentSrc || photo.src
+      image.alt = photo.alt
+      image.toggleAttribute('data-sideways', photo.hasAttribute('data-sideways'))
+      dialog.setAttribute('aria-label', photo.alt || '相册')
+      const title = photo.closest('article')?.querySelector('h2')?.textContent?.trim() || photo.alt
+      label.textContent = [
+        String(current + 1).padStart(2, '0'),
+        ' / ',
+        String(photos.length).padStart(2, '0'),
+        '\u3000',
+        title,
+      ].join('')
+    }
+    const arrow = (direction: number, name: string, text: string) => {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.className = direction < 0
+        ? 'zoom-prev'
+        : 'zoom-next'
+      button.setAttribute('aria-label', name)
+      button.textContent = text
+      button.addEventListener('click', (event) => {
+        event.stopPropagation()
+        step(direction)
+      })
+      return button
+    }
+    const controls = document.createElement('div')
+    controls.className = 'zoom-photo-bar'
+    controls.append(arrow(-1, '上一张', '←'), label, arrow(1, '下一张', '→'))
+    dialog.append(controls)
+    step(0)
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault()
+        step(event.key === 'ArrowRight'
+          ? 1
+          : -1)
+      }
+    })
+    let start: { x: number, y: number } | undefined
+    image.addEventListener('pointerdown', (event) => {
+      start = event.isPrimary && event.pointerType === 'touch'
+        ? { x: event.clientX, y: event.clientY }
+        : undefined
+    })
+    image.addEventListener('pointercancel', () => {
+      start = undefined
+    })
+    image.addEventListener('pointerup', (event) => {
+      if (!start)
+        return
+      const dx = event.clientX - start.x
+      const dy = event.clientY - start.y
+      start = undefined
+      if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.4)) {
+        ignoreClickUntil = performance.now() + 320
+        step(dx < 0
+          ? 1
+          : -1)
+      }
+    })
+  }
 
   const before = source.getBoundingClientRect()
   const previous = document.body.style.overflow
@@ -50,7 +126,10 @@ function openPreview(source: HTMLImageElement) {
       source.focus({ preventScroll: true })
   }
   dismiss = remove
-  dialog.addEventListener('click', remove)
+  dialog.addEventListener('click', (event) => {
+    if (event.target === close || (performance.now() >= ignoreClickUntil && (event.target === image || event.target === dialog)))
+      remove()
+  })
   dialog.addEventListener('cancel', remove)
 }
 

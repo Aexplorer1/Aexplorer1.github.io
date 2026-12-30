@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="762" viewBox="0 0 200 254">
+  <title>马孔多，第一次见到冰的下午</title>
+  <defs>
+    <pattern id="shade" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M0 1h3" stroke="#153539" stroke-width=".75"/>
+    </pattern>
+    <pattern id="cold" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 4 4 0" stroke="#eff7df" stroke-width=".85"/>
+    </pattern>
+  </defs>
+  <path fill="#efe7ce" d="M0 0h200v254H0z"/>
+  <circle cx="103" cy="61" r="32" fill="#c45133"/>
+  <!-- The far bank, seen through the opening of the tent. -->
+  <path fill="#d99c56" d="m0 91 43-16 25 8 12-3 14 6 29-11 17 6 28-13 32 19v94H0z"/>
+  <path fill="url(#shade)" d="m0 107 16-12 25-3 32 12 18-6 10-2 20-9 27 8 21-5 31 16v73H0z"/>
+  <path fill="#efe7ce" d="M39 113h126l-39 6 43 8-90 6 27-9z"/>
+  <path fill="#1e5051" d="m0 125 49-4 36 10 18-4 56-3 41 6v56H0z"/>
+  <g fill="#19373b">
+    <path d="M149 114Q155 84 145 62q7 30 0 53z"/>
+    <path d="M146 63q-17-15-32 0 20-4 29 2-18-3-22 10 14-11 24-9-11 4-8 19 2-11 10-19 13 6 13 16 6-14-11-19 8-7 22-7-12-7-23 4-3-18-17-17 10 6 15 20Z"/>
+    <path d="m0 0 55 0Q41 65 9 119L27 193H0ZM200 0h-68q18 14 31 49 20 47 30 59l-11 80h18Z"/>
+  </g>
+  <path stroke="#cb995c" stroke-width="2" fill="none" d="M45-4Q32 61 4 110m139-115q17 16 30 49t31 55"/>
+  <path fill="#d6a55d" d="M0 191q57-24 200-13v76H0Z"/>
+  <path fill="url(#shade)" d="M0 229 74 196l82-4 44-6v68H0z"/>
+  <!-- A block of ice, its two faces cut by different streaks of light. -->
+  <path fill="#122f35" d="M103 169 194 156l6 55-71 18-26-13Z"/>
+  <path fill="#d8f6e7" d="m107 114 44-13 31 10 2 64-48 13-29-12Z"/>
+  <path fill="#87c9c4" d="m107 114 30 11 0 63-30-12Z"/>
+  <path fill="#377e83" d="m137 125 45-14 2 64-47 13Z"/>
+  <path fill="url(#cold)" d="M139 126l41-13-29 22-10 34 33-39 10 45-46 11Z"/>
+  <path fill="#eaffed" d="M109 117l24 11-10 25 3-22Zm2 22 14 32-7-6-5 9Zm22 44-5-18 8-23Zm9-50 34-17-33 27Zm8 41 30-42-9 20Zm22-3 8-12 1 12Z"/>
+  <path stroke="#eaffed" stroke-width="1.5" fill="none" d="m108 174-1-60 30 11 45-14m-45 14v62m15-2 13-25 4 8"/>
+  <path fill="#faffec" d="m136 84 2 18 12 2-12 2-2 14-2-14-13-2 13-2Zm38 40 1 6 6 1-6 1-1 7-1-7-6-1 6-1Z"/>
+  <path fill="#ad472f" d="M99 172l37 13 63-16v10l-63 15-37-13ZM103 184l31 12v31l-31-11Z"/>
+  <path d="m136 194 63-15m-61 31 62-15m-98-4 32 12" stroke="#d6a55d" fill="none" stroke-width="1.3"/>
+  <path fill="#d6a55d" d="m166 184 8-2v12l-8 2Z"/>
+  <!-- Two profiles, and the boy's hand just meeting the ice. -->
+  <path fill="#142f32" d="M5 254l12-27 38-15 10-9 15 3-5 11-26 9-28 28ZM18 217l8-61 4-31 25 1 6 38-2 48 10 4-1 4-20-1-6-49-11 50Z"/>
+  <path fill="#16363a" d="m45 95 5-13-5-10q-5-10 2-17l21 4-1 9 4 8-4 1q-1 11-8 11l-6-2-1 13Z"/>
+  <path fill="#16363a" d="M28 54q3-4 14-1l5-12q2-3 11 1l9 3q4 1 2 16 12 6 10 9-4 4-30-5T28 54Z"/>
+  <path d="M43 52q12 1 26 9" stroke="#e3b467" stroke-width="2" fill="none"/>
+  <path fill="#e6dbb7" d="M21 149q-3-36 10-52l13-12 12 8 3 31 4 23-13 5Z"/>
+  <path fill="#b34c32" d="m42 92 11 13 5-11-13-8Z"/>
+  <path fill="#123236" d="m24 141 7-26 5-6-5 30 14-21-7 25 9 6-22-3Z"/>
+  <path d="M50 100l-2 22 17 17" stroke="#322e25" stroke-width="1.2" fill="none"/>
+  <path fill="#133338" d="M66 139q-7-11 1-18 4-6 14-3 7 2 8 10l-1 4 3 4-4 1-1 5-7 1-2 9-12-5ZM60 180l24-1 2 24-5 1-1 18 9 4-1 3H76l-5-29-3 22 7 4-3 3H61l1-26-4-1Z"/>
+  <path fill="#bd4d31" d="M59 182l2-27 6-12 10 3 9 6-4 18 3 13Z"/>
+  <path fill="#142f32" d="m78 153 17-3 12-12 2-6 2 1-1 4 4-2 1 3-4 5-12 13-17 6Z"/>
+  <path d="M65 148 80 151 83 157" fill="none" stroke="#efdbb0" stroke-width="1.4"/>
+  <path fill="#133338" d="m50 122 8-4 4 11 5 15 8 3 1 4-15-2Z"/>
+</svg>

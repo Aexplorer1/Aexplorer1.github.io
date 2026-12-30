@@ -206,7 +206,21 @@ function getFeedPath(path: string) {
         window.scrollTo({ top, behavior: 'instant' })
     }
     window.addEventListener('load', release, { signal })
-    window.addEventListener('scroll', release, { signal, passive: true })
+    // On reload the browser and Astro restore scroll before HomeMotion is
+    // ready. Only a reader's own scroll should skip the pending scene.
+    const watchScroll = () => window.addEventListener('scroll', release, { signal, passive: true })
+    if (history.state) {
+      for (const input of [
+        'wheel',
+        'touchstart',
+        'pointerdown',
+        'keydown',
+      ])
+        window.addEventListener(input, watchScroll, { signal, passive: true, once: true })
+    }
+    else {
+      watchScroll()
+    }
     document.addEventListener('astro:before-swap', release, { signal })
     document.addEventListener('click', (event) => {
       if (event.target.closest?.('[data-home]:not([data-motion-ready]) :is([data-entry-continue], [data-skip-entry])')) {

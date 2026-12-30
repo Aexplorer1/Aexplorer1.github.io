@@ -1,0 +1,100 @@
+---
+interface Props { id: string }
+const { id } = Astro.props
+const steps = (n: number) => Array.from({ length: n }, (_, i) => i)
+---
+<svg viewBox="0 0 200 254" aria-hidden="true" fill="none" stroke="#242720" stroke-width="1.1">
+  <rect width="200" height="254" stroke="none" fill="#eee8d8" />
+  {id === 'nietzsche' && (
+    <>
+      <circle cx="139" cy="66" r="28" fill="#bd5036" stroke="none" />
+      {steps(44).map(i => (
+        <path d={`M-2 ${115 + i * 3.5}L34 ${91 + i * 3.2} 56 ${105 + i * 3} 97 ${52 + i * 4.8} 128 ${118 + i * 2.8} 155 ${90 + i * 3.7} 202 ${118 + i * 3.4}`} />
+      ))}
+      <path d="M97 61c18 84-105 69-15 107s18 63-12 88" stroke="#eee8d8" stroke-width="5" />
+    </>
+  )}
+  {id === 'sartre' && (
+    <>
+      <path d="M0 0 46 57h108l46-57M0 254l46-70V57m154 197-46-70V57M46 184h108M81 184V85h42v99" />
+      {steps(24).map(i => <path d={`M${83 + i * 1.65} 86v98`} />)}
+      <path d="M46 184 81 184 54 254H0Z" fill="#343129" />
+      {[
+[57, 145],
+[147, 142],
+[104, 202],
+].map(([x, y]) => (
+        <g transform={`translate(${x}, ${y})`}>
+          <ellipse cx="6" cy="6" rx="16" ry="7" fill="#30312b" />
+          <circle r="12" stroke="none" fill="#bc4f32" />
+        </g>
+      ))}
+    </>
+  )}
+  {id === 'camus' && (
+    <>
+      <circle cx="143" cy="76" r="34" fill="#bb482a" stroke="none" />
+      {steps(58).map(i => <path stroke="#5a4837" d={`M-3 ${189 + 2.9 * i} 204 ${73 + 2.9 * i}`} />)}
+      <circle cx="69" cy="116" r="29" fill="#292b27" />
+      <path d="M49 114q5-21 24-21" stroke="#eee8d8" />
+    </>
+  )}
+  {id === 'su-shi' && (
+    <>
+      <rect width="200" height="254" fill="#223f46" />
+      <circle cx="85" cy="73" r="26" stroke="none" fill="#f1d995" />
+      {steps(26).map(i => <path stroke="#d1d3b9" stroke-width=".7" d={`M${Math.sin(i) * 9} ${150 + 4 * i}q34-4 77 0t125 0`} />)}
+      {steps(27).map(i => <path stroke="#f1d995" stroke-width="1.2" d={`M${89 - 20 * Math.sin(i * 0.46) ** 2 - i / 4} ${152 + 2 * i}h${10 + 19 * Math.cos(i) ** 2}`} />)}
+      <path d="M204 51 185 96l-13-4-24 52-36 13h92M0 92l32 52 32 9H0M67 183q12 12 44-3l-9 9H76Z" fill="#171f1e" stroke="none" />
+    </>
+  )}
+  {id === 'einstein' && (
+    <>
+      {steps(24).map((i) => {
+        const y = 9 * i
+        const pull = Math.exp(-(((y - 106) / 54) ** 2))
+        return <path d={`M-4 ${y}C93 ${y - 24},${100 - 37 * pull} ${y + pull * 90}, 204 ${y + 19}`} />
+      })}
+      {steps(17).map(i => <path stroke-width=".55" d={`M${15 * i - 12} 0 Q${112 + (i - 8) * 3} 120 ${i * 19 - 40} 256`} />)}
+      <circle cx="107" cy="128" r="23" stroke="#f0e6d1" stroke-width="3" fill="#b3452d" />
+    </>
+  )}
+  {id === 'bohr' && (
+    <>
+      <rect width="200" height="254" fill="#274253" />
+      {steps(7).map(i => <circle cx="100" cy="127" r={13 + i * i * 3.1} stroke="#efe8d2" stroke-width=".85" />)}
+      <circle cx="100" cy="127" r="7" stroke="none" fill="#e47553" />
+      <circle cx="100" cy="189.6" r="5" stroke="none" fill="#f5e8b3" />
+      <path d="M100 189 155 53m-11 6 11-6 4 11" stroke="#f9c0a9" stroke-dasharray="3 3" />
+    </>
+  )}
+  {id === 'feynman' && (
+    <>
+      {steps(21).map(i => <path stroke="#687e82" opacity=".32" stroke-width=".6" d={`M0 ${7 + 12 * i}h200 M${7 + 12 * i} 0v254`} />)}
+      <path d="M15 33 100 79 185 33M15 221 100 175 185 221m-130-176 6 13-14 1m88-4 15-1-7 13M50 192l15 2-7 13m77-8 15 1-7-12" stroke-width="2.5" />
+      {steps(6).map(i => <path stroke="#b3452d" stroke-width="2.6" d={`M100 ${79 + i * 16}c-19 6 19 10 0 16`} />)}
+      <circle cx="100" cy="79" r="4" fill="#252923" /><circle cx="100" cy="175" r="4" fill="#252923" />
+    </>
+  )}
+  {id === 'lebron' && (
+    <>
+      <rect width="200" height="254" fill="#d9a846" stroke="none" />
+      <path d="M-10 109h75v95H-9m209 17a118 118 0 0 1-212 0M66 164h40M106 130v65M65 147a15 15 0 1 1 0 30" stroke="#782e2c" stroke-width="3" />
+      <path d="M5 22Q155 28 93 155" stroke="#762e2c" stroke-width="2.5" stroke-dasharray="5 6" />
+      <path d="M209 42 89 127l-16-24 12 51 38-19-28-2Z" fill="#292925" />
+      <circle cx="89" cy="156" r="10" fill="#b33c21" />
+    </>
+  )}
+  {id === 'ali' && (
+    <>
+      <rect width="200" height="254" fill="#303330" />
+      {steps(8).map(i => <path d={`M105 ${33 + i * 6}l107 64-106 66-118-64Z`} stroke="#f1e6c8" />)}
+      <path d="M-5 146 105 78l108 63-110 70Z" fill="#e7dec8" stroke="none" />
+      <path d="M-5 98v49m110-113v45m-1 82v50m97-114v51" stroke="#b83b2e" stroke-width="6" />
+      <circle cx="63" cy="134" r="11" fill="#b83b2e" stroke="none" /><circle cx="111" cy="153" r="11" fill="#303330" />
+    </>
+  )}
+</svg>
+<style>
+  svg { display:block; width:100%; height:auto; overflow:hidden; }
+</style>

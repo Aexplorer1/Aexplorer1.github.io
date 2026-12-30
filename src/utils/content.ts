@@ -5,6 +5,14 @@ import { getCollection, render } from 'astro:content'
 import { defaultLocale } from '@/config'
 import { memoize } from '@/utils/cache'
 
+// Entries collected on the same day should have a repeatable order after a
+// clean clone. The feed uses the same tie-break as the homepage.
+export function comparePostOrder(a: CollectionEntry<'posts'>, b: CollectionEntry<'posts'>) {
+  return b.data.published.valueOf() - a.data.published.valueOf()
+    || b.data.pin - a.data.pin
+    || a.id.localeCompare(b.id, 'en')
+}
+
 const metaCache = new Map<string, { minutes: number }>()
 
 /**
@@ -89,9 +97,7 @@ async function _getPosts(lang?: Language) {
 
   const enhancedPosts = await Promise.all(filteredPosts.map(addMetaToPost))
 
-  return enhancedPosts.sort((a, b) =>
-    b.data.published.valueOf() - a.data.published.valueOf(),
-  )
+  return enhancedPosts.sort(comparePostOrder)
 }
 
 export const getPosts = memoize(_getPosts)

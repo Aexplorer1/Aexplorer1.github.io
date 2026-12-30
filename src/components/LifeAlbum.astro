@@ -1,0 +1,141 @@
+---
+import type { LifeItem } from '@/utils/personal-field'
+import { getImage, Image } from 'astro:assets'
+
+interface Props {
+  item: LifeItem
+  order: number
+}
+
+const { item, order } = Astro.props
+const many = item.images.length > 1
+const full = await Promise.all(item.images.map(({ image }) => getImage({
+  src: image,
+  width: Math.min(image.width, 1440),
+  quality: 86,
+  format: 'webp',
+})))
+---
+
+<div class="life-photos heti no-heti" data-album={many || undefined}>
+  {item.images.map(({ image, alt }, index) => (
+    <figure>
+      <Image
+        src={image}
+        alt={alt}
+        format="webp"
+        width={Math.min(image.width, 450)}
+        data-viewer-src={full[index].src}
+        quality={85}
+        loading={order + index === 0
+? 'eager'
+: 'lazy'}
+      />
+      {many && <figcaption>{alt}</figcaption>}
+    </figure>
+  ))}
+  {many && (
+    <div class="life-picks" hidden role="group" aria-label={`切换${item.title}的图片`}>
+      {item.images.map(({ image, alt }, index) => (
+        <button
+          type="button"
+          aria-pressed={index === 0
+? 'true'
+: 'false'}
+          aria-label={`第 ${index + 1} 张 · ${alt}`}
+        >
+          <Image src={image} alt="" width={118} height={118} format="webp" fit="cover" loading="lazy" />
+        </button>
+      ))}
+      <span class="life-position" aria-live="polite"></span>
+    </div>
+  )}
+</div>
+
+<script>
+function setupAlbums() {
+  const albums = document.querySelectorAll<HTMLElement>('[data-album]:not([data-ready])')
+  for (const album of albums) {
+    const frames = Array.from(album.querySelectorAll('figure'))
+    const strip = album.querySelector<HTMLElement>('.life-picks')
+    const display = album.querySelector<HTMLElement>('.life-position')
+    if (!strip || !display)
+      continue
+    const thumbs = Array.from(strip.querySelectorAll('button'))
+    if (thumbs.length < 2 || thumbs.length !== frames.length)
+      continue
+    let selected = 0
+    const choose = (index: number, focus = false) => {
+      selected = (index + frames.length) % frames.length
+      for (const [i, thumb] of thumbs.entries()) {
+        frames[i].hidden = i !== selected
+        thumb.setAttribute('aria-pressed', String(i === selected))
+        thumb.tabIndex = i === selected
+          ? 0
+          : -1
+      }
+      display.textContent = `${selected + 1} / ${frames.length}`
+      if (focus)
+        thumbs[selected].focus({ preventScroll: true })
+    }
+    for (const [index, thumb] of thumbs.entries())
+      thumb.addEventListener('click', () => choose(index))
+    strip.addEventListener('keydown', (event) => {
+      if (![
+        'ArrowLeft',
+        'ArrowRight',
+        'Home',
+        'End',
+      ].includes(event.key)) {
+        return
+      }
+      event.preventDefault()
+      if (event.key === 'Home') {
+        choose(0, true)
+      }
+      else if (event.key === 'End') {
+        choose(thumbs.length - 1, true)
+      }
+      else {
+        choose(selected + (event.key === 'ArrowLeft'
+          ? -1
+          : 1), true)
+      }
+    })
+    let start: { x: number, y: number } | null = null
+    let movedAt = -Infinity
+    album.addEventListener('pointerdown', (event) => {
+      start = event.isPrimary && event.pointerType === 'touch' && event.target instanceof HTMLElement && event.target.closest('figure')
+        ? { x: event.clientX, y: event.clientY }
+        : null
+    })
+    album.addEventListener('pointercancel', () => {
+      start = null
+    })
+    album.addEventListener('pointerup', (event) => {
+      if (!start)
+        return
+      const dx = event.clientX - start.x
+      const dy = event.clientY - start.y
+      start = null
+      if (Math.abs(dx) > Math.max(42, Math.abs(dy) * 1.4)) {
+        choose(selected + (dx > 0
+          ? -1
+          : 1))
+        movedAt = performance.now()
+      }
+    })
+    album.addEventListener('click', (event) => {
+      if (event.detail && performance.now() - movedAt < 250 && !strip.contains(event.target as Node)) {
+        event.stopPropagation()
+        event.preventDefault()
+      }
+    }, true)
+    album.dataset.ready = ''
+    strip.hidden = false
+    choose(0)
+  }
+}
+document.addEventListener('astro:page-load', setupAlbums)
+setupAlbums()
+</script>

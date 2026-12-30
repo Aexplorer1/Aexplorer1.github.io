@@ -141,3 +141,34 @@ html.dark .code-copy-button.copied {
 .code-copy-button.copied .icon-check {
   --at-apply: 'op-100';
 }
+
+.zoom-overlay.zoom-album[open] {
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+}
+.zoom-album .zoom-img {
+  grid-area: 1 / 1;
+  min-width: 0;
+  touch-action: pan-y pinch-zoom;
+}
+.zoom-album .zoom-img[data-sideways] {
+  width: calc(100dvh - 115px);
+  height: calc(100vw - 28px);
+  max-width: none;
+  max-height: none;
+  rotate: -90deg;
+}
+.zoom-photo-bar {
+  grid-area: 2 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  width: min(100%, 32rem);
+  padding-top: .7rem;
+  cursor: default;
+}
+.zoom-photo-bar button { position: static; flex: 0 0 auto; font-size: 1.1rem; }
+.zoom-photo-bar button:is(:hover,:focus-visible) { border-color: var(--site-accent); color: var(--site-accent); }
+.zoom-photo-label { font: .92rem/1.6 var(--site-sans); font-variant-numeric: tabular-nums; text-align: center; overflow-wrap:anywhere; }

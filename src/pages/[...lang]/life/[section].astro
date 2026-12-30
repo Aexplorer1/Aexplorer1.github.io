@@ -1,0 +1,157 @@
+---
+import type { FieldCard } from '@/utils/personal-field'
+import BookShelf from '@/components/BookShelf.astro'
+import Development from '@/components/Development.astro'
+import LifeAlbum from '@/components/LifeAlbum.astro'
+import LifeThread from '@/components/LifeThread.astro'
+import PeopleBook from '@/components/PeopleBook.astro'
+import PhotoWall from '@/components/PhotoWall.astro'
+import { allLocales, themeConfig } from '@/config'
+import { books, readingLinks } from '@/data/books'
+import { csdnProfile } from '@/data/development'
+import { people as portraits } from '@/data/people'
+import { getLangFromLocale, getLangRouteParam } from '@/i18n/lang'
+import { getLocalizedPath } from '@/i18n/path'
+import Layout from '@/layouts/Layout.astro'
+import { getPosts } from '@/utils/content'
+import { lifeText } from '@/utils/life-text.mjs'
+import { personalField } from '@/utils/personal-field'
+import '@/styles/life.css'
+
+export async function getStaticPaths() {
+  const localized = await Promise.all(allLocales.map(async (lang) => {
+    const cards = personalField(await getPosts(lang), lang)
+    const links = cards.map(({ key, title, href }) => ({ key, title, href }))
+    return cards.map((card, index) => ({
+      params: {
+lang: getLangRouteParam(lang),
+section: card.key,
+},
+      props: { card, index, links },
+    }))
+  }))
+  return localized.flat()
+}
+
+interface Props {
+  card: FieldCard
+  index: number
+  links: Pick<FieldCard, 'key' | 'title' | 'href'>[]
+}
+
+const { card, index, links } = Astro.props
+const home = getLocalizedPath('/', getLangFromLocale(Astro.currentLocale))
+const printItems = card.items.filter(item => (card.key === 'kitchen' || card.key === 'cat')
+  && item.images.length === 1 && !item.body.trim() && !item.link && !item.sample)
+const code = card.key === 'code'
+const github = themeConfig.footer.links.find(link => link.name === 'GitHub')!.url
+const people = card.key === 'people'
+const shelf = card.key === 'reading'
+const additions = shelf
+? card.items.filter(item =>
+  !books.some(book => book.id === item.id)
+  && !item.body.trim()
+  && (item.kind === '书' || (item.kind === '文章' && item.link && !item.images.length)),
+)
+: []
+const otherItems = card.items.filter(item => (!people || !portraits.some(person => person.id === item.id)) && !printItems.includes(item) && !additions.includes(item) && (!shelf || !books.some(book => book.id === item.id)))
+const bookCount = books.length + additions.filter(item => item.kind === '书').length
+const linkCount = readingLinks.length + additions.filter(item => item.kind === '文章').length
+const number = (n: number) => String(n + 1).padStart(2, '0')
+---
+
+<Layout pageName={`${card.title} · 生活图谱`} postDescription={card.intro}>
+  <div class="life-section" data-collection={card.key}>
+    <div class="life-bar">
+      <span class="life-signature" aria-hidden="true">PERSONAL FIELD</span>
+      <nav aria-label="其他生活栏目">
+        {links.map(link => (
+          <a
+            href={link.href}
+            aria-current={card.key === link.key
+? 'page'
+: undefined}
+          >{link.title}</a>
+        ))}
+      </nav>
+    </div>
+    <header class="life-head">
+      <div>
+        <div class="life-index">{number(index)} / {card.eyebrow}</div>
+        <h1>{card.title}</h1>
+      </div>
+      {shelf && (
+        <nav class="reading-jump" aria-label="阅读分区">
+          <a href="#shelf-books">书架 <sup>{bookCount}</sup></a>
+          <span aria-hidden="true"></span>
+          <a href="#articles">文章 <sup>{linkCount}</sup> <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v14m-5-5 5 5 5-5" /></svg></a>
+        </nav>
+      )}
+      {code && (
+        <nav class="dev-profiles" aria-label="我的技术主页">
+          <a href={github} target="_blank" rel="noopener noreferrer">
+            <span>GitHub <i aria-hidden="true">↗</i></span>
+            <small>Aexplorer1</small>
+          </a>
+          <span aria-hidden="true"></span>
+          <a href={csdnProfile} target="_blank" rel="noopener noreferrer">
+            <span>CSDN <i aria-hidden="true">↗</i></span>
+            <small>鲤鱼_1</small>
+          </a>
+        </nav>
+      )}
+      {!shelf && !code && <p>{card.intro}</p>}
+    </header>
+    {code && <Development />}
+    {people && <PeopleBook />}
+    {shelf && <BookShelf additions={additions} />}
+    {printItems.length > 0 && <PhotoWall section={card.key} items={printItems} />}
+    {!card.items.length && <p class="life-empty">这个相册还没有照片。</p>}
+    {!!otherItems.length && (
+<div class="life-list" data-thread="notes">
+    {otherItems.map((item, order) => (
+      <article
+        id={item.id}
+        class:list={[
+'life-entry',
+{ 'life-entry--text': !item.images.length, 'life-entry--long': item.body.length > 460 },
+]}
+        data-life-entry
+        data-sample={item.sample || undefined}
+        tabindex="-1"
+      >
+        <span class="node-pin" data-pin aria-hidden="true"></span>
+        {!!item.images.length && <LifeAlbum item={item} order={order} />}
+        <div class="life-prose">
+          <div class="life-details">
+            <a class="life-number" href={`#${item.id}`} aria-label={`${number(order)} · ${item.title}`}>{number(order)}</a>
+            {item.sample && <strong>示例</strong>}
+            <span>{item.kind}</span>
+            {item.date && <time datetime={item.date}>{item.date.replaceAll('-', '.')}</time>}
+          </div>
+          <h2>
+            {item.post
+? <a href={item.post}>{item.title}</a>
+: item.title}
+          </h2>
+          {item.body && <div class="life-body" set:html={lifeText(item.body)} />}
+          {item.link && (
+            <a
+              class="life-link"
+              href={item.link.href}
+              target={item.post ? undefined : '_blank'}
+              rel={item.post ? undefined : 'noopener noreferrer'}
+            >{item.link.label} <span aria-hidden="true">{item.post ? '→' : '↗'}</span></a>
+          )}
+        </div>
+      </article>
+    ))}
+    </div>
+)}
+    <LifeThread />
+    <nav class="life-end" aria-label="继续浏览">
+      <a class="life-return" href={`${home}#field`}>← 生活图谱</a>
+      <a href={links[(index + 1) % links.length].href}>{links[(index + 1) % links.length].title} →</a>
+    </nav>
+  </div>
+</Layout>

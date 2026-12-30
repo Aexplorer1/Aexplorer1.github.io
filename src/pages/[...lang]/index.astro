@@ -1,10 +1,4 @@
 ---
-import architectureImage from '@/assets/field/architecture.jpg'
-import landscapeImage from '@/assets/field/landscape.jpg'
-import libraryImage from '@/assets/field/library.jpg'
-import practiceImage from '@/assets/field/practice.jpg'
-import studioImage from '@/assets/field/studio.jpg'
-import workImage from '@/assets/field/work.jpg'
 import FieldMap from '@/components/FieldMap.astro'
 import Footer from '@/components/Footer.astro'
 import Header from '@/components/Header.astro'
@@ -15,104 +9,26 @@ import PathwayIntro from '@/components/PathwayIntro.astro'
 import PostDate from '@/components/PostDate.astro'
 import { allLocales } from '@/config'
 import { getLangFromLocale, getLangRouteParam } from '@/i18n/lang'
-import { getPostPath, getTagPath } from '@/i18n/path'
+import { getPostPath } from '@/i18n/path'
 import Layout from '@/layouts/Layout.astro'
 import { getPosts } from '@/utils/content'
 import { getPostDescription } from '@/utils/description'
-import { getPageInfo } from '@/utils/page'
+import { personalField, readingTopics } from '@/utils/personal-field'
 
 export async function getStaticPaths() {
   return allLocales.map(lang => ({
     params: {
-lang: getLangRouteParam(lang),
+      lang: getLangRouteParam(lang),
     },
   }))
 }
 
 const currentLang = getLangFromLocale(Astro.currentLocale)
 const posts = await getPosts(currentLang)
-const featured = posts[0]
-const indexPosts = posts.slice(1)
-const topics = Array.from(new Set(posts.flatMap(post => post.data.tags ?? [])))
-  .slice(0, 6)
-  .map(label => ({
-    label,
-    href: getTagPath(label, currentLang),
-    postIds: posts.filter(post => post.data.tags.includes(label)).map(post => post.id),
-  }))
-const { getLocalizedPath } = getPageInfo(Astro.url.pathname)
-// A labelled card should always open the named article, even when a new post is pinned.
-function articleCard(slug: string) {
-  const post = posts.find(post => (post.data.abbrlink || post.id) === slug)
-  return post
-    ? {
-        title: post.data.title,
-        href: getPostPath(slug, currentLang),
-      }
-    : { title: 'Recent notes', href: '#index' }
-}
-
-const fieldCards = [
-  {
-    eyebrow: 'WRITING',
-    title: 'Notes in motion',
-    note: 'systems / language / practice',
-    href: '#index',
-    image: studioImage,
-    alt: 'A quiet studio desk with light falling across the room',
-    position: '16,29',
-    labelPosition: '15,40',
-  },
-  {
-    eyebrow: 'ABOUT',
-    title: 'A short biography',
-    note: 'the person behind the index',
-    href: getLocalizedPath('/about/'),
-    image: libraryImage,
-    alt: 'A library shelf with books in warm natural light',
-    position: '28,48',
-    labelPosition: '25,60',
-  },
-  {
-    eyebrow: 'TOPIC',
-    title: topics[0]?.label || 'Attention',
-    note: 'a question worth returning to',
-    href: topics[0]?.href || '#index',
-    image: architectureImage,
-    alt: 'A geometric concrete building seen from below',
-    position: '43,34',
-    labelPosition: '43,22',
-  },
-  {
-    eyebrow: 'PRACTICE',
-    ...articleCard('the-long-work'),
-    note: 'notes on patience and making',
-    image: practiceImage,
-    alt: 'A hand writing in a notebook beside a pencil',
-    position: '67,47',
-    labelPosition: '65,59',
-  },
-  {
-    eyebrow: 'PROJECTS',
-    title: 'Things I am building',
-    note: 'code / experiments / tools',
-    href: 'https://github.com/Aexplorer1',
-    image: workImage,
-    alt: 'A bright modern workspace with desks and plants',
-    external: true,
-    position: '80,21',
-    labelPosition: '67,20',
-  },
-  {
-    eyebrow: 'FIELD NOTE',
-    ...articleCard('systems-and-language'),
-    note: 'where structure meets expression',
-    image: landscapeImage,
-    alt: 'A distant landscape under a wide open sky',
-    position: '86,63',
-    labelPosition: '85,76',
-  },
-]
+const featured = [...posts].sort((a, b) => b.data.pin - a.data.pin)[0]
+const indexPosts = posts.filter(post => post !== featured)
+const topics = readingTopics(posts, currentLang)
+const fieldCards = personalField(posts, currentLang)
 ---
 
 <Layout>
@@ -139,10 +55,16 @@ const fieldCards = [
           <section class="home-intro" data-reveal>
             <div class="eyebrow">PERSONAL ARCHIVE / 01</div>
             <h1>Ideas in progress.</h1>
-            <div class="intro-grid">
-              <p class="intro-lede">记录系统、语言、实践，以及那些需要时间才能看清的问题。</p>
-              <p class="intro-note">A living index of notes, questions, and unfinished work.</p>
-            </div>
+            <figure class="intro-verse">
+              <blockquote cite="https://poets.org/poem/song-myself-51">
+                <p lang="zh" class="verse-zh">我辽阔，我包罗万象。</p>
+                <p lang="en" class="verse-en">I am large, I contain multitudes.</p>
+              </blockquote>
+              <figcaption lang="en">Walt Whitman</figcaption>
+            </figure>
+            <nav class="life-fallback" aria-label="生活栏目">
+              {fieldCards.map(card => <a href={card.href}>{card.title}</a>)}
+            </nav>
             <a class="home-jump" href="#index">向下阅读 <span aria-hidden="true">↓</span></a>
           </section>
 

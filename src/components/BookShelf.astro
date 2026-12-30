@@ -1,0 +1,249 @@
+---
+import type { LifeItem } from '@/utils/personal-field'
+import { Image } from 'astro:assets'
+import { books, readingLinks } from '@/data/books'
+
+interface Props { additions: LifeItem[] }
+const { additions } = Astro.props
+function articleTitle(title: string) {
+  const text = title.trim()
+  return text.startsWith('《') && text.endsWith('》')
+? text
+: `《${text}》`
+}
+const shelf = [
+  ...books,
+  ...additions.filter(item => item.kind === '书').map(item => ({
+    id: item.id,
+    title: item.title,
+    author: '',
+    edition: '',
+    href: item.link?.href,
+    cover: item.images[0]?.image,
+  })),
+]
+const articles = [
+  ...readingLinks.map(link => ({ ...link, id: undefined })),
+  ...additions.filter(item => item.kind === '文章' && item.link).map(item => ({
+    id: item.id,
+    title: item.title,
+    href: item.link!.href,
+    source: new URL(item.link!.href).hostname,
+  })),
+]
+---
+
+<div class="shelf">
+  <section class="shelf-books" id="shelf-books" aria-label="书架">
+    {shelf.map((book) => {
+      const Element = book.href ? 'a' : 'div'
+      const width = book.id === 'karamazov'
+? 1200
+: 660
+      return (
+        <article class="book" data-life-entry id={book.id}>
+          <Element href={book.href} target={book.href ? '_blank' : undefined} rel={book.href ? 'noopener noreferrer' : undefined} title={book.edition || undefined}>
+            <span class="book-slot">
+              <span class="shelf-board" aria-hidden="true"></span>
+              <span class="book-cover">
+                {book.cover && <Image src={book.cover} alt="" width={Math.min(book.cover.width, width)} format="webp" quality={90} loading="eager" />}
+                {!book.cover && <span class="book-cloth" aria-hidden="true">{book.title}</span>}
+              </span>
+            </span>
+            <h2>{book.title}</h2>
+            {book.author && <span class="book-author">{book.author}</span>}
+            {book.edition && <span class="sr-only">{book.edition}，打开书目信息</span>}
+          </Element>
+        </article>
+      )
+    })}
+  </section>
+
+  <section class="shelf-links" id="articles" aria-labelledby="shelf-articles">
+    <header>
+      <div class="life-index" aria-hidden="true">ARTICLES</div>
+      <h2 id="shelf-articles" tabindex="-1">文章</h2>
+    </header>
+    {articles.map(link => (
+      <article id={link.id} data-life-entry={link.id ? true : undefined}>
+      <a class="reading-link" href={link.href} target="_blank" rel="noopener noreferrer">
+        <small>{link.source}</small>
+        <h3>{articleTitle(link.title)}</h3>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <path d="M4.8 19.2 19 5M6.4 5H19v12.6" />
+        </svg>
+      </a>
+      </article>
+    ))}
+  </section>
+</div>
+
+<style>
+  .shelf {
+    container: library / inline-size;
+    --wood-top: #ded2c0;
+    --wood-face: #c7b69e;
+    --wood-edge: #ac987c;
+    --shade: #44280f32;
+  }
+  :global(html.dark) .shelf {
+    --wood-top: #74614d;
+    --wood-face: #5a4837;
+    --wood-edge: #352b20;
+    --shade: #0b06037a;
+  }
+  .shelf-books, .shelf-links { scroll-margin-top: 5.9rem; }
+  .shelf-books {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    isolation: isolate;
+    border-top: 1px solid var(--site-rule);
+    padding: clamp(1.9rem,3vw,3.1rem) 0 0;
+    row-gap: 2.45rem;
+  }
+  .book {
+    --width: min(13.2cqw, 152px);
+    --ledge: clamp(10px,1.05cqw,15px);
+    flex:1 0 calc(20% - .1px);
+    scroll-margin-top: 6rem;
+    text-align:center;
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+  .book > :is(a,div) { display: block; }
+  .book-slot {
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    position: relative;
+    height: calc(var(--width) / .69);
+    margin-bottom: calc(var(--ledge) + 1.3rem);
+  }
+  /* A continuous ledge across each row, behind every book in that row. */
+  .shelf-board {
+    display:none;
+    position:absolute;
+    left:0;
+    z-index:-1;
+    top:calc(100% - var(--ledge) * .44);
+    pointer-events:none;
+    width:100cqw;
+    height:var(--ledge);
+  }
+  .shelf-board::before, .shelf-board::after {
+    content:'';
+    position:absolute;
+    inset:0;
+  }
+  .shelf-board::before {
+    clip-path:polygon(.9% 0,99.1% 0,100% 100%,0 100%);
+    background:linear-gradient(to bottom,var(--wood-face),var(--wood-top) 75%,var(--wood-top));
+  }
+  .shelf-board::after {
+    top:calc(100% - .5px);
+    height:72%;
+    border-radius:0 0 2px 2px;
+    background: linear-gradient(to bottom,var(--wood-face),var(--wood-edge));
+    box-shadow:inset 0 1px #fff2,0 2px 3px var(--shade),0 8px 14px -4px var(--shade);
+  }
+  @container library (width >= 43rem) {
+    .book:nth-child(5n+1) .shelf-board { display:block; }
+  }
+  .book-cover {
+    position: relative;
+    display:block;
+    width:var(--width);
+    aspect-ratio:.69;
+    background:var(--site-rule);
+    overflow:hidden;
+    border-radius:1px 3px 2px 1px;
+    box-shadow:0 2px 3px #170d0655, 2px 6px 12px -5px #31180345, 0 0 1px #29170644;
+    transform-origin:center bottom;
+    transition:transform 290ms var(--site-ease),box-shadow .3s;
+  }
+  .book-cover::after {
+    content: '';
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:linear-gradient(90deg, #12100f2b, #fff1 2.2%, #150d0822 4.4%, #fff0 6%, transparent 98%, #27180f0a);
+    box-shadow:inset 0 0 0 1px #20100514;
+  }
+  .book-cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; max-width:none; }
+  #karamazov .book-cover img { left:-56.4%; top:-25.3%; width:213%; height:150.2%; object-fit:fill; }
+  #solitude .book-cover img { left:-34%; top:-6.9%; width:158.5%; height:112%; object-fit:fill; }
+  #stars .book-cover img { left:-16.5%; top:-5.3%; width:126%; height:112.5%; object-fit:fill; }
+  .book-cloth {
+    display:grid; position:absolute; inset:0; place-items:center;
+    padding:.65rem; color:var(--site-paper); background:var(--site-accent);
+    font:500 clamp(.86rem,1.4vw,1.18rem)/1.6 var(--site-reading);
+  }
+  .book h2 {
+    font: 600 clamp(.98rem,1.26vw,1.2rem)/1.5 var(--site-reading);
+    margin:0 5% .18rem;
+    text-wrap:balance;
+  }
+  .book-author { color:var(--site-muted); font:.85rem/1.48 var(--site-reading); }
+  .book:target h2 { color:var(--site-accent); }
+  @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    .book a:is(:hover,:focus-visible) .book-cover {
+      transform:translateY(-5px);
+      box-shadow:0 3px 4px #2d1c131a,0 12px 14px -6px #31180360;
+    }
+  }
+  @container library (20.25rem <= width < 43rem) {
+    .book { flex-basis:33.32%; --width:min(25cqw,132px); }
+    .book:nth-child(3n+1) .shelf-board { display:block; }
+  }
+  @container library (20.25rem <= width < 30rem) {
+    .book h2 { font-size:.86rem; }
+    .book-author { font-size:.74rem; }
+    .book-slot { margin-bottom:calc(var(--ledge) + 1.02rem); }
+    .shelf-books { row-gap:1.9rem; }
+  }
+  @container library (width < 20.25rem) {
+    .book { flex-basis:49.99%; --width:min(31cqw,122px); }
+    .book:nth-child(2n+1) .shelf-board { display:block; }
+    .book h2 { font-size:.96rem; }
+    .book-author { font-size:.82rem; }
+    .book-slot { margin-bottom:calc(var(--ledge) + 1rem); }
+    .shelf-books { row-gap:2rem; }
+  }
+
+  .shelf-links {
+    padding:clamp(1.75rem,2.2vw,2.5rem) 0 clamp(2.25rem,4.4vw,4.5rem);
+    margin-top:clamp(2.8rem,3.75vw,4rem);
+    border-top:1px solid var(--site-rule);
+  }
+  .shelf-links header { margin-bottom:clamp(1.6rem,3.1vw,2.8rem); }
+  .shelf-links .life-index { color:var(--site-accent); }
+  .shelf-links h2 {
+    margin:.24em 0 0;
+    font:500 clamp(2rem,3.25vw,3.25rem)/1.2 STIX,Aexplorer-UI,var(--site-reading);
+  }
+  .reading-link {
+    display:grid;
+    grid-template-columns:minmax(120px,19%) minmax(0,1fr) auto;
+    align-items:center;
+    gap:1.4rem;
+    padding:1.55rem .12rem;
+    border-top:1px solid var(--site-rule);
+    font:500 clamp(1.35rem,2.07vw,2.05rem)/1.32 STIX,Georgia,serif;
+    overflow-wrap:anywhere;
+  }
+  .reading-link h3 { margin:0; font:inherit; line-break:strict; text-wrap:balance; text-autospace:no-autospace; }
+  .shelf-links article { scroll-margin-top:6rem; }
+  .reading-link small { font:italic 1.06rem/1.5 Georgia,serif; color:var(--site-muted); }
+  .reading-link svg {
+    width:24px; height:24px; stroke:var(--site-accent); stroke-width:1.45;
+    stroke-linecap:round; stroke-linejoin:round; transition:transform .25s var(--site-ease);
+  }
+  .reading-link:is(:hover,:focus-visible) svg { transform:translate(2px,-2px); }
+  @container library (width < 36rem) {
+    .reading-link { grid-template-columns:minmax(0,1fr) 24px; gap:.5rem 1rem; padding:1.2rem 0; }
+    .reading-link small { grid-column:1; font-size:.9rem; }
+    .reading-link h3 { grid-column:1; }
+    .reading-link svg { grid-area:2 / 2; }
+  }
+</style>

@@ -128,27 +128,36 @@ main {
   line-height: 0.98;
 }
 
-.intro-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(180px, 2fr);
-  gap: 64px;
-  max-width: 880px;
-}
-
-.intro-lede,
-.intro-note {
+.home-intro { container: verse / inline-size; }
+.intro-verse {
+  width: fit-content;
+  max-width: 100%;
   margin: 0;
-  line-height: 1.75;
-}
-
-.intro-lede {
-  font-size: 1.25rem;
-  color: var(--site-ink);
-}
-
-.intro-note {
   color: var(--site-muted);
-  font-family: STIX-Italic, Georgia, serif;
+}
+.intro-verse blockquote {
+  display: grid;
+  gap: .65rem;
+  margin: 0;
+}
+.intro-verse p { margin: 0; text-wrap: balance; }
+.verse-zh {
+  color: var(--site-ink);
+  font: 500 1.5rem/1.55 var(--site-reading);
+  letter-spacing: .055em;
+}
+.intro-verse :is(.verse-en, figcaption) { padding-inline-start: clamp(1.5rem, 13cqi, 5.5rem); }
+.verse-en { font: 400 1.23rem/1.5 STIX-Italic, Georgia, serif; }
+.intro-verse figcaption {
+  margin-top: .75rem;
+  text-align: right;
+  font: 400 .95rem/1.5 STIX, Georgia, serif;
+  letter-spacing: .035em;
+}
+.intro-verse figcaption::before { content: '— '; color: var(--site-accent); }
+@container verse (width < 39rem) {
+  .verse-zh { font-size: 1.3rem; }
+  .verse-en { font-size: 1.1rem; }
 }
 
 .home-jump {
@@ -242,6 +251,9 @@ main {
 }
 
 .knowledge-field {
+  container: topics / inline-size;
+  display: grid;
+  grid-template-rows: 1fr auto;
   position: relative;
   min-height: 440px;
   width: 100vw;
@@ -269,13 +281,14 @@ main {
 .field-heading p {
   margin: 0;
   color: var(--site-muted);
+  overflow-wrap: anywhere;
 }
 
 .topic-labels {
-  position: absolute;
-  inset: auto 0 0;
+  position: relative;
   max-width: 1550px;
-  height: 60%;
+  width: 100%;
+  height: 263px;
   margin-inline: auto;
 }
 
@@ -289,7 +302,7 @@ main {
   color: var(--site-ink);
 }
 
-.topic-traces--compact { display: none; }
+.topic-traces--compact, .topic-traces--large { display: none; }
 .topic-traces g {
   stroke: currentColor;
   stroke-width: 0.9;
@@ -298,6 +311,7 @@ main {
 }
 .topic-traces g:has(path + path) { stroke: var(--site-accent); }
 .topic-traces g.is-connected { stroke: var(--site-accent); opacity: 0.95; }
+.topic-traces g.is-example { stroke-width: 1.7; }
 
 @media (prefers-reduced-motion: no-preference) {
   .topic-traces g.is-connected path {
@@ -375,7 +389,7 @@ main {
 @media (max-width: 660px) {
   .topic-traces { display: none; }
   .topic-traces--compact { display: block; }
-  .topic-labels { height: 57%; }
+  .topic-labels { height: 244px; }
   .topic-label {
     left: var(--cx);
     top: var(--cy);
@@ -383,6 +397,28 @@ main {
     font-size: 1rem;
   }
   .topic-label sup { font-size: 0.625rem; }
+}
+
+@container topics (width < 23rem) {
+  .field-heading p { min-height: 2lh; }
+}
+@container topics (width < 20rem) {
+  .topic-labels { height: 14rem; }
+  .topic-traces, .topic-traces--compact { display: none; }
+  .topic-traces--large { display: block; }
+  .topic-label {
+    left: var(--tx);
+    top: var(--ty);
+    max-width: 49%;
+  }
+  .topic-label > span {
+    overflow-wrap: anywhere;
+    white-space: normal;
+    text-align: center;
+  }
+}
+@container topics (width < 15rem) {
+  .field-heading p { min-height: 3lh; }
 }
 
 .index-heading {
@@ -495,19 +531,10 @@ footer a {
     font-size: 52px;
   }
 
-  .intro-grid,
   .featured-grid,
   .index-item {
     grid-template-columns: 1fr;
     gap: 14px;
-  }
-
-  .intro-grid {
-    gap: 12px;
-  }
-
-  .intro-lede {
-    font-size: 1.1rem;
   }
 
   .home-jump {
@@ -1062,7 +1089,7 @@ html.dark .entry-stage {
   position: absolute;
   top: var(--label-y);
   left: var(--label-x);
-  width: min(19vw, 228px);
+  width: min(17.3vw, 228px);
   text-decoration: none;
   pointer-events: auto;
   color: inherit;
@@ -1081,11 +1108,13 @@ html.dark .entry-stage {
 
 .field-label__title {
   display: block;
+  text-wrap: balance;
   margin-top: 4px;
   color: var(--site-ink);
-  font-family: STIX, Aexplorer-UI, Georgia, serif;
-  font-size: clamp(1.12rem, 1.8vw, 1.75rem);
-  line-height: 0.98;
+  font-family: STIX, 'Songti SC', 'Noto Serif CJK SC', serif;
+  font-size: clamp(1.12rem, 1.7vw, 1.6rem);
+  font-weight: 550;
+  line-height: 1.23;
 }
 
 .field-label__note {
@@ -1107,7 +1136,7 @@ html.dark .entry-stage {
   top: var(--card-y);
   left: var(--card-x);
   display: block;
-  width: clamp(38px, 4.6vw, 60px);
+  width: clamp(44px, 5.1vw, 72px);
   color: var(--site-ink);
   text-decoration: none;
   transform: translate(-50%, -50%);
@@ -1394,7 +1423,7 @@ html.dark .entry-stage {
   .home-scene .field-card:not(.field-card--satellite) {
     top: var(--compact-y);
     left: var(--compact-x);
-    width: clamp(34px, 5.3svh, 48px);
+    width: clamp(36px, 5.6svh, 48px);
   }
 
   .field-label {
@@ -1546,3 +1575,35 @@ html.dark .entry-stage {
   .field-map__controls > span:first-child { display: none; }
   .field-map__controls { justify-content: center; }
 }
+
+.field-map__hint :is(b, i) { font: inherit; }
+.field-map__hint i { display: none; }
+@container scene (width < 64rem) or (height < 40.625rem) {
+  .field-map__hint i { display: inline; }
+  .field-map__hint b { display: none; }
+}
+
+/* Keep each record visible. Crop a detail only for a repeated cover. */
+.field-card__detail { position: absolute; inset: 0; overflow: clip; }
+.field-card__detail--crop img { scale: 1.45; }
+.field-card--satellite[data-fragment="0"] img { transform-origin: 22% 22%; }
+.field-card--satellite[data-fragment="1"] img { transform-origin: 75% 78%; }
+.field-card--satellite[data-fragment="2"] img { transform-origin: 78% 20%; }
+
+.field-map__index {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-height: 30px;
+  font-size: .8rem;
+  text-decoration: none;
+  letter-spacing: .02em;
+}
+.field-map__index:is(:hover, :focus-visible) { color: var(--site-accent); }
+
+.field-label__note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.life-fallback { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 24px; }
+.life-fallback a { color: var(--site-accent); text-decoration: underline; text-underline-offset: .25em; }
+[data-motion-ready] .life-fallback { display: none; }
+
+.field-card[data-sideways] img { rotate: -90deg; }

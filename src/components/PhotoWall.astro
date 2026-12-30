@@ -1,0 +1,49 @@
+---
+import type { LifeItem } from '@/utils/personal-field'
+import { getImage, Image } from 'astro:assets'
+
+interface Props {
+  items: LifeItem[]
+  section: string
+}
+
+const { items, section } = Astro.props
+const full = await Promise.all(items.map(({ images: [first] }) => getImage({
+  src: first.image,
+  width: Math.min(first.image.width, 1660),
+  quality: 87,
+  format: 'webp',
+})))
+---
+
+<div class="photo-wall heti no-heti" data-photo-wall={section} data-count={items.length} data-thread="photos">
+  {items.map((item, index) => {
+    const { image, alt, sideways } = item.images[0]
+    return (
+      <article id={item.id} class="photo-print" data-life-entry data-sideways={sideways || undefined}>
+        <span class="node-pin" data-pin aria-hidden="true"></span>
+        <div class="print-frame">
+          <div class="print-window">
+            <Image
+              src={image}
+              alt={alt}
+              width={Math.min(image.width, sideways ? 260 : 440)}
+              quality={84}
+              format="webp"
+              loading={index < 4
+? 'eager'
+: 'lazy'}
+              data-viewer-src={full[index].src}
+              data-sideways={sideways || undefined}
+            />
+          </div>
+        </div>
+        <div class="print-note">
+          <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <h2>{item.title}</h2>
+          {item.date && <time datetime={item.date}>{item.date}</time>}
+        </div>
+      </article>
+    )
+  })}
+</div>

@@ -38,7 +38,17 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
   const listeners = new AbortController()
   const { signal } = listeners
   const fieldPathLengths = fieldPaths.map(path => path.getTotalLength())
-  const enteringAtIndex = !resume && window.location.hash === '#index'
+  const topicsSection = root.querySelector<HTMLElement>('#topics')
+  const readingSection = (hash: string) => {
+    if (hash === '#index')
+      return indexSection
+    return hash === '#topics'
+      ? topicsSection
+      : null
+  }
+  const landing = resume
+    ? null
+    : readingSection(window.location.hash)
   const enteringAtMap = resume
     ? !resume.reading
     : window.location.hash === '#field'
@@ -174,7 +184,7 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
   let travelDirection = 0
   const setStage = (next: SceneStage) => {
     // A fragment labels a destination, not all future visits to this page.
-    if (stage !== next && ((stage === 'main' && location.hash === '#index') || (stage === 'map' && location.hash === '#field')))
+    if (stage !== next && ((stage === 'main' && readingSection(location.hash)) || (stage === 'map' && location.hash === '#field')))
       history.replaceState(history.state, '', location.pathname + location.search)
     const order = { intro: 0, map: 1, main: 2 }
     travelDirection = Math.sign(order[next] - order[stage])
@@ -601,15 +611,15 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
   let reveal: gsap.core.Tween | undefined
   // A direct URL can refocus the fragment after modules have run.
   // Keep focus on the short heading, never on the entire list.
-  if (enteringAtIndex && !historyY) {
+  if (landing && !historyY) {
     window.addEventListener('load', () => {
-      if (!isCleanedUp && location.hash === '#index' && (document.activeElement === document.body || document.activeElement === indexSection))
-        indexSection.querySelector('h2')?.focus({ preventScroll: true })
+      if (!isCleanedUp && readingSection(location.hash) === landing && (document.activeElement === document.body || document.activeElement === landing))
+        landing.querySelector('h2')?.focus({ preventScroll: true })
     }, { signal, once: true })
   }
 
   // Route explicit anchors before the scroll trigger takes ownership of the scene.
-  const openIndex = (savedPosition = 0) => {
+  const openReading = (savedPosition = 0, section = indexSection) => {
     cancelScrollTween()
     mainTransition?.kill()
     lockNavigation(250)
@@ -628,8 +638,8 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
       window.scrollTo({ top: savedPosition, behavior: 'instant' })
     }
     else {
-      indexSection.scrollIntoView({ behavior: 'instant', block: 'start' })
-      indexSection.querySelector('h2')?.focus({ preventScroll: true })
+      section.scrollIntoView({ behavior: 'instant', block: 'start' })
+      section.querySelector('h2')?.focus({ preventScroll: true })
     }
     mainInterface.style.removeProperty('transition')
   }
@@ -649,7 +659,7 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
     }
     if (event.key === 'End' && stage !== 'main') {
       event.preventDefault()
-      openIndex(document.documentElement.scrollHeight)
+      openReading(document.documentElement.scrollHeight)
       return
     }
     const direction = event.key === 'PageDown'
@@ -683,12 +693,17 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
       enterMap()
       return
     }
-    if (anchor.hash !== '#index')
+    const section = readingSection(anchor.hash)
+    if (!section)
       return
     event.preventDefault()
-    if (window.location.hash !== '#index')
+    // A swipe into the graph keeps the landing URL unchanged. Remember
+    // that stage before jumping to the index so Back can reopen the graph.
+    if (fieldMap.contains(anchor) && window.location.hash !== '#field')
+      history.replaceState(history.state, '', '#field')
+    if (window.location.hash !== anchor.hash)
       history.pushState(history.state, '', anchor.href)
-    openIndex()
+    openReading(0, section)
   }
 
   const handleHash = () => {
@@ -696,8 +711,9 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
     // Astro's page identity so Back can swap the page as well as the URL.
     if (history.state === null && routeState)
       history.replaceState({ ...routeState, scrollX: window.scrollX, scrollY: window.scrollY }, '')
-    if (window.location.hash === '#index') {
-      openIndex()
+    const section = readingSection(window.location.hash)
+    if (section) {
+      openReading(0, section)
     }
     else if (window.location.hash === '#field') {
       if (reducedMotion)
@@ -772,7 +788,7 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
     window.addEventListener('touchend', handleTouchEnd, { signal, passive: true })
     window.addEventListener('touchcancel', handleTouchEnd, { signal, passive: true })
 
-    if (!enteringAtIndex && !restoredY) {
+    if (!landing && !restoredY) {
       reveal = gsap.from('[data-reveal]', {
         opacity: 0,
         y: 8,
@@ -788,7 +804,7 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
   if (resume?.reading) {
     // The two scenes have different heights and the return control disappears
     // in static mode. Use a content landmark, not the old pixel scroll offset.
-    openIndex(getMainStart())
+    openReading(getMainStart())
     const delta = indexSection.getBoundingClientRect().top - resume.indexTop
     window.scrollTo({
       top: Math.max(getMainStart(), window.scrollY + delta),
@@ -798,20 +814,20 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
   else if (resume && reducedMotion) {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
-  else if (enteringAtIndex) {
+  else if (landing) {
     const saved = historyY >= getMainStart()
       ? historyY
       : 0
-    openIndex(saved)
+    openReading(saved, landing)
     void document.fonts.ready.then(() => {
-      if (!isCleanedUp && !saved && root.isConnected && window.location.hash === '#index' && performance.now() < navigationLockUntil)
-        indexSection.scrollIntoView({ behavior: 'instant', block: 'start' })
+      if (!isCleanedUp && !saved && root.isConnected && readingSection(location.hash) === landing && performance.now() < navigationLockUntil)
+        landing.scrollIntoView({ behavior: 'instant', block: 'start' })
     })
   }
   else if (!reducedMotion && (enteringAtMap || restoredY >= getSceneStop(0.25))) {
     transition.progress(1).pause()
     if (!enteringAtMap && restoredY >= getMainStart() - 4) {
-      openIndex(restoredY)
+      openReading(restoredY)
     }
     else {
       setStage('map')
