@@ -211,6 +211,7 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
   let horizontalUntil = 0
   const zoomed = () => (window.visualViewport?.scale ?? 1) > 1.01
   let touchGestureHandled = false
+  let touchOnLink = false
   let touchStartedAtMainStart = false
 
   const getSceneStart = () => window.scrollY + scene.getBoundingClientRect().top
@@ -554,6 +555,7 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
   }
   const handleTouchStart = (event: TouchEvent) => {
     const single = event.touches.length === 1 && !zoomed()
+    touchOnLink = single && event.target instanceof Element && Boolean(event.target.closest('a[data-node]'))
     touchStartX = single ? event.touches[0].clientX : 0
     touchStartY = single ? event.touches[0].clientY : null
     horizontalUntil = single
@@ -580,7 +582,7 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
       touchStartY = null
       return
     }
-    if (Math.abs(deltaY) < 12)
+    if (Math.abs(deltaY) < (touchOnLink ? 24 : 12))
       return
     const direction = deltaY > 0
       ? 1

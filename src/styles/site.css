@@ -1268,6 +1268,27 @@ html.dark .entry-stage {
   color: var(--site-ink);
 }
 
+.field-map__status:not(:empty) {
+  position:absolute;
+  z-index:6;
+  bottom:23px;
+  left:50%;
+  transform:translateX(-50%);
+  max-width:46%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  pointer-events:none;
+  color:var(--site-accent);
+  font:.8rem/28px var(--site-sans);
+}
+.field-map__status:not(:empty) + .field-map__continue { opacity:0; pointer-events:none; }
+@media (max-width:767px) {
+  .field-map__status:not(:empty) { bottom:65px; max-width:85%; }
+}
+@media (orientation:landscape) and (max-height:540px) {
+  .field-map__status:not(:empty) { left:18px; bottom:14px; transform:none; }
+}
 .field-map__continue-line {
   display: block;
   width: 34px;
@@ -1429,6 +1450,16 @@ html.dark .entry-stage {
 }
 
 @media (hover: none) and (pointer: coarse) {
+  .field-map__graph a[data-node] {
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:color-mix(in srgb,var(--site-accent) 18%,transparent);
+  }
+  .field-map__graph a[data-node] img { pointer-events:none; }
+  .field-map__graph .field-label::before {
+    content:'';
+    position:absolute;
+    inset:-6px;
+  }
   .home-scene .field-card:hover {
     z-index: auto;
     filter: none;
@@ -1755,8 +1786,8 @@ html[data-intro-pending] .field-map__continue {
     position:absolute;
     top:50%;
     left:50%;
-    width:42px;
-    height:42px;
+    width:44px;
+    height:44px;
     transform:translate(-50%,-50%);
   }
   .home-scene .field-card__media { transform-origin:center; }

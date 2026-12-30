@@ -190,6 +190,8 @@ const satelliteNodes = [
           <a
             class="field-label"
             data-node={index}
+            data-astro-reload
+            data-astro-prefetch="false"
             href={card.href}
             tabindex="-1"
             style={`${compactPosition(index)};--label-x:${card.labelPosition.split(',')[0]}%;--label-y:${card.labelPosition.split(',')[1]}%`}
@@ -207,6 +209,8 @@ const satelliteNodes = [
             class="field-card"
             data-node={index}
             data-field-card
+            data-astro-reload
+            data-astro-prefetch="false"
             data-life={card.key}
             data-sideways={card.sideways || undefined}
             href={card.href}
@@ -230,6 +234,8 @@ const satelliteNodes = [
             <a
               class="field-card field-card--satellite"
               data-field-card
+              data-astro-reload
+              data-astro-prefetch="false"
               data-satellite-index={index}
               data-portrait={Boolean(details[index]) || undefined}
               data-node={cardIndex}
@@ -284,6 +290,7 @@ const satelliteNodes = [
       </span>
     </div>
 
+    <span class="field-map__status" role="status" data-field-status></span>
     <button class="field-map__continue motion-prompt" type="button" data-field-continue>
       <span class="field-map__continue-line"></span>
       <span>下滑进入完整宇宙</span>
@@ -302,6 +309,46 @@ function linkLabels() {
   graph.dataset.bound = 'true'
   const nodes = Array.from(graph.querySelectorAll<HTMLElement>('[data-node]'))
   const select = connectField(graph)
+  // Touch links work natively even while the page router is loading.
+  // Keep hover previews and client-side transitions for desktop pointers.
+  const mouse = matchMedia('(hover: hover) and (pointer: fine)')
+  if (mouse.matches) {
+    for (const node of nodes) {
+      node.removeAttribute('data-astro-reload')
+      node.removeAttribute('data-astro-prefetch')
+    }
+  }
+  const status = graph.closest('[data-field-map]')?.querySelector<HTMLElement>('[data-field-status]')
+  let resetTimer: number | undefined
+  const clearStatus = () => {
+    window.clearTimeout(resetTimer)
+    if (status)
+      status.textContent = ''
+  }
+  graph.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+      return
+    const link = event.target instanceof Element
+      ? event.target.closest<HTMLAnchorElement>('a[data-node]')
+      : null
+    if (!link || !link.hasAttribute('data-astro-reload'))
+      return
+    if (location.hash !== '#field')
+      history.replaceState(history.state, '', '#field')
+    if (status) {
+      clearStatus()
+      const label = link.dataset.chapter || graph.querySelector(`.field-label[data-node="${link.dataset.node}"] .field-label__title`)?.textContent
+      status.textContent = label
+        ? `正在打开「${label}」…`
+        : '正在打开…'
+      resetTimer = window.setTimeout(clearStatus, 10000)
+    }
+  })
+  window.addEventListener('pageshow', clearStatus)
+  document.addEventListener('astro:before-swap', () => {
+    window.removeEventListener('pageshow', clearStatus)
+    clearStatus()
+  }, { once: true })
   const captions = nodes.filter(node => node.classList.contains('field-label')).map((node) => {
     const caption = node.querySelector<HTMLElement>('.field-label__note')!
     return { key: node.dataset.node, caption, text: caption.textContent }
@@ -325,6 +372,8 @@ function linkLabels() {
     }
   }
   const update = (event: Event) => {
+    if (!mouse.matches || (event instanceof PointerEvent && event.pointerType === 'touch'))
+      return
     const target = event.target instanceof Element
       ? event.target.closest<HTMLElement>('[data-node]')
       : null

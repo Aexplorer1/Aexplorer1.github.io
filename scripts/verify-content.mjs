@@ -497,3 +497,15 @@ test('the first gallery images travel with the page and full images stay on dema
     }
   }
 })
+
+test('map pictures and captions can navigate without the client router', () => {
+  const home = parse(readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8'))
+  const links = home.querySelectorAll('[data-field-map-graph] a[data-node]')
+  assert.ok(links.length >= 12)
+  for (const link of links) {
+    assert.ok(link.hasAttribute('data-astro-reload'))
+    assert.equal(link.getAttribute('data-astro-prefetch'), 'false')
+    assert.match(link.getAttribute('href'), /^\/(?:life|posts)\//)
+  }
+  assert.equal(home.querySelector('[data-field-status]').getAttribute('role'), 'status')
+})
