@@ -5,7 +5,7 @@
         <title>Aexplorer</title>
         <link>https://aexplorer1.github.io/</link>
         <description>A quiet index of ideas, systems, language, and the long work of becoming.</description>
-        <lastBuildDate>Tue, 25 Aug 2026 12:05:48 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 04 Aug 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>Astro-Theme-Retypeset with Feed for Node.js</generator>
         <language>zh</language>
@@ -19,10 +19,6 @@
             <description><![CDATA[我们如何决定什么值得被长期看见，往往比我们知道什么更重要。]]></description>
             <content:encoded><![CDATA[<p>注意力不是资源管理的技巧，而是一种长期选择。</p>
 <p>当一个问题持续出现在不同的工作、阅读和对话里，它就开始拥有自己的地形。这个站点会记录那些仍在变化的问题，而不是只展示已经整理好的答案。</p>
-<blockquote>
-<p>[!NOTE]
-这是新 Astro 站点的临时测试文章，未来会由 Obsidian 内容替换。</p>
-</blockquote>
 <h2>记录的尺度</h2>
 <pre><code>flowchart LR
     A[观察] --&gt; B[记录]
@@ -55,9 +51,6 @@
             <pubDate>Tue, 02 Jun 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[有些工作没有清晰的完成线，只有一次又一次更准确的返回。]]></description>
             <content:encoded><![CDATA[<p>所谓长期工作，不是把速度放慢，而是接受理解需要多次抵达。</p>
-<p>:::warning[测试提示]
-这段内容只是站点视觉和 Markdown 渲染的占位数据。
-:::</p>
 ]]></content:encoded>
             <author>Aexplorer</author>
         </item>
@@ -66,7 +59,7 @@
             <link>https://aexplorer1.github.io/posts/obsidian-data-structures-02/</link>
             <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-data-structures-02/</guid>
             <pubDate>Fri, 19 Dec 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[根据历年真题规律，建议重点掌握： 链表 ：反转、合并、重排、环检测 树 ：遍历（前序、中序、后序、层次）、重建二叉树 图 ：DFS、BFS、最短路径、最小生成树 排序 ：快速排序、归并排序、堆排序 cpp typedef struct Node { int data; struct Node nex]]></description>
+            <description><![CDATA[根据历年真题规律，建议重点掌握： 链表：反转、合并、重排、环检测 树：遍历（前序、中序、后序、层次）、重建二叉树 图：DFS、BFS、最短路径、最小生成树 排序：快速排序、归并排序、堆排序 cpp typedef struct Node { int data; struct Node nex]]></description>
             <content:encoded><![CDATA[<h3>备考建议</h3>
 <p>根据历年真题规律，建议重点掌握：</p>
 <ul>
@@ -615,7 +608,7 @@ cout &lt;&lt; endl;
             <link>https://aexplorer1.github.io/posts/obsidian-probability-01/</link>
             <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-probability-01/</guid>
             <pubDate>Wed, 17 Dec 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[定义 ：一次伯努利试验中，事件A发生的次数X的分布。X只取0或1。 符号表示 ： $X \sim B(1, p)$ 或 $X \sim Bernoulli(p)$ 分布律 ： $$P\{X = k\} = p^k (1 p)^{1 k}, \quad k = 0, 1$$ 期望 ： $E(X) = ]]></description>
+            <description><![CDATA[定义：一次伯努利试验中，事件A发生的次数X的分布。]]></description>
             <content:encoded><![CDATA[<h2>一、离散型随机变量及其分布</h2>
 <h3>1. 0-1分布（伯努利分布）</h3>
 <ul>
@@ -824,7 +817,7 @@ $$</li>
             <link>https://aexplorer1.github.io/posts/obsidian-probability-04/</link>
             <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-probability-04/</guid>
             <pubDate>Tue, 02 Dec 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[设 $A, B$ 为两个随机事件，称 $A$ 与 $B$ 相互独立 ，如果满足： $$P(AB) = P(A)P(B)$$ 1. 条件概率形式 （要求分母概率非零）： $P(A|B) = P(A)$ $P(B|A) = P(B)$ 2. 条件概率相等 ： $P(A|B) = P(A|\overlin]]></description>
+            <description><![CDATA[基本定义 · 独立性的继承性 · 多个事件的独立性]]></description>
             <content:encoded><![CDATA[<h2>1. 基本定义</h2>
 <p>设 $A, B$ 为两个随机事件，称 $A$ 与 $B$ <strong>相互独立</strong>，如果满足：
 $$P(AB) = P(A)P(B)$$</p>
@@ -944,7 +937,7 @@ $$P(A|B) + 1 - P(A|\overline{B}) = 1 \Rightarrow P(A|B) = P(A|\overline{B}).$$
             <link>https://aexplorer1.github.io/posts/obsidian-computer-networks-02/</link>
             <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-computer-networks-02/</guid>
             <pubDate>Mon, 01 Dec 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[可靠传输协议通过 确认（ACK） 和 超时重传 机制，确保数据帧能够正确、有序地交付给接收方。主要分为三种协议： 1. 停止 等待协议（Stop and Wait, S W） 2. 后退N帧协议（Go Back N, GBN） 3. 选择重传协议（Selective Repeat, SR） 三者核心]]></description>
+            <description><![CDATA[可靠传输协议通过 确认（ACK） 和 超时重传 机制，确保数据帧能够正确、有序地交付给接收方。]]></description>
             <content:encoded><![CDATA[<h2>概述</h2>
 <p>可靠传输协议通过<strong>确认（ACK）</strong> 和<strong>超时重传</strong>机制，确保数据帧能够正确、有序地交付给接收方。主要分为三种协议：</p>
 <ol>
@@ -1093,7 +1086,7 @@ $$P(A|B) + 1 - P(A|\overline{B}) = 1 \Rightarrow P(A|B) = P(A|\overline{B}).$$
             <link>https://aexplorer1.github.io/posts/obsidian-linear-algebra-07/</link>
             <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-linear-algebra-07/</guid>
             <pubDate>Sat, 29 Nov 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[一个$n$阶矩阵$A$的秩为1，当且仅当存在非零列向量$\alpha$和$\beta$，使得： $$A = \alpha \beta^T$$ 其中，$\alpha$和$\beta$是$n$维列向量。 行/列成比例 ：矩阵的任意两行（或两列）均成比例 分解形式 ：能表示为两个向量的外积 行列式 ：当$]]></description>
+            <description><![CDATA[秩1矩阵的定义与识别 · 秩1矩阵的核心性质 · 解题技巧与典型题型]]></description>
             <content:encoded><![CDATA[<h2>考研数学中秩1矩阵的全面总结</h2>
 <h3>一、秩1矩阵的定义与识别</h3>
 <h4>1. 定义</h4>
@@ -1235,7 +1228,7 @@ $$(E + A)^{-1} = E - \frac{1}{1 + \operatorname{tr}(A)} A$$</p>
             <link>https://aexplorer1.github.io/posts/obsidian-computer-networks-01/</link>
             <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-computer-networks-01/</guid>
             <pubDate>Sun, 23 Nov 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[这两个定理是数据通信领域的基石，分别从不同角度描述了信道的极限传输能力。 核心思想 ：在<font color=" ff0000" 理想无噪声</font 的信道中， 带宽 和 码元状态数 共同决定了极限数据传输速率。 关注点 ： 码间串扰 。由于信道带宽有限，高频分量会衰减，导致码元波形失真、相互]]></description>
+            <description><![CDATA[这两个定理是数据通信领域的基石，分别从不同角度描述了信道的极限传输能力。]]></description>
             <content:encoded><![CDATA[<p>这两个定理是数据通信领域的基石，分别从不同角度描述了信道的极限传输能力。</p>
 <hr />
 <h2>一、核心概念总结</h2>
@@ -1435,7 +1428,7 @@ D. 32</p>
             <link>https://aexplorer1.github.io/posts/obsidian-data-structures-04/</link>
             <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-data-structures-04/</guid>
             <pubDate>Sun, 23 Nov 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[KMP 算法的精髓在于：当模式串与主串发生失配时，模式串能够向右“智能地”滑动多位，而不是仅仅一位。 next 数组和 nextval 数组就是用来指导这个“智能滑动”的。 定义 ： next[j] 表示在模式串的第 j 个字符（下标从 1 开始）与主串发生失配时， 下一次匹配 应该跳转到模式串的哪]]></description>
+            <description><![CDATA[KMP 算法的精髓在于：当模式串与主串发生失配时，模式串能够向右“智能地”滑动多位，而不是仅仅一位。]]></description>
             <content:encoded><![CDATA[<h3>核心思想</h3>
 <p>KMP 算法的精髓在于：当模式串与主串发生失配时，模式串能够向右“智能地”滑动多位，而不是仅仅一位。<code>next</code> 数组和 <code>nextval</code> 数组就是用来指导这个“智能滑动”的。</p>
 <hr />
@@ -1752,7 +1745,7 @@ D. 32</p>
             <link>https://aexplorer1.github.io/posts/obsidian-operating-systems-01/</link>
             <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-operating-systems-01/</guid>
             <pubDate>Sun, 23 Nov 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[设备分配依赖以下四类数据结构，用于记录资源状态及从属关系： | 数据结构 | 作用 | 关键字段 | | | | | | 设备控制表（DCT） | 记录单个设备的属性及状态。 | 设备类型、设备标识符、设备状态（忙/闲）、指向控制器表的指针、设备队列指针等。 | | 控制器控制表（COCT） | 记]]></description>
+            <description><![CDATA[设备分配依赖以下四类数据结构，用于记录资源状态及从属关系]]></description>
             <content:encoded><![CDATA[<hr />
 <h4><strong>一、设备分配核心数据结构</strong></h4>
 <p>设备分配依赖以下四类数据结构，用于记录资源状态及从属关系：</p>
@@ -1915,7 +1908,7 @@ D. 32</p>
             <link>https://aexplorer1.github.io/posts/obsidian-computer-architecture-05/</link>
             <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-computer-architecture-05/</guid>
             <pubDate>Mon, 17 Nov 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[基于指令流和数据流的数量，计算机体系结构分为四类： 1. SISD（单指令流单数据流） 传统串行计算机结构（如单处理器）。 一个处理器 + 一个存储器，指令顺序串行执行。 可通过流水线、多功能部件、存储器交叉存取提速。 2. SIMD（单指令流多数据流） 数据级并行 ：一个指令控制部件 + 多个处理]]></description>
+            <description><![CDATA[基于指令流和数据流的数量，计算机体系结构分为四类： 1. SISD（单指令流单数据流） 传统串行计算机结构（如单处理器）。]]></description>
             <content:encoded><![CDATA[<h4>5.7.1 SISD、SIMD、MIMD 的基本概念</h4>
 <p>基于指令流和数据流的数量，计算机体系结构分为四类：</p>
 <ol>
@@ -2069,7 +2062,7 @@ D. 32</p>
             <link>https://aexplorer1.github.io/posts/obsidian-computer-architecture-06/</link>
             <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-computer-architecture-06/</guid>
             <pubDate>Mon, 17 Nov 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[1. 写命中： CPU 要写入的数据地址 正好在 缓存中找到（缓存命中）。 2. 写未命中： CPU 要写入的数据地址 不在 缓存中（缓存未命中）。 3. 数据块/行： 缓存和主存之间数据传输的基本单位。缓存是按块/行组织的。 | 策略 | 写命中时的行为 | 写未命中时的行为 | | : | : ]]></description>
+            <description><![CDATA[1. 写命中： CPU 要写入的数据地址 正好在 缓存中找到（缓存命中）。]]></description>
             <content:encoded><![CDATA[<h2>核心概念定义</h2>
 <ol>
 <li><strong>写命中：</strong> CPU 要写入的数据地址<strong>正好在</strong>缓存中找到（缓存命中）。</li>
@@ -2179,7 +2172,7 @@ D. 32</p>
             <link>https://aexplorer1.github.io/posts/obsidian-data-structures-03/</link>
             <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-data-structures-03/</guid>
             <pubDate>Mon, 17 Nov 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[6. 修改递归方式实现的图的深度优先搜索（DFS）算法，将输出（访问）顶点信息的语句移到退出递归前（即执行输出语句后立刻退出递归）。采用修改后的算法遍历有向无环图 \( G \)，若输出结果中包含 \( G \) 中的全部顶点，则输出的顶点序列是 \( G \) 的（ ）。 A. 拓扑有序序列 B.]]></description>
+            <description><![CDATA[6. 修改递归方式实现的图的深度优先搜索（DFS）算法，将输出（访问）顶点信息的语句移到退出递归前（即执行输出语句后立刻退出递归）。]]></description>
             <content:encoded><![CDATA[<h2>真题题目</h2>
 <ol>
 <li>修改递归方式实现的图的深度优先搜索（DFS）算法，将输出（访问）顶点信息的语句移到退出递归前（即执行输出语句后立刻退出递归）。采用修改后的算法遍历有向无环图 ( G )，若输出结果中包含 ( G ) 中的全部顶点，则输出的顶点序列是 ( G ) 的（ ）。</li>
@@ -2242,7 +2235,7 @@ D. 深度优先搜索序列</p>
             <link>https://aexplorer1.github.io/posts/obsidian-computer-architecture-02/</link>
             <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-computer-architecture-02/</guid>
             <pubDate>Sun, 12 Oct 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[主频（Clock Rate / Clock Frequency） 是指 CPU每秒钟发出多少个时钟信号 ，单位是 Hz（赫兹）。 例如： 1 GHz = 10⁹ Hz = 每秒 10亿 个时钟周期 计算机 CPU 的操作由一个“节拍器”控制，这个节拍器就是 系统时钟 。 主频就像这个节拍器的“速度”]]></description>
+            <description><![CDATA[主频（Clock Rate / Clock Frequency） 是指 CPU每秒钟发出多少个时钟信号，单位是 Hz（赫兹）。]]></description>
             <content:encoded><![CDATA[<h1>一、“主频”是什么？我们从直觉 + 本质 + 类比来理解。</h1>
 <hr />
 <h3>1、定义：</h3>
@@ -2451,7 +2444,7 @@ $$</p>
             <link>https://aexplorer1.github.io/posts/obsidian-computer-architecture-03/</link>
             <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-computer-architecture-03/</guid>
             <pubDate>Sun, 12 Oct 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[定点数的移位操作 $$[x] {\text{原}} = \begin{cases} x, & 0 \leq x < 2^n \\ 2^n x = 2^n + |x|, & 2^n < x \leq 0 \end{cases}$$ 符号位 ：最高位（0正1负） 数值位 ：绝对值二进制 表示范围 ：$ ]]></description>
+            <description><![CDATA[原码表示法 · 补码表示法 · 变形补码（模4补码）]]></description>
             <content:encoded><![CDATA[<p>定点数的移位操作</p>
 <h1>定点数的机器数表示总结</h1>
 <h2>1. 原码表示法</h2>
@@ -2769,7 +2762,7 @@ OF=Cn⊕Cn−1=1⊕1=0OF = C_n \oplus C_{n-1} = 1 \oplus 1 = 0<br />
             <link>https://aexplorer1.github.io/posts/obsidian-computer-networks-03/</link>
             <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-computer-networks-03/</guid>
             <pubDate>Sun, 12 Oct 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[核心问题 ：网络层使用 IP地址 进行寻址，而数据链路层使用 MAC地址 （硬件地址）来实际传输帧。一台主机如何知道目标IP地址对应的MAC地址？ 解决方案 ： 地址解析协议 (Address Resolution Protocol, ARP) 应运而生。它负责根据本网内的 IP地址 解析出其对应的]]></description>
+            <description><![CDATA[核心问题：网络层使用 IP地址 进行寻址，而数据链路层使用 MAC地址 （硬件地址）来实际传输帧。]]></description>
             <content:encoded><![CDATA[<hr />
 <h1>一、ARP协议</h1>
 <h2>1. 概述：ARP的作用</h2>
@@ -3104,7 +3097,7 @@ OF=Cn⊕Cn−1=1⊕1=0OF = C_n \oplus C_{n-1} = 1 \oplus 1 = 0<br />
             <link>https://aexplorer1.github.io/posts/obsidian-data-structures-01/</link>
             <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-data-structures-01/</guid>
             <pubDate>Sun, 12 Oct 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[设有有环无环图（DAG），弧 $((u\to v))$ 表示一个活动（duration 为 $w {uv}$），顶点表示事件（事件发生意味着所有进入该事件的活动都完成）。 顶点的 最早发生时间 $E(v)$：在不违反前置约束的前提下，事件 $v$ 最早可以发生的时间。 递推公式： $$ E(v)=\]]></description>
+            <description><![CDATA[基本定义 · 直观含义（用语言解释） · 纠正 / 明确你原来的推理]]></description>
             <content:encoded><![CDATA[<h1>1) 基本定义</h1>
 <p>设有有环无环图（DAG），弧 $((u\to v))$ 表示一个活动（duration 为 $w_{uv}$），顶点表示事件（事件发生意味着所有进入该事件的活动都完成）。</p>
 <ul>
@@ -3196,7 +3189,7 @@ $$<br />
             <link>https://aexplorer1.github.io/posts/obsidian-linear-algebra-03/</link>
             <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-linear-algebra-03/</guid>
             <pubDate>Sun, 12 Oct 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[本节聚焦线性代数中最核心的两个方程： 1. 齐次系统 $A\vec{x}=0$ —— 零空间 & 基础解系 2. 非齐次系统 $A\vec{x}=\vec b$ —— 列空间 & 通解结构 它们不仅是方程求解的基石，更为 特征值/特征向量 等高级主题打下坚实几何与代数基础。 求解 $$ A\vec{]]></description>
+            <description><![CDATA[齐次系统 —— 零空间与基础解系 · 非齐次系统 —— 列空间与通解结构 · 为特征值/特征向量做铺垫]]></description>
             <content:encoded><![CDATA[<blockquote>
 <p>本节聚焦线性代数中最核心的两个方程：</p>
 <ol>
@@ -3554,7 +3547,7 @@ $f = kx_1^2 + 2x_2^2 - 2x_3^2 + 2m x_1 x_3$，由特征值和为1、积为-12得
             <link>https://aexplorer1.github.io/posts/obsidian-linear-algebra-06/</link>
             <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-linear-algebra-06/</guid>
             <pubDate>Sun, 12 Oct 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[——by Aexplorer 矩阵乘法 $AB$ 的第 $j$ 列，是 $A$ 的列向量按 $B$ 第 $j$ 列的系数加权求和。 定义两个矩阵： $$ A = \begin{bmatrix} 1 & 0 & 2 \\ 2 & 1 & 0 \\ 0 & 3 & 1 \end{bmatrix}, \q]]></description>
+            <description><![CDATA[列视角思路总览 · 矩阵乘法的“行视角”理解法（Row Picture）]]></description>
             <content:encoded><![CDATA[<p><em><strong>——by Aexplorer</strong></em></p>
 <h1>列视角思路总览</h1>
 <blockquote>
@@ -3777,7 +3770,7 @@ $$
             <link>https://aexplorer1.github.io/posts/obsidian-operating-systems-02/</link>
             <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-operating-systems-02/</guid>
             <pubDate>Sun, 12 Oct 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[设备驱动程序 是操作系统I/O系统的核心模块，负责 高层软件（如文件系统）与设备控制器之间的通信 ，将抽象的I/O请求（如 read 、 write ）转换为具体的硬件操作指令，并管理设备的运行状态。 1. 抽象到具体的转换 将上层发来的 抽象I/O请求 转换为设备控制器能识别的 具体操作序列 。 ]]></description>
+            <description><![CDATA[设备驱动程序 是操作系统I/O系统的核心模块，负责 高层软件（如文件系统）与设备控制器之间的通信，将抽象的I/O请求（如 read、 write）转换为具体的硬件操作指令，并管理设备的运行状态。]]></description>
             <content:encoded><![CDATA[<h4><strong>1. 设备驱动程序概述</strong></h4>
 <p><strong>设备驱动程序</strong>是操作系统I/O系统的核心模块，负责<strong>高层软件（如文件系统）与设备控制器之间的通信</strong>，将抽象的I/O请求（如<code>read</code>、<code>write</code>）转换为具体的硬件操作指令，并管理设备的运行状态。</p>
 <hr />
@@ -3984,7 +3977,7 @@ $$
             <link>https://aexplorer1.github.io/posts/obsidian-probability-02/</link>
             <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-probability-02/</guid>
             <pubDate>Sun, 12 Oct 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[设随机变量 $X$ 的概率密度为： $$ f X(x)= \begin{cases} \frac12, & 1<x<0,\\ \frac14, & 0\le x<2,\\ 0, & \text{其他}. \end{cases} $$ 令 $Y = X^2$，求 $Y$ 的概率密度 $f Y(y)$。]]></description>
+            <description><![CDATA[例题描述 · 分布函数法（定义法）本质 · 本质小结]]></description>
             <content:encoded><![CDATA[<h1>连续随机变量函数分布 —— 定义法（CDF法）</h1>
 <hr />
 <h2>一、例题描述</h2>
@@ -4138,7 +4131,7 @@ $$</p>
             <link>https://aexplorer1.github.io/posts/obsidian-probability-03/</link>
             <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-probability-03/</guid>
             <pubDate>Sun, 12 Oct 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[题目 ：假设大型设备在任意长度为 $t$ 的时间内发生故障的次数 $N(t)$ 服从参数为 $\lambda$ 的泊松过程（速率为 $\lambda$）。 (1) 求相邻两次故障之间时间间隔 $T$ 的分布函数 $F T(t)$。 (2) 若设备已经无故障工作 $8$ 小时，继续无故障运行 $10$]]></description>
+            <description><![CDATA[记号与直观说明 · 条件概率（利用指数分布的无记忆性） · 泊松分布 —— 定义与常用公式]]></description>
             <content:encoded><![CDATA[<h1>例题</h1>
 <blockquote>
 <p><strong>题目</strong>：假设大型设备在任意长度为 $t$ 的时间内发生故障的次数 $N(t)$ 服从参数为 $\lambda$ 的泊松过程（速率为 $\lambda$）。<br />
