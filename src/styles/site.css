@@ -753,6 +753,37 @@ html.dark .entry-stage {
   font-weight: 400;
 }
 
+/* The same three paths play on the first swipe and after HomeMotion loads.
+   Move first, then fade into the spaces between the photographs. */
+.entry-stage__phrase span:first-child {
+  --word-path:translate3d(-10vw,-28svh,0) rotate(-8deg) scale(.72);
+}
+.entry-stage__phrase span:nth-child(2) {
+  --word-path:translate3d(6vw,-28svh,0) rotate(2deg) scale(.9);
+  --word-delay:45ms;
+  --word-opacity:.08;
+}
+.entry-stage__phrase span:last-child {
+  --word-path:translate3d(10vw,23svh,0) rotate(6deg) scale(.58);
+  --word-delay:90ms;
+}
+[data-scattered] .entry-stage__phrase span {
+  transform:var(--word-path);
+  opacity:var(--word-opacity,.11);
+  filter:blur(1.5px);
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-word-motion] .entry-stage__phrase span {
+    transition:transform 1.08s cubic-bezier(.42,0,.22,1), translate 1.08s cubic-bezier(.42,0,.22,1),
+      opacity .72s ease-in-out, filter .72s ease-in-out;
+    transition-delay:var(--word-delay,0ms);
+  }
+  [data-word-motion][data-scattered] .entry-stage__phrase span {
+    --word-fade:calc(var(--word-delay,0ms) + 310ms);
+    transition-delay:var(--word-delay,0ms), var(--word-delay,0ms), var(--word-fade), var(--word-fade);
+  }
+}
+
 .entry-stage__foot {
   position: absolute;
   left: 50%;
@@ -1440,30 +1471,41 @@ html.dark .entry-stage {
   transition: none;
 }
 
-/* During a cold load the native scroll path already contains both screens.
-   This also works when the animation bundle never arrives. */
-html[data-intro-pending] { scroll-snap-type:y proximity; }
+/* While the bundle loads, keep both views in one sticky viewport. A second
+   snap stop gives the map its own scroll position without scrolling the words away. */
+html[data-intro-pending="intro"] { scroll-snap-type:y proximity; }
 html[data-intro-pending] [data-home]:not([data-motion-ready]) [data-home-scene] {
   display:block;
   height:200svh;
 }
-html[data-intro-pending] .home-scene__viewport {
-  position:relative;
-  overflow:visible;
+html[data-intro-pending="intro"] .home-scene::after {
+  content:'';
+  display:block;
+  height:100svh;
 }
-html[data-intro-pending] :is(.entry-stage, .field-map, .classic-interface) {
+html[data-intro-pending="intro"] :is(.home-scene,.classic-interface),
+html[data-intro-pending="intro"] .home-scene::after {
   scroll-snap-align:start;
   scroll-snap-stop:always;
 }
-html[data-intro-pending] .home-scene .field-map {
-  top:100%;
+html[data-intro-pending="intro"] [data-scattered] .entry-stage {
+  background:transparent;
+  pointer-events:none;
+  z-index:1;
+}
+html[data-intro-pending="intro"] [data-scattered] :is(.entry-stage__rail,.entry-stage__foot,.entry-stage__outline) {
+  visibility:hidden;
+  opacity:0;
+}
+html[data-intro-pending="intro"] [data-scattered] .field-map,
+html[data-intro-pending="map"] .home-scene .field-map {
   visibility:visible;
   opacity:1;
   pointer-events:auto;
 }
+html[data-intro-pending="intro"] [data-scattered] .field-map { transition:opacity .52s ease-out .42s; }
 html[data-intro-pending="map"] [data-home]:not([data-motion-ready]) [data-home-scene] { height:100svh; }
 html[data-intro-pending="map"] .entry-stage { display:none; }
-html[data-intro-pending="map"] .home-scene .field-map { top:0; }
 html[data-intro-pending] .field-map__zoom { display:none; }
 html[data-intro-pending] .field-map__continue {
   visibility:visible;
@@ -1693,11 +1735,10 @@ html[data-intro-pending] .field-map__continue {
   }
   .field-map__portrait { display:block; }
   .field-map__portrait line { opacity:.27; }
-  /* Offset the three words independently of the intro's GSAP transforms. */
-  .entry-stage__phrase span { transition:translate .64s var(--site-ease); }
-  .home-scene--map-visible .entry-stage__phrase span:first-child { translate:3cqw -3cqh !important; }
-  .home-scene--map-visible .entry-stage__phrase span:nth-child(2) { translate:42cqw 19cqh !important; }
-  .home-scene--map-visible .entry-stage__phrase span:last-child { translate:14cqw -1cqh !important; }
+  /* Align each word with open space in the portrait drawing. */
+  [data-scattered] .entry-stage__phrase span:first-child { translate:3cqw -3cqh; }
+  [data-scattered] .entry-stage__phrase span:nth-child(2) { translate:42cqw 19cqh; }
+  [data-scattered] .entry-stage__phrase span:last-child { translate:14cqw -1cqh; }
   .field-map__connections :is([data-field-rails],[data-field-spine]) { display:none; }
   .home-scene .field-card:not(.field-card--satellite),
   .home-scene .field-card--satellite[data-portrait] {

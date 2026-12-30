@@ -28,9 +28,16 @@ const full = await Promise.all(items.map(({ images: [first] }) => getImage({
               src={image}
               alt={alt}
               width={Math.min(image.width, sideways ? 260 : 440)}
-              quality={84}
+              widths={sideways
+? [160, 260]
+: [192, 288, 360, 440]}
+              sizes={sideways ? '85px' : '(max-width: 645px) min(29vw, 120px), 180px'}
+              quality={75}
+              fetchpriority={index === 0
+? 'high'
+: 'auto'}
               format="webp"
-              loading={index < 4
+              loading={index < 2
 ? 'eager'
 : 'lazy'}
               data-viewer-src={full[index].src}

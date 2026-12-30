@@ -61,7 +61,16 @@ const page = (n: number) => String(n + 1).padStart(2, '0')
   format={person.picture.image.format === 'svg'
 ? 'svg'
 : 'webp'}
-  quality={90}
+  widths={person.picture.image.format === 'svg'
+? undefined
+: [240, 360, 420, 540]}
+  sizes={person.picture.image.format === 'svg'
+? undefined
+: '(max-width: 615px) 135px, 215px'}
+  fetchpriority={i === 0
+? 'high'
+: 'auto'}
+  quality={80}
 />
 )
                 : person.tracks

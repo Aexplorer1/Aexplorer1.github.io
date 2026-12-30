@@ -43,7 +43,7 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
     : pending && mainInterface.getBoundingClientRect().top <= 1
       ? indexSection.getBoundingClientRect().top
       : null
-  const pendingMap = pending && fieldMap.getBoundingClientRect().top <= entry.offsetHeight / 2
+  const pendingMap = pending && (scene.hasAttribute('data-scattered') || window.scrollY > 12)
   const listeners = new AbortController()
   const { signal } = listeners
   const fieldPathLengths = fieldPaths.map(path => path.getTotalLength())
@@ -64,37 +64,11 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
   const routeState = history.state
   const historyY = Number(routeState?.scrollY) || 0
   const restoredY = historyY || window.scrollY
-  // Viewport units keep the endpoints responsive between swipes, including
-  // a second trip through the intro after a phone rotation.
-  const wordTargets = [
-    {
-      x: '-10vw',
-      y: '-28svh',
-      rotate: -8,
-      opacity: 0.11,
-      scale: 0.72,
-    },
-    {
-      x: '6vw',
-      y: '-28svh',
-      rotate: 2,
-      opacity: 0.08,
-      scale: 0.9,
-    },
-    {
-      x: '10vw',
-      y: '23svh',
-      rotate: 6,
-      opacity: 0.11,
-      scale: 0.58,
-    },
-  ]
   const entryControls = entry.querySelectorAll('.entry-stage__rail, .entry-stage__foot')
   scene.classList.remove('home-scene--map-visible', 'home-scene--graph-ready', 'home-scene--main-transitioning')
   mainInterface.classList.remove('main-interface--visible')
   gsap.set(mainInterface, { clearProps: 'opacity,transform' })
   gsap.set(entryControls, { clearProps: 'opacity,visibility' })
-  gsap.set(entryWords, { clearProps: 'transform,opacity,filter' })
 
   gsap.set(fieldMap, { clearProps: 'transform,filter' })
   gsap.set(fieldMap, { autoAlpha: 0 })
@@ -181,15 +155,6 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
     ease: 'power2.out',
   }, 0.12)
 
-  entryWords.forEach((word, index) => {
-    transition.to(word, {
-      ...(wordTargets[index] ?? wordTargets[0]),
-      filter: 'blur(1.5px)',
-      duration: 1.06,
-      ease: 'power2.inOut',
-    }, index * 0.04)
-  })
-
   transition.to(fieldMap, {
     autoAlpha: 1,
     duration: 0.54,
@@ -226,6 +191,7 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
     travelDirection = Math.sign(order[next] - order[stage])
     stage = next
     root.dataset.stage = next
+    scene.toggleAttribute('data-scattered', next !== 'intro')
     entry.inert = reducedMotion || next !== 'intro'
     fieldMap.inert = !reducedMotion && next !== 'map'
     mainInterface.inert = !reducedMotion && next !== 'main'
@@ -308,6 +274,7 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
       return
     }
 
+    scene.setAttribute('data-word-motion', '')
     setStage('map')
     lockNavigation(850)
     hideMain()
@@ -410,6 +377,7 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
       return
     }
 
+    scene.setAttribute('data-word-motion', '')
     setStage('intro')
     lockNavigation(800)
     mapReady = false
@@ -769,10 +737,17 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
   root.setAttribute('data-motion-ready', '')
   if (pending)
     document.dispatchEvent(new Event('home:ready'))
-  setStage(reducedMotion ? 'main' : 'intro')
+  // Keep an in-flight CSS transition intact when the bundle arrives mid-swipe.
+  setStage(reducedMotion
+    ? 'main'
+    : pendingMap ? 'map' : 'intro')
   root.addEventListener('click', handleAnchorClick, { signal, capture: true })
   window.addEventListener('hashchange', handleHash, { signal })
 
+  // The native map sits one screen down, past the sticky scene's scroll
+  // threshold. A refresh during setup must not turn that offset into a
+  // second swipe before the initial landing has been restored.
+  let restoring = true
   const context = gsap.context(() => {
     if (reducedMotion) {
       transition.progress(1)
@@ -789,7 +764,7 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
       onUpdate: (trigger) => {
         // context.revert() also updates the trigger. Never navigate or clear
         // the outgoing fragment while Astro is saving the history entry.
-        if (isCleanedUp || locked() || zoomed() || performance.now() < horizontalUntil || (stage === 'main' && fromReading))
+        if (restoring || isCleanedUp || locked() || zoomed() || performance.now() < horizontalUntil || (stage === 'main' && fromReading))
           return
 
         // Native scrollbar, space and arrow keys can also cross the scene.
@@ -876,6 +851,7 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
     }
   }
 
+  restoring = false
   if (!reducedMotion)
     orbit = createFocusOrbit(entry, fieldCards.filter(card => !card.hasAttribute('data-satellite-index')), transition.progress())
 
@@ -907,6 +883,8 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
     root.removeAttribute('data-static-field')
     root.removeAttribute('data-motion-ready')
     delete root.dataset.stage
+    scene.removeAttribute('data-word-motion')
+    scene.removeAttribute('data-scattered')
     entry.inert = false
     fieldMap.inert = false
     mainInterface.inert = false

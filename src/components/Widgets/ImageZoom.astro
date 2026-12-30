@@ -14,9 +14,32 @@ function openPreview(source: HTMLImageElement) {
   close.textContent = '×'
   close.setAttribute('aria-label', '关闭图片预览')
   const image = new Image()
-  image.src = source.dataset.viewerSrc || source.currentSrc || source.src
-  image.alt = source.alt
   image.className = 'zoom-img'
+  // Keep a visible thumbnail until the matching large image is decoded.
+  let revision = 0
+  function display(photo: HTMLImageElement) {
+    const id = ++revision
+    const full = photo.dataset.viewerSrc
+    image.alt = photo.alt
+    image.toggleAttribute('data-sideways', photo.hasAttribute('data-sideways'))
+    image.style.background = photo.hasAttribute('data-preview')
+      ? `center / contain no-repeat ${photo.style.backgroundImage}`
+      : ''
+    image.src = photo.currentSrc || photo.src
+    if (!full || image.src === new URL(full, document.baseURI).href)
+      return
+    const large = new Image()
+    large.fetchPriority = 'high'
+    large.src = full
+    void large.decode().then(() => {
+      if (revision === id && dialog.open) {
+        image.src = large.src
+        image.style.background = ''
+      }
+    }).catch(() => {
+      // The thumbnail remains usable when the original is unavailable.
+    })
+  }
   dialog.append(close, image)
   document.body.append(dialog)
 
@@ -32,9 +55,7 @@ function openPreview(source: HTMLImageElement) {
     const step = (direction: number) => {
       current = (current + direction + photos.length) % photos.length
       const photo = photos[current]
-      image.src = photo.dataset.viewerSrc || photo.currentSrc || photo.src
-      image.alt = photo.alt
-      image.toggleAttribute('data-sideways', photo.hasAttribute('data-sideways'))
+      display(photo)
       dialog.setAttribute('aria-label', photo.alt || '相册')
       const title = photo.closest('article')?.querySelector('h2')?.textContent?.trim() || photo.alt
       label.textContent = [
@@ -95,6 +116,9 @@ function openPreview(source: HTMLImageElement) {
       }
     })
   }
+  else {
+    display(source)
+  }
 
   const before = source.getBoundingClientRect()
   const previous = document.body.style.overflow
@@ -140,8 +164,9 @@ function prepareImages() {
       return
     prepared.add(image)
     const label = image.alt || `图片 ${i + 1}`
+    const hasPreview = image.hasAttribute('data-preview') && !!image.dataset.viewerSrc
     const ready = () => {
-      if (image.naturalWidth < 100 || image.naturalHeight < 100)
+      if (!hasPreview && (image.naturalWidth < 100 || image.naturalHeight < 100))
         return
       image.tabIndex = 0
       image.setAttribute('role', 'button')
@@ -169,7 +194,10 @@ function prepareImages() {
       link.textContent = `${label} 未能加载，打开原图 ↗`
       image.replaceWith(link)
     }
-    if (image.complete) {
+    if (hasPreview) {
+      ready()
+    }
+    else if (image.complete) {
       if (image.naturalWidth)
         ready()
       else

@@ -196,6 +196,48 @@ function processImage(img: HTMLElement, lqipMap: LqipMap): boolean {
   return true
 }
 
+// Put a recognizable preview in the same HTML response as the card.
+// Only read generated assets. Cap the embedded bytes as collections grow.
+async function previewImages(root: HTMLElement): Promise<boolean> {
+  const scene = root.querySelector('[data-field-map]')
+  const section = root.querySelector('[data-collection]')
+  const container = scene || section
+  if (!container)
+    return false
+  let remaining = scene ? 12000 : 22000
+  const contained = new Set(container.querySelectorAll('.life-photos img'))
+  let changed = false
+  for (const img of container.querySelectorAll('img')) {
+    const src = img.getAttribute('src')
+    if (!src || !/^\/_astro\/[\w.-]+\.webp$/.test(src) || img.hasAttribute('data-preview'))
+      continue
+    const width = Number(img.getAttribute('width'))
+    const size = scene
+      ? (width > 120
+          ? 42
+          : 24)
+      : 80
+    const preview = await sharp(path.join(distDir, src))
+      .resize(size, size, { fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 44, effort: 5 })
+      .toBuffer()
+    const url = `data:image/webp;base64,${preview.toString('base64')}`
+    if (url.length > remaining)
+      break
+    remaining -= url.length
+    const fit = contained.has(img)
+      ? 'contain'
+      : 'cover'
+    const style = img.getAttribute('style') || ''
+    img.setAttribute('style', `${style
+      ? `${style};`
+      : ''}background:center / ${fit} no-repeat url(${url})`)
+    img.setAttribute('data-preview', '')
+    changed = true
+  }
+  return changed
+}
+
 async function applyLqipToHtml(lqipMap: LqipMap): Promise<number> {
   const htmlFiles = await glob('**/*.html', { cwd: distDir })
   let totalApplied = 0
@@ -210,7 +252,7 @@ async function applyLqipToHtml(lqipMap: LqipMap): Promise<number> {
         continue
       }
 
-      let hasChanges = false
+      let hasChanges = await previewImages(root)
       for (const img of images) {
         const wasUpdated = processImage(img, lqipMap)
         if (wasUpdated) {

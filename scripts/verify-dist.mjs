@@ -82,6 +82,14 @@ function scanPage(file, source) {
         ])
       }
     }
+    // Check local responsive candidates as well as the fallback image.
+    const srcset = attrs.get('srcset')
+    if (srcset?.startsWith('/_astro/')) {
+      for (const candidate of srcset.split(',')) {
+        const [url] = candidate.trim().split(/\s+/)
+        references.push([file, url, 'srcset'])
+      }
+    }
     if (name.toLowerCase() === 'meta' && attrs.get('property') === 'og:image') {
       shares++
       references.push([file, attrs.get('content') ?? '', 'og:image'])

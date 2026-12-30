@@ -478,3 +478,22 @@ test('the portrait map keeps one detail per collection and three lights on each 
     }
   }
 })
+
+test('the first gallery images travel with the page and full images stay on demand', () => {
+  for (const { key } of sections) {
+    const doc = parse(readFileSync(new URL(`../dist/life/${key}/index.html`, import.meta.url), 'utf8'))
+    const pics = doc.querySelectorAll('[data-collection] img[srcset]')
+    assert.ok(pics.length, key)
+    const first = pics[0]
+    assert.match(first.getAttribute('style') || '', /url\(data:image\/webp;base64,/)
+    assert.ok(first.hasAttribute('data-preview'))
+    assert.equal(first.getAttribute('fetchpriority'), 'high')
+    assert.equal(first.getAttribute('loading'), 'eager')
+    assert.ok(first.getAttribute('sizes').includes('max-width'))
+    for (const pic of pics) {
+      const full = pic.getAttribute('data-viewer-src')
+      if (full && full !== pic.getAttribute('src'))
+        assert.ok(!pic.getAttribute('srcset').includes(full))
+    }
+  }
+})

@@ -179,8 +179,8 @@ function getFeedPath(path: string) {
 {isHome && (
 <script is:inline>
 (function () {
-  // Until HomeMotion is available, the opening and the map are ordinary
-  // scrollable sections. A slow or missing module must never time out the map.
+  // The word transition is ready before the deferred animation bundle.
+  // Native scrolling still reaches the map and archive if that bundle fails.
   const root = document.documentElement
   if (root.classList.contains('reduce-motion') || (location.hash && location.hash !== '#field') || history.state?.scrollY)
     return
@@ -195,17 +195,33 @@ function getFeedPath(path: string) {
   }
   document.addEventListener('home:ready', finish, { signal, once: true })
   document.addEventListener('astro:before-swap', finish, { signal, once: true })
+  function scatter(scene, apart) {
+    if (scene.hasAttribute('data-scattered') === apart)
+      return
+    scene.setAttribute('data-word-motion', '')
+    scene.toggleAttribute('data-scattered', apart)
+  }
+  if (root.dataset.introPending === 'intro') {
+    window.addEventListener('scroll', () => {
+      const scene = document.querySelector('[data-home-scene]')
+      if (scene && (window.visualViewport?.scale ?? 1) <= 1.01)
+        scatter(scene, window.scrollY > 12)
+    }, { signal, passive: true })
+  }
   document.addEventListener('click', (event) => {
     const control = event.target.closest?.('[data-entry-continue],[data-skip-entry],[data-field-continue]')
     if (!control)
       return
-    const target = document.querySelector(control.matches('[data-field-continue]')
-      ? '[data-main-interface]'
-      : '[data-field-map]')
-    if (target) {
-      event.preventDefault()
-      target.scrollIntoView({ block: 'start', behavior: 'instant' })
+    const scene = control.closest('[data-home-scene]')
+    if (!scene)
+      return
+    event.preventDefault()
+    if (control.matches('[data-field-continue]')) {
+      document.querySelector('[data-main-interface]')?.scrollIntoView({ block: 'start', behavior: 'instant' })
+      return
     }
+    scatter(scene, true)
+    window.scrollTo({ top: scene.offsetHeight / 2, behavior: 'instant' })
   }, { signal })
 })()
 </script>

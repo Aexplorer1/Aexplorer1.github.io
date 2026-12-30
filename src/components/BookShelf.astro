@@ -35,18 +35,43 @@ const articles = [
 
 <div class="shelf">
   <section class="shelf-books" id="shelf-books" aria-label="书架">
-    {shelf.map((book) => {
+    {shelf.map((book, index) => {
       const Element = book.href ? 'a' : 'div'
       const width = book.id === 'karamazov'
 ? 1200
 : 660
+      // Account for the crop of the first two photographs on the shelf.
+      const crop = book.id === 'karamazov'
+? 2.13
+: book.id === 'solitude'
+? 1.59
+: 1
+      const sizes = `(max-width: 645px) ${Math.ceil(crop * 100)}px, ${Math.ceil(crop * 158)}px`
       return (
         <article class="book" data-life-entry id={book.id}>
           <Element href={book.href} target={book.href ? '_blank' : undefined} rel={book.href ? 'noopener noreferrer' : undefined} title={book.edition || undefined}>
             <span class="book-slot">
               <span class="shelf-board" aria-hidden="true"></span>
               <span class="book-cover">
-                {book.cover && <Image src={book.cover} alt="" width={Math.min(book.cover.width, width)} format="webp" quality={90} loading="eager" />}
+                {book.cover && (
+<Image
+  src={book.cover}
+  alt=""
+  width={Math.min(book.cover.width, width)}
+  format="webp"
+  widths={crop > 2
+? [420, 640, 960, 1200]
+: [210, 300, 480, 660]}
+  sizes={sizes}
+  quality={81}
+  fetchpriority={index === 0
+? 'high'
+: 'auto'}
+  loading={index < 3
+? 'eager'
+: 'lazy'}
+/>
+)}
                 {!book.cover && <span class="book-cloth" aria-hidden="true">{book.title}</span>}
               </span>
             </span>
