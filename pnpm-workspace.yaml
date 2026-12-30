@@ -1,0 +1,13 @@
+minimumReleaseAgeExcludePrune: true
+trustPolicy: no-downgrade
+shellEmulator: true
+
+overrides:
+  katex@<0.18.2: 0.18.2
+  node-html-parser>css-select: 7.0.0
+  svgo>css-select: 7.0.0
+  svgo>css-what: 8.1.0
+
+allowBuilds:
+  esbuild: true
+  sharp: true

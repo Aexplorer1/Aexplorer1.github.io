@@ -1,0 +1,110 @@
+<script>
+const prepared = new WeakSet<HTMLImageElement>()
+let dismiss: (() => void) | undefined
+
+function openPreview(source: HTMLImageElement) {
+  if (dismiss || !source.isConnected)
+    return
+
+  const dialog = document.createElement('dialog')
+  dialog.className = 'zoom-overlay'
+  dialog.setAttribute('aria-label', source.alt || '图片预览')
+  const close = document.createElement('button')
+  close.type = 'button'
+  close.textContent = '×'
+  close.setAttribute('aria-label', '关闭图片预览')
+  const image = new Image()
+  image.src = source.currentSrc || source.src
+  image.alt = source.alt
+  image.className = 'zoom-img'
+  dialog.append(close, image)
+  document.body.append(dialog)
+
+  const before = source.getBoundingClientRect()
+  const previous = document.body.style.overflow
+  document.body.style.overflow = 'hidden'
+  dialog.showModal()
+
+  // Use the browser's native focus boundary. The image keeps its aspect
+  // ratio after phone rotation, and the close button works without a mouse.
+  const scale = Math.min(innerWidth / before.width, innerHeight / before.height)
+  const distanceX = before.left + before.width / 2 - innerWidth / 2
+  const distanceY = before.top + before.height / 2 - innerHeight / 2
+  const transform = `translate(${distanceX}px, ${distanceY}px) scale(${1 / scale})`
+  const reduced = document.documentElement.classList.contains('reduce-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!reduced) {
+    image.animate([
+      { transform },
+      { transform: 'none' },
+    ], { duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)' })
+  }
+
+  const remove = () => {
+    if (!dialog.isConnected)
+      return
+    dismiss = undefined
+    dialog.close()
+    dialog.remove()
+    document.body.style.overflow = previous
+    if (source.isConnected)
+      source.focus({ preventScroll: true })
+  }
+  dismiss = remove
+  dialog.addEventListener('click', remove)
+  dialog.addEventListener('cancel', remove)
+}
+
+function prepareImages() {
+  const images = document.querySelectorAll<HTMLImageElement>('.heti img:not(a img,button img)')
+  images.forEach((image, i) => {
+    if (prepared.has(image))
+      return
+    prepared.add(image)
+    const label = image.alt || `图片 ${i + 1}`
+    const ready = () => {
+      if (image.naturalWidth < 100 || image.naturalHeight < 100)
+        return
+      image.tabIndex = 0
+      image.setAttribute('role', 'button')
+      image.setAttribute('aria-haspopup', 'dialog')
+      image.setAttribute('aria-label', `放大${label}`)
+      image.addEventListener('click', () => openPreview(image))
+      image.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          openPreview(image)
+        }
+      })
+    }
+    const failed = () => {
+      // A remote image can be unavailable, even when the article itself is
+      // cached. Leave a small link in its place without retrying in a loop.
+      const href = image.currentSrc || image.src
+      if (!/^https?:\/\//i.test(href))
+        return
+      const link = document.createElement('a')
+      link.href = href
+      link.target = '_blank'
+      link.rel = 'noopener noreferrer'
+      link.className = 'image-fallback no-heti'
+      link.textContent = `${label} 未能加载，打开原图 ↗`
+      image.replaceWith(link)
+    }
+    if (image.complete) {
+      if (image.naturalWidth)
+        ready()
+      else
+        failed()
+    }
+    else {
+      image.addEventListener('load', ready, { once: true })
+      image.addEventListener('error', failed, { once: true })
+    }
+  })
+}
+
+document.addEventListener('astro:before-swap', () => dismiss?.())
+window.addEventListener('pagehide', () => dismiss?.())
+document.addEventListener('astro:page-load', prepareImages)
+prepareImages()
+</script>

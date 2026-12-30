@@ -1,0 +1,882 @@
+<script>
+import { gsap } from 'gsap'
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { createFocusOrbit } from '@/utils/focus-orbit'
+
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin)
+
+function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
+  const root = document.querySelector<HTMLElement>('[data-home]')
+  if (!root || root.hasAttribute('data-motion-ready') || root.hasAttribute('data-motion-skipped')) {
+    return
+  }
+
+  const reducedMotion = document.documentElement.classList.contains('reduce-motion') || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const entry = root.querySelector<HTMLElement>('[data-entry-stage]')
+  const indexSection = root.querySelector<HTMLElement>('#index')
+  const skipEntry = root.querySelector<HTMLAnchorElement>('[data-skip-entry]')
+  const scene = root.querySelector<HTMLElement>('[data-home-scene]')
+  const fieldMap = root.querySelector<HTMLElement>('[data-field-map]')
+  const mainInterface = root.querySelector<HTMLElement>('[data-main-interface]')
+  const entryWords = gsap.utils.toArray<HTMLElement>('[data-entry-word]')
+  const fieldPaths = gsap.utils.toArray<SVGLineElement>('[data-field-path]')
+  const fieldLabels = gsap.utils.toArray<HTMLElement>('.field-label')
+  const fieldCards = gsap.utils.toArray<HTMLElement>('[data-field-card]')
+  const returnHint = root.querySelector<HTMLButtonElement>('[data-return-field]')
+  const entryContinue = root.querySelector<HTMLButtonElement>('[data-entry-continue]')
+  const fieldContinue = root.querySelector<HTMLButtonElement>('[data-field-continue]')
+  const fieldMapGraph = root.querySelector<HTMLElement>('[data-field-map-graph]')
+  const fieldZoomIn = root.querySelector<HTMLButtonElement>('[data-field-zoom="in"]')
+  const fieldZoomOut = root.querySelector<HTMLButtonElement>('[data-field-zoom="out"]')
+  const fieldZoomValue = root.querySelector<HTMLButtonElement>('[data-field-zoom-value]')
+
+  if (!scene || !entry || !mainInterface || !fieldMap || !indexSection || entryWords.length === 0) {
+    return
+  }
+
+  const listeners = new AbortController()
+  const { signal } = listeners
+  const fieldPathLengths = fieldPaths.map(path => path.getTotalLength())
+  const enteringAtIndex = !resume && window.location.hash === '#index'
+  const enteringAtMap = resume
+    ? !resume.reading
+    : window.location.hash === '#field'
+  const routeState = history.state
+  const historyY = Number(routeState?.scrollY) || 0
+  const restoredY = historyY || window.scrollY
+  // Viewport units keep the endpoints responsive between swipes, including
+  // a second trip through the intro after a phone rotation.
+  const wordTargets = [
+    {
+      x: '-10vw',
+      y: '-28svh',
+      rotate: -8,
+      opacity: 0.11,
+      scale: 0.72,
+    },
+    {
+      x: '6vw',
+      y: '-28svh',
+      rotate: 2,
+      opacity: 0.08,
+      scale: 0.9,
+    },
+    {
+      x: '10vw',
+      y: '23svh',
+      rotate: 6,
+      opacity: 0.11,
+      scale: 0.58,
+    },
+  ]
+  const entryControls = entry.querySelectorAll('.entry-stage__rail, .entry-stage__foot')
+  scene.classList.remove('home-scene--map-visible', 'home-scene--graph-ready', 'home-scene--main-transitioning')
+  mainInterface.classList.remove('main-interface--visible')
+  gsap.set(mainInterface, { clearProps: 'opacity,transform' })
+  gsap.set(entryControls, { clearProps: 'opacity,visibility' })
+  gsap.set(entryWords, { clearProps: 'transform,opacity,filter' })
+
+  gsap.set(fieldMap, { clearProps: 'transform,filter' })
+  gsap.set(fieldMap, { autoAlpha: 0 })
+  gsap.set(fieldLabels, { opacity: 0 })
+  gsap.set(fieldCards, { opacity: 0 })
+  fieldPaths.forEach((path, index) => {
+    gsap.set(path, {
+      strokeDasharray: fieldPathLengths[index],
+      strokeDashoffset: fieldPathLengths[index],
+      opacity: 0,
+    })
+  })
+
+  type SceneStage = 'intro' | 'map' | 'main'
+  let mapReady = false
+  // Use integer steps to avoid an extra click at either limit.
+  let mapZoom = 100
+  const setZoom = (percent: number) => {
+    mapZoom = gsap.utils.clamp(80, 160, percent)
+    fieldMapGraph?.style.setProperty('--field-map-zoom', String(mapZoom / 100))
+    if (fieldZoomValue) {
+      fieldZoomValue.textContent = `${mapZoom}%`
+      fieldZoomValue.setAttribute('aria-label', `当前缩放 ${mapZoom}%，还原到 100%`)
+    }
+    if (fieldZoomIn)
+      fieldZoomIn.disabled = mapZoom === 160
+    if (fieldZoomOut)
+      fieldZoomOut.disabled = mapZoom === 80
+  }
+  setZoom(mapZoom)
+
+  let orbit: ReturnType<typeof createFocusOrbit>
+  const transition = gsap.timeline({
+    paused: true,
+    defaults: { ease: 'power2.inOut' },
+    onUpdate: () => {
+      const progress = transition.progress()
+      orbit?.setProgress(progress)
+      // Switch stacking order before the first visible map frame.
+      scene.classList.toggle('home-scene--map-visible', transition.time() > 0.52)
+      scene.classList.toggle('home-scene--graph-ready', progress > 0.72)
+    },
+    onComplete: () => {
+      scene.classList.add('home-scene--map-visible', 'home-scene--graph-ready')
+      mapReady = true
+    },
+    onReverseComplete: () => {
+      scene.classList.remove('home-scene--map-visible', 'home-scene--graph-ready')
+      mapReady = false
+    },
+  })
+
+  // Fade both sets of navigation in sequence, including during a reversal.
+  transition.to(entryControls, {
+    autoAlpha: 0,
+    duration: 0.29,
+    ease: 'power2.out',
+  }, 0.12)
+
+  entryWords.forEach((word, index) => {
+    transition.to(word, {
+      ...(wordTargets[index] ?? wordTargets[0]),
+      filter: 'blur(1.5px)',
+      duration: 1.06,
+      ease: 'power2.inOut',
+    }, index * 0.04)
+  })
+
+  transition.to(fieldMap, {
+    autoAlpha: 1,
+    duration: 0.54,
+    ease: 'power2.out',
+  }, 0.56)
+  transition.to(fieldPaths, {
+    strokeDashoffset: 0,
+    opacity: 0.22,
+    duration: 0.58,
+    stagger: 0.009,
+    ease: 'power2.out',
+  }, 0.62)
+  transition.to(fieldLabels, {
+    opacity: 1,
+    duration: 0.64,
+    stagger: 0.055,
+    ease: 'power3.out',
+  }, 0.66)
+  transition.to(fieldCards, {
+    opacity: 1,
+    duration: 0.48,
+    stagger: 0.016,
+    ease: 'power3.out',
+  }, 0.6)
+
+  let isCleanedUp = false
+  let stage: SceneStage = 'intro'
+  let travelDirection = 0
+  const setStage = (next: SceneStage) => {
+    // A fragment labels a destination, not all future visits to this page.
+    if (stage !== next && ((stage === 'main' && location.hash === '#index') || (stage === 'map' && location.hash === '#field')))
+      history.replaceState(history.state, '', location.pathname + location.search)
+    const order = { intro: 0, map: 1, main: 2 }
+    travelDirection = Math.sign(order[next] - order[stage])
+    stage = next
+    root.dataset.stage = next
+    entry.inert = reducedMotion || next !== 'intro'
+    fieldMap.inert = !reducedMotion && next !== 'map'
+    mainInterface.inert = !reducedMotion && next !== 'main'
+  }
+  let scrollTween: gsap.core.Tween | null = null
+  let isProgrammaticScroll = false
+  let mainTransition: gsap.core.Timeline | null = null
+  let wheelGestureActive = false
+  let wheelGestureDirection = 0
+  let mainReturnNeedsConfirmation = false
+  let mainReturnBlockedUntil = 0
+  let wheelGestureEndTimer: number | undefined
+  let navigationLockUntil = 0
+  let touchStartX = 0
+  let touchStartY: number | null = null
+  let fromReading = false
+  let horizontalUntil = 0
+  const zoomed = () => (window.visualViewport?.scale ?? 1) > 1.01
+  let touchGestureHandled = false
+  let touchStartedAtMainStart = false
+
+  const getSceneStart = () => window.scrollY + scene.getBoundingClientRect().top
+  const getSceneRange = () => Math.max(0, scene.offsetHeight - window.innerHeight)
+  const getSceneStop = (progress: number) => getSceneStart() + getSceneRange() * progress
+  const getMainStart = () => getSceneStart() + scene.offsetHeight
+
+  const cancelScrollTween = () => {
+    scrollTween?.kill()
+    scrollTween = null
+    isProgrammaticScroll = false
+  }
+
+  const moveTo = (target: number, duration = 0.64) => {
+    cancelScrollTween()
+    isProgrammaticScroll = true
+    scrollTween = gsap.to(window, {
+      scrollTo: { y: target, autoKill: false },
+      duration,
+      ease: 'power3.inOut',
+      overwrite: true,
+      onComplete: () => {
+        isProgrammaticScroll = false
+        scrollTween = null
+      },
+      onInterrupt: () => {
+        isProgrammaticScroll = false
+        scrollTween = null
+      },
+    })
+  }
+
+  const moveToMap = () => moveTo(getSceneStop(0.5))
+  const moveToIntro = () => moveTo(getSceneStart(), 0.68)
+  const moveToMain = () => moveTo(getMainStart(), 0.78)
+
+  const lockNavigation = (duration: number) => {
+    navigationLockUntil = performance.now() + duration
+    wheelGestureActive = false
+    wheelGestureDirection = 0
+    mainReturnNeedsConfirmation = false
+    mainReturnBlockedUntil = 0
+    window.clearTimeout(wheelGestureEndTimer)
+    wheelGestureEndTimer = undefined
+  }
+
+  const showMain = () => {
+    mainInterface?.classList.add('main-interface--visible')
+    scene.classList.remove('home-scene--main-transitioning')
+  }
+
+  const hideMain = () => {
+    mainInterface?.classList.remove('main-interface--visible')
+    gsap.set(mainInterface, { clearProps: 'opacity,transform' })
+    scene.classList.remove('home-scene--main-transitioning')
+  }
+
+  const enterMap = () => {
+    if (stage === 'map') {
+      moveToMap()
+      return
+    }
+
+    setStage('map')
+    lockNavigation(850)
+    hideMain()
+    transition.timeScale(1).play()
+    moveToMap()
+  }
+
+  const enterMain = () => {
+    if (stage === 'main') {
+      return
+    }
+
+    if (stage !== 'map') {
+      return
+    }
+
+    if (!mapReady) {
+      transition.progress(1)
+      scene.classList.add('home-scene--map-visible', 'home-scene--graph-ready')
+      mapReady = true
+    }
+
+    setStage('main')
+    lockNavigation(900)
+    scene.classList.add('home-scene--main-transitioning')
+    mainTransition?.kill()
+    mainTransition = gsap.timeline({
+      defaults: { ease: 'power2.inOut' },
+      onComplete: showMain,
+    })
+    mainTransition
+      .to(fieldMap, {
+        autoAlpha: 0,
+        yPercent: -5,
+        scale: 0.97,
+        filter: 'blur(2px)',
+        duration: 0.68,
+      }, 0)
+      .to(mainInterface, {
+        opacity: 1,
+        y: 0,
+        duration: 0.57,
+        ease: 'power2.out',
+      }, 0.2)
+    mainTransition.play()
+    moveToMain()
+  }
+
+  const returnToMap = () => {
+    if (stage === 'map') {
+      moveToMap()
+      return
+    }
+
+    setStage('map')
+    lockNavigation(850)
+    mainTransition?.kill()
+    scene.classList.remove('home-scene--main-transitioning')
+    transition.progress(1)
+    scene.classList.add('home-scene--map-visible', 'home-scene--graph-ready')
+    mapReady = true
+    gsap.killTweensOf([fieldMap, mainInterface])
+    gsap.set(fieldMap, {
+      autoAlpha: 0,
+      yPercent: -5,
+      scale: 0.97,
+      filter: 'blur(2px)',
+    })
+    gsap.set(mainInterface, { opacity: 1, y: 0 })
+    mainInterface?.classList.remove('main-interface--visible')
+    mainTransition = gsap.timeline({
+      defaults: { ease: 'power2.inOut' },
+      onComplete: () => {
+        gsap.set(fieldMap, { clearProps: 'opacity,transform,filter' })
+        gsap.set(mainInterface, { clearProps: 'opacity,transform' })
+        mainTransition = null
+      },
+    })
+    mainTransition
+      .to(fieldMap, {
+        autoAlpha: 1,
+        yPercent: 0,
+        scale: 1,
+        filter: 'blur(0px)',
+        duration: 0.58,
+      }, 0)
+      .to(mainInterface, {
+        opacity: 0,
+        y: 28,
+        duration: 0.58,
+        ease: 'power2.in',
+      }, 0)
+    mainTransition.play()
+    moveToMap()
+  }
+
+  const returnToIntro = () => {
+    if (stage === 'intro') {
+      moveToIntro()
+      return
+    }
+
+    setStage('intro')
+    lockNavigation(800)
+    mapReady = false
+    mainTransition?.kill()
+    mainTransition = null
+    hideMain()
+    gsap.set(fieldMap, { clearProps: 'transform,filter' })
+    transition.timeScale(1).reverse()
+    moveToIntro()
+  }
+
+  const handleReturnHint = () => {
+    if (reducedMotion) {
+      fieldMap.scrollIntoView({ behavior: 'instant' })
+      return
+    }
+    returnToMap()
+  }
+
+  const handleEntryContinue = () => {
+    enterMap()
+  }
+
+  const handleFieldContinue = () => {
+    if (reducedMotion) {
+      mainInterface.scrollIntoView({ behavior: 'instant' })
+      return
+    }
+    enterMain()
+  }
+
+  const handleMapZoomIn = () => {
+    setZoom(mapZoom + 20)
+  }
+
+  const handleMapZoomOut = () => {
+    setZoom(mapZoom - 20)
+  }
+
+  const resetMapZoom = () => setZoom(100)
+  const isAtMainStart = () => window.scrollY <= getMainStart() + 32
+  const locked = () => isProgrammaticScroll || performance.now() < navigationLockUntil
+
+  const handleGesture = (direction: number) => {
+    if (direction > 0 && stage === 'intro') {
+      enterMap()
+      return true
+    }
+
+    if (direction > 0 && stage === 'map') {
+      enterMain()
+      return true
+    }
+
+    if (direction < 0 && stage === 'map') {
+      returnToIntro()
+      return true
+    }
+
+    if (direction < 0 && stage === 'main' && isAtMainStart()) {
+      returnToMap()
+      return true
+    }
+
+    return false
+  }
+
+  const shouldCaptureGesture = (direction: number) => {
+    if (direction > 0 && (stage === 'intro' || stage === 'map')) {
+      return true
+    }
+
+    return direction < 0 && (stage === 'map' || (stage === 'main' && isAtMainStart()))
+  }
+
+  const endWheelGesture = () => {
+    wheelGestureActive = false
+    wheelGestureDirection = 0
+    mainReturnNeedsConfirmation = false
+    wheelGestureEndTimer = undefined
+  }
+
+  const armWheelGesture = (direction: number, timeout = 220) => {
+    wheelGestureActive = true
+    wheelGestureDirection = direction
+    window.clearTimeout(wheelGestureEndTimer)
+    wheelGestureEndTimer = window.setTimeout(endWheelGesture, timeout)
+  }
+
+  const handleWheel = (event: WheelEvent) => {
+    if (event.ctrlKey || event.metaKey || zoomed())
+      return
+    fromReading = false
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+      horizontalUntil = performance.now() + 250
+      return
+    }
+    if (Math.abs(event.deltaY) < 0.5)
+      return
+    horizontalUntil = 0
+
+    const direction = event.deltaY > 0
+      ? 1
+      : -1
+    const sameGesture = wheelGestureActive && direction === wheelGestureDirection
+    if (wheelGestureActive && !sameGesture)
+      endWheelGesture()
+
+    if (stage === 'main' && direction < 0 && window.scrollY > getMainStart() + 32) {
+      mainReturnNeedsConfirmation = true
+      mainReturnBlockedUntil = performance.now() + 1000
+      // Keep the barrier alive while a trackpad gesture is decelerating
+      // toward the top of the reading page.
+      armWheelGesture(direction, 360)
+      if (window.scrollY + event.deltaY <= getMainStart()) {
+        event.preventDefault()
+        cancelScrollTween()
+        window.scrollTo({
+          top: getMainStart(),
+          behavior: 'auto',
+        })
+      }
+      return
+    }
+
+    // A gesture that began within the page may finish at its top through
+    // trackpad inertia. Consume that remainder before allowing a distinct
+    // upward gesture to return to the field.
+    if (stage === 'main' && direction < 0 && (
+      mainReturnNeedsConfirmation || performance.now() < mainReturnBlockedUntil
+    )) {
+      event.preventDefault()
+      window.scrollTo({
+        top: getMainStart(),
+        behavior: 'auto',
+      })
+      armWheelGesture(direction, 360)
+      return
+    }
+
+    if (!shouldCaptureGesture(direction) && !(stage === 'main' && direction > 0 && isProgrammaticScroll))
+      return
+
+    event.preventDefault()
+    // Inertia belongs to the gesture that started the animation. Refresh the
+    // quiet timer on every tick, not just the first tick after a transition.
+    if (!sameGesture && (!locked() || direction === -travelDirection))
+      handleGesture(direction)
+    armWheelGesture(direction)
+  }
+
+  // Native touch inertia continues after touchend and can reach the empty
+  // interval between the main screen and the sticky graph. Stop at the
+  // archive's actual top. A fresh upward gesture there can return to the map.
+  const keepScreen = () => {
+    if (isCleanedUp || isProgrammaticScroll || zoomed())
+      return
+    if (stage === 'main' && fromReading) {
+      const top = getMainStart()
+      if (window.scrollY < top - 0.5)
+        window.scrollTo({ top, behavior: 'instant' })
+    }
+    else if (stage !== 'main' && performance.now() < horizontalUntil) {
+      const top = getSceneStop(stage === 'intro'
+        ? 0
+        : 0.5)
+      if (Math.abs(window.scrollY - top) > 0.5)
+        window.scrollTo({ top, behavior: 'instant' })
+    }
+  }
+  const followZoom = () => {
+    root.toggleAttribute('data-page-zoom', zoomed())
+    keepScreen()
+  }
+  const handleTouchStart = (event: TouchEvent) => {
+    const single = event.touches.length === 1 && !zoomed()
+    touchStartX = single ? event.touches[0].clientX : 0
+    touchStartY = single ? event.touches[0].clientY : null
+    horizontalUntil = single
+      ? 0
+      : performance.now() + 350
+    touchGestureHandled = false
+    touchStartedAtMainStart = stage === 'main' && isAtMainStart()
+    fromReading = stage === 'main' && !touchStartedAtMainStart
+  }
+
+  const handleTouchMove = (event: TouchEvent) => {
+    if (touchStartY === null || event.touches.length !== 1 || zoomed())
+      return
+    if (touchGestureHandled) {
+      // Momentum from the same swipe must not take over the tween.
+      if (event.cancelable)
+        event.preventDefault()
+      return
+    }
+
+    const deltaY = touchStartY - event.touches[0].clientY
+    const deltaX = touchStartX - event.touches[0].clientX
+    if (Math.abs(deltaX) > Math.max(12, Math.abs(deltaY))) {
+      touchStartY = null
+      return
+    }
+    if (Math.abs(deltaY) < 12)
+      return
+    const direction = deltaY > 0
+      ? 1
+      : -1
+    if (stage === 'main' && direction < 0 && !touchStartedAtMainStart) {
+      if (event.cancelable && window.scrollY <= getMainStart())
+        event.preventDefault()
+      return
+    }
+
+    if (!shouldCaptureGesture(direction)) {
+      return
+    }
+
+    if (event.cancelable)
+      event.preventDefault()
+    if (locked() && direction !== -travelDirection) {
+      touchGestureHandled = true
+      return
+    }
+
+    touchGestureHandled = true
+    handleGesture(direction)
+  }
+
+  const handleTouchEnd = () => {
+    touchStartY = null
+    touchGestureHandled = false
+    touchStartedAtMainStart = false
+  }
+
+  let reveal: gsap.core.Tween | undefined
+  // A direct URL can refocus the fragment after modules have run.
+  // Keep focus on the short heading, never on the entire list.
+  if (enteringAtIndex && !historyY) {
+    window.addEventListener('load', () => {
+      if (!isCleanedUp && location.hash === '#index' && (document.activeElement === document.body || document.activeElement === indexSection))
+        indexSection.querySelector('h2')?.focus({ preventScroll: true })
+    }, { signal, once: true })
+  }
+
+  // Route explicit anchors before the scroll trigger takes ownership of the scene.
+  const openIndex = (savedPosition = 0) => {
+    cancelScrollTween()
+    mainTransition?.kill()
+    lockNavigation(250)
+    setStage('main')
+    transition.progress(1).pause()
+    if (!reducedMotion)
+      gsap.set(fieldMap, { autoAlpha: 0 })
+    // Remove both scene offsets before measuring the anchor. Otherwise the
+    // two entrance transforms move the list 38px after native scrolling.
+    reveal?.progress(1)
+    reveal?.scrollTrigger?.kill()
+    mainInterface.style.transition = 'none'
+    gsap.set(mainInterface, { clearProps: 'opacity,transform' })
+    showMain()
+    if (savedPosition > 0) {
+      window.scrollTo({ top: savedPosition, behavior: 'instant' })
+    }
+    else {
+      indexSection.scrollIntoView({ behavior: 'instant', block: 'start' })
+      indexSection.querySelector('h2')?.focus({ preventScroll: true })
+    }
+    mainInterface.style.removeProperty('transition')
+  }
+
+  const handleKey = (event: KeyboardEvent) => {
+    fromReading = false
+    horizontalUntil = 0
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+      return
+    if (event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.matches('input,select,textarea')))
+      return
+    if (event.key === 'Home') {
+      event.preventDefault()
+      returnToIntro()
+      skipEntry?.focus({ preventScroll: true })
+      return
+    }
+    if (event.key === 'End' && stage !== 'main') {
+      event.preventDefault()
+      openIndex(document.documentElement.scrollHeight)
+      return
+    }
+    const direction = event.key === 'PageDown'
+      ? 1
+      : event.key === 'PageUp'
+        ? -1
+        : 0
+    if (!direction)
+      return
+    if (shouldCaptureGesture(direction)) {
+      event.preventDefault()
+      if (!event.repeat && (!locked() || direction === -travelDirection))
+        handleGesture(direction)
+    }
+    else if (stage === 'main' && direction < 0 && window.scrollY - getMainStart() < window.innerHeight) {
+      event.preventDefault()
+      moveTo(getMainStart(), 0.32)
+    }
+  }
+
+  const handleAnchorClick = (event: MouseEvent) => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)
+      return
+    const anchor = event.target instanceof Element
+      ? event.target.closest<HTMLAnchorElement>('a[href]')
+      : null
+    if (!anchor || anchor.pathname !== window.location.pathname || anchor.origin !== window.location.origin)
+      return
+    if (anchor === skipEntry) {
+      event.preventDefault()
+      enterMap()
+      return
+    }
+    if (anchor.hash !== '#index')
+      return
+    event.preventDefault()
+    if (window.location.hash !== '#index')
+      history.pushState(history.state, '', anchor.href)
+    openIndex()
+  }
+
+  const handleHash = () => {
+    // The browser gives a manually edited fragment a null state. Preserve
+    // Astro's page identity so Back can swap the page as well as the URL.
+    if (history.state === null && routeState)
+      history.replaceState({ ...routeState, scrollX: window.scrollX, scrollY: window.scrollY }, '')
+    if (window.location.hash === '#index') {
+      openIndex()
+    }
+    else if (window.location.hash === '#field') {
+      if (reducedMotion)
+        fieldMap.scrollIntoView({ behavior: 'instant' })
+      else
+        returnToMap()
+    }
+  }
+
+  returnHint?.addEventListener('click', handleReturnHint, { signal })
+  entryContinue?.addEventListener('click', handleEntryContinue, { signal })
+  fieldContinue?.addEventListener('click', handleFieldContinue, { signal })
+  fieldZoomIn?.addEventListener('click', handleMapZoomIn, { signal })
+  fieldZoomOut?.addEventListener('click', handleMapZoomOut, { signal })
+  fieldZoomValue?.addEventListener('click', resetMapZoom, { signal })
+  root.toggleAttribute('data-static-field', reducedMotion)
+  root.setAttribute('data-motion-ready', '')
+  setStage(reducedMotion ? 'main' : 'intro')
+  root.addEventListener('click', handleAnchorClick, { signal, capture: true })
+  window.addEventListener('hashchange', handleHash, { signal })
+
+  const context = gsap.context(() => {
+    if (reducedMotion) {
+      transition.progress(1)
+      scene.classList.add('home-scene--map-visible', 'home-scene--graph-ready')
+      mainInterface?.classList.add('main-interface--visible')
+      return
+    }
+
+    ScrollTrigger.create({
+      trigger: scene,
+      start: 'top top',
+      end: 'bottom bottom',
+      invalidateOnRefresh: true,
+      onUpdate: (trigger) => {
+        // context.revert() also updates the trigger. Never navigate or clear
+        // the outgoing fragment while Astro is saving the history entry.
+        if (isCleanedUp || locked() || zoomed() || performance.now() < horizontalUntil || (stage === 'main' && fromReading))
+          return
+
+        // Native scrollbar, space and arrow keys can also cross the scene.
+        if (stage === 'main' && trigger.progress < 1) {
+          if (trigger.progress < 0.06)
+            returnToIntro()
+          else
+            returnToMap()
+          return
+        }
+        if (stage === 'intro' && trigger.progress > 0.06) {
+          enterMap()
+          return
+        }
+
+        if (stage === 'map' && trigger.progress < 0.06) {
+          returnToIntro()
+          return
+        }
+
+        if (stage === 'map' && trigger.progress > 0.76) {
+          enterMain()
+        }
+      },
+    })
+
+    followZoom()
+    window.visualViewport?.addEventListener('resize', followZoom, { signal })
+    window.addEventListener('scroll', keepScreen, { signal, passive: true })
+    window.addEventListener('wheel', handleWheel, { signal, passive: false })
+    window.addEventListener('keydown', handleKey, { signal })
+    window.addEventListener('touchstart', handleTouchStart, { signal, passive: true })
+    window.addEventListener('touchmove', handleTouchMove, { signal, passive: false })
+    window.addEventListener('touchend', handleTouchEnd, { signal, passive: true })
+    window.addEventListener('touchcancel', handleTouchEnd, { signal, passive: true })
+
+    if (!enteringAtIndex && !restoredY) {
+      reveal = gsap.from('[data-reveal]', {
+        opacity: 0,
+        y: 8,
+        duration: 0.32,
+        stagger: 0.025,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '[data-reveal]', start: 'top 88%', once: true },
+      })
+    }
+  }, root)
+
+  if (resume?.reading) {
+    // The two scenes have different heights and the return control disappears
+    // in static mode. Use a content landmark, not the old pixel scroll offset.
+    openIndex(getMainStart())
+    const delta = indexSection.getBoundingClientRect().top - resume.indexTop
+    window.scrollTo({
+      top: Math.max(getMainStart(), window.scrollY + delta),
+      behavior: 'instant',
+    })
+  }
+  else if (resume && reducedMotion) {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+  else if (enteringAtIndex) {
+    const saved = historyY >= getMainStart()
+      ? historyY
+      : 0
+    openIndex(saved)
+    void document.fonts.ready.then(() => {
+      if (!isCleanedUp && !saved && root.isConnected && window.location.hash === '#index' && performance.now() < navigationLockUntil)
+        indexSection.scrollIntoView({ behavior: 'instant', block: 'start' })
+    })
+  }
+  else if (!reducedMotion && (enteringAtMap || restoredY >= getSceneStop(0.25))) {
+    transition.progress(1).pause()
+    if (!enteringAtMap && restoredY >= getMainStart() - 4) {
+      openIndex(restoredY)
+    }
+    else {
+      setStage('map')
+      window.scrollTo({
+        top: getSceneStop(0.5),
+        behavior: 'instant',
+      })
+    }
+  }
+
+  if (!reducedMotion)
+    orbit = createFocusOrbit(entry, fieldCards.filter(card => !card.hasAttribute('data-satellite-index')), transition.progress())
+
+  const handleResize = () => {
+    if (!reducedMotion && stage === 'map') {
+      window.scrollTo({
+        top: getSceneStop(0.5),
+        behavior: 'instant',
+      })
+    }
+    ScrollTrigger.refresh()
+  }
+
+  window.addEventListener('resize', handleResize, { signal })
+
+  const cleanup = () => {
+    if (isCleanedUp) {
+      return
+    }
+    isCleanedUp = true
+    listeners.abort()
+    orbit?.destroy()
+    context.revert()
+    transition.kill()
+    mainTransition?.kill()
+    scrollTween?.kill()
+    isProgrammaticScroll = false
+    root.removeAttribute('data-page-zoom')
+    root.removeAttribute('data-static-field')
+    root.removeAttribute('data-motion-ready')
+    delete root.dataset.stage
+    entry.inert = false
+    fieldMap.inert = false
+    mainInterface.inert = false
+    window.clearTimeout(wheelGestureEndTimer)
+  }
+
+  const changeMotion = () => {
+    const reading = reducedMotion
+      ? window.scrollY >= getMainStart() - 1
+      : stage === 'main'
+    const indexTop = indexSection.getBoundingClientRect().top
+    cleanup()
+    initHomeMotion({ reading, indexTop })
+  }
+
+  // Astro replaces documents during client-side navigation without firing
+  // pagehide. Releasing these window listeners prevents a detached homepage
+  // state machine from taking over article scrolling.
+  document.addEventListener('motion-changed', changeMotion, { signal })
+  document.addEventListener('astro:before-swap', cleanup, { signal, once: true })
+  window.addEventListener('pagehide', cleanup, { signal, once: true })
+}
+
+window.addEventListener('pageshow', () => initHomeMotion())
+document.addEventListener('astro:page-load', () => initHomeMotion())
+initHomeMotion()
+</script>

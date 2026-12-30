@@ -1,0 +1,12 @@
+---
+import { base } from '@/config'
+import Layout from '@/layouts/Layout.astro'
+---
+
+<Layout pageName="页面未找到" notFound>
+  <div class="uno-decorative-line" />
+  <h1 class="mt-3 text-8 c-primary font-bold font-navbar">页面未找到</h1>
+  <p class="mt-4 leading-1.8em">
+    这个地址可能已失效。你可以<a class="underline" href={`${base}/#index`}>查看文章索引</a>，或<a class="underline" href={`${base}/tags/`}>按主题浏览</a>。
+  </p>
+</Layout>

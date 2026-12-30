@@ -1,0 +1,33 @@
+---
+import GoBackIcon from '@/assets/icons/go-back.svg';
+---
+
+<button type="button" id="back-button" aria-label="返回上一页" title="返回上一页">
+  <GoBackIcon aria-hidden="true" fill="currentColor" />
+</button>
+
+<script>
+function handleBackButtonClick(e: MouseEvent) {
+  if (!(e.target instanceof Element)) {
+    return
+  }
+
+  if (!e.target.closest('#back-button')) {
+    return
+  }
+
+  // Navigate back if history exists
+  if (window.history.length > 1) {
+    window.history.back()
+    return
+  }
+
+  // Fallback to homepage
+  const siteTitleLink = document.getElementById('site-title-link')
+  if (siteTitleLink) {
+    siteTitleLink.click()
+  }
+}
+
+document.addEventListener('click', handleBackButtonClick)
+</script>

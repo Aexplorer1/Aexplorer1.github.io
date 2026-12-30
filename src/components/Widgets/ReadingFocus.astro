@@ -1,0 +1,63 @@
+<button type="button" class="reading-focus" data-reading-focus aria-pressed="false" hidden>
+  专注阅读
+</button>
+<script>
+function setupFocus() {
+  const button = document.querySelector<HTMLButtonElement>('[data-reading-focus]')
+  const shell = button?.closest<HTMLElement>('.site-shell')
+  const nav = button?.closest('nav')
+  const content = shell?.querySelector<HTMLElement>('#post-content')
+  if (!button || !shell || !nav || !content || !button.hidden)
+    return
+
+  const listeners = new AbortController()
+  const { signal } = listeners
+  button.hidden = false
+  let lastY = window.scrollY
+  let active = false
+  const updateExit = () => {
+    if (!active)
+      return
+    const y = window.scrollY
+    const hidden = nav.getBoundingClientRect().bottom < 0
+    // Keep the exit in the outer gutter on desktop. In a narrow column only
+    // show it on upward scroll, so it cannot sit on top of the next line.
+    if (!hidden || window.innerWidth >= 960 || Math.abs(y - lastY) > 8) {
+      button.toggleAttribute('data-floating', hidden && (window.innerWidth >= 960 || y < lastY))
+      lastY = y
+    }
+  }
+  const setFocus = (next: boolean) => {
+    if (active === next)
+      return
+    const top = content.getBoundingClientRect().top
+    const keepPosition = top < 0 && getComputedStyle(content.parentElement!).display === 'flex'
+    shell.toggleAttribute('data-keep-reading', keepPosition)
+    active = next
+    lastY = window.scrollY
+    button.removeAttribute('data-floating')
+    button.setAttribute('aria-pressed', String(active))
+    button.textContent = active ? '退出专注' : '专注阅读'
+    shell.classList.toggle('is-focused', active)
+    for (const panel of shell.querySelectorAll<HTMLElement>('.reading-toc, .reading-meta, .site-nav ul'))
+      panel.inert = active
+    if (keepPosition) {
+      const delta = content.getBoundingClientRect().top - top
+      window.scrollBy({ top: delta, behavior: 'instant' })
+      shell.removeAttribute('data-keep-reading')
+    }
+    updateExit()
+  }
+
+  button.addEventListener('click', () => setFocus(!active), { signal })
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !event.defaultPrevented && !document.querySelector('dialog[open]'))
+      setFocus(false)
+  }, { signal })
+  window.addEventListener('scroll', updateExit, { signal, passive: true })
+  window.addEventListener('resize', updateExit, { signal })
+  document.addEventListener('astro:before-swap', () => listeners.abort(), { once: true })
+}
+document.addEventListener('astro:page-load', setupFocus)
+setupFocus()
+</script>

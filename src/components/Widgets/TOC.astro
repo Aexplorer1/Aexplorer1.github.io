@@ -1,0 +1,255 @@
+---
+import type { MarkdownHeading } from 'astro'
+import katex from 'katex'
+import TocIcon from '@/assets/icons/toc-icon.svg'
+import { ui } from '@/i18n/ui'
+import { getPageInfo } from '@/utils/page'
+
+interface Formula {
+  label: string
+  tex: string
+}
+
+interface Props {
+  headings: MarkdownHeading[]
+  mathHeadings?: { slug: string, parts: (string | Formula)[] }[]
+}
+
+// Text pieces use Astro escaping. Only locally generated, untrusted-mode
+// KaTeX markup can reach set:html, never an arbitrary heading string.
+function typeset(tex: string) {
+  if (!tex)
+    return ''
+  try {
+    return katex.renderToString(tex, { output: 'html', trust: false })
+  }
+  catch {
+    return ''
+  }
+}
+
+const labels = new Map(Astro.props.mathHeadings?.map(({ slug, parts }) => [slug, parts]))
+const { currentLang } = getPageInfo(Astro.url.pathname)
+// Keep tabindex="-1" on the list so focus goes straight to the links while
+// Firefox animates the panel from zero height to its fully expanded size.
+const headings = Astro.props.headings.filter(heading => heading.depth >= 2 && heading.depth <= 4)
+---
+
+{headings.length > 0 && (
+  <nav id="toc-container" class="reading-toc no-heti" aria-label="文章目录">
+    <button type="button" class="toc-trigger" disabled aria-expanded="true" aria-controls="toc-panel">
+      <TocIcon aria-hidden="true" fill="currentColor" />
+      <span>{ui[currentLang].toc}</span>
+      <span class="toc-current"></span>
+      <span class="toc-sign" aria-hidden="true"></span>
+    </button>
+    <div id="toc-panel">
+      <ol id="toc-links-list" tabindex="-1">
+        {headings.map(({ slug, text, depth }, index) => (
+          <li data-depth={depth}>
+            <a href={`#${slug}`}>
+              <span class="toc-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <span class="toc-label">{(labels.get(slug) ?? [text]).map((part) => {
+                if (typeof part === 'string')
+                  return part
+                const markup = typeset(part.tex)
+                return markup
+                  ? <span role="math" class="toc-formula" aria-label={part.label} set:html={markup} />
+                  : part.label
+              })}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </nav>
+)}
+
+<script>
+function setupContents() {
+  const toc = document.querySelector<HTMLElement>('#toc-container')
+  const trigger = toc?.querySelector<HTMLButtonElement>('.toc-trigger')
+  const panel = toc?.querySelector<HTMLElement>('#toc-panel')
+  const current = toc?.querySelector<HTMLElement>('.toc-current')
+  const list = toc?.querySelector<HTMLOListElement>('#toc-links-list')
+  if (!toc || !trigger || !panel || !current || !list || toc.dataset.ready)
+    return
+  const links = Array.from(list.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))
+  const headings = links.map(link => document.getElementById(link.getAttribute('href')!.slice(1)))
+  let wide: boolean | undefined
+  let threshold = 105
+  const listeners = new AbortController()
+  const { signal } = listeners
+  let frame = 0
+  let active = -1
+
+  // Scroll only the list, never the page. A collapsed list has no visible height.
+  const revealActive = () => {
+    const link = links[active]
+    if (!link || panel.inert || !list.clientHeight || list.scrollHeight <= list.clientHeight)
+      return
+    const dy = link.getBoundingClientRect().top - list.getBoundingClientRect().top
+    if (dy < 0 || dy + link.offsetHeight > list.clientHeight)
+      list.scrollTop += dy - list.clientHeight / 3
+  }
+  const expand = (open: boolean) => {
+    panel.inert = !open
+    trigger.setAttribute('aria-expanded', String(open))
+  }
+  const resize = () => {
+    const next = getComputedStyle(toc).getPropertyValue('--compact-toc').trim() !== '1'
+    if (next !== wide) {
+      wide = next
+      if (!wide && panel.contains(document.activeElement))
+        trigger.focus({ preventScroll: true })
+      expand(wide)
+    }
+    const first = headings.find(heading => heading !== null)
+    if (first)
+      threshold = Math.max(105, Number.parseFloat(getComputedStyle(first).scrollMarginTop) + 15)
+    if (wide)
+      revealActive()
+  }
+  resize()
+  const sizeObserver = new ResizeObserver(resize)
+  sizeObserver.observe(toc)
+  sizeObserver.observe(list)
+  trigger.disabled = false
+  toc.dataset.ready = 'true'
+  const update = () => {
+    frame = 0
+    let selected = 0
+    for (const [i, heading] of headings.entries()) {
+      if (!heading)
+        continue
+      if (heading.getBoundingClientRect().top > threshold)
+        break
+      selected = i
+    }
+    // Near the end there may not be enough space to align a heading at the top.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 1) {
+      const target = headings.findIndex(heading => heading?.matches(':target'))
+      if (target >= selected)
+        selected = target
+      else if (window.scrollY > 0)
+        selected = headings.length - 1
+    }
+    if (active === selected)
+      return
+    links[active]?.removeAttribute('aria-current')
+    active = selected
+    const link = links[active]
+    link.setAttribute('aria-current', 'location')
+    const label = link.querySelector('.toc-label')
+    if (label)
+      current.replaceChildren(label.cloneNode(true))
+    if (wide)
+      revealActive()
+  }
+  const schedule = () => {
+    if (!frame)
+      frame = requestAnimationFrame(update)
+  }
+  // A deep link can land before the first font/layout pass, especially
+  // after the mobile panel folds away. Hold it only until the initial
+  // layout settles. Never pull a reader back after scrolling or going Back.
+  const content = document.getElementById('post-content')
+  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+  const firstVisit = navigation?.type === 'navigate' && document.readyState !== 'complete'
+  if (content && (firstVisit || !history.state?.scrollY)) {
+    const landing = new AbortController()
+    let correction = 0
+    const align = () => {
+      correction = 0
+      const target = headings.find(heading => heading?.matches(':target'))
+      if (!target)
+        return
+      const top = target.getBoundingClientRect().top
+      const gap = document.documentElement.scrollHeight - window.innerHeight - window.scrollY
+      const offset = Number.parseFloat(getComputedStyle(target).scrollMarginTop)
+      if (top < offset - 3 || (gap > 3 && top > offset + 3))
+        target.scrollIntoView({ block: 'start', behavior: 'instant' })
+      schedule()
+    }
+    const queue = () => {
+      if (!landing.signal.aborted && location.hash && !correction)
+        correction = requestAnimationFrame(align)
+    }
+    const landingObserver = new ResizeObserver(queue)
+    const release = () => landing.abort()
+    landingObserver.observe(content)
+    // WebKit emits popstate during a same-page fragment click too.
+    // Release on user input, and let the observer follow the live target.
+    const releaseEvents = [
+      'wheel',
+      'touchstart',
+      'pointerdown',
+      'keydown',
+    ]
+    for (const event of releaseEvents)
+      window.addEventListener(event, release, { signal: landing.signal, passive: true })
+    window.addEventListener('pageshow', queue, { signal: landing.signal })
+    void document.fonts.ready.then(queue)
+    const timer = window.setTimeout(release, 2000)
+    signal.addEventListener('abort', release, { once: true })
+    landing.signal.addEventListener('abort', () => {
+      window.clearTimeout(timer)
+      cancelAnimationFrame(correction)
+      landingObserver.disconnect()
+      signal.removeEventListener('abort', release)
+    }, { once: true })
+  }
+
+  trigger.addEventListener('click', () => expand(panel.inert), { signal })
+  toc.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || panel.inert)
+      return
+    expand(false)
+    trigger.focus({ preventScroll: true })
+  }, { signal })
+  panel.addEventListener('click', (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey)
+      return
+    const link = event.target instanceof Element
+      ? event.target.closest('a')
+      : null
+    const heading = link && headings[links.indexOf(link)]
+    if (!heading)
+      return
+    // Preserve native history while avoiding a long fly-through on distant jumps.
+    if (Math.abs(heading.getBoundingClientRect().top) > 2 * window.innerHeight) {
+      toc.dataset.direct = 'true'
+      requestAnimationFrame(() => delete toc.dataset.direct)
+    }
+    if (!wide) {
+      expand(false)
+      heading.tabIndex = -1
+      heading.focus({ preventScroll: true })
+    }
+  }, { signal })
+  const dismiss = (event: Event) => {
+    if (!wide && !panel.inert && event.target instanceof Node && !toc.contains(event.target))
+      expand(false)
+  }
+  document.addEventListener('pointerdown', dismiss, { signal })
+  document.addEventListener('focusin', dismiss, { signal })
+  window.addEventListener('scroll', schedule, { signal, passive: true })
+  window.addEventListener('resize', schedule, { signal })
+  // Adjacent final headings can share the same scroll position. Client-side
+  // navigation can update :target without a scroll or hashchange event.
+  document.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('a[href^="#"]'))
+      schedule()
+  }, { signal })
+  window.addEventListener('popstate', schedule, { signal })
+  window.addEventListener('hashchange', schedule, { signal })
+  document.addEventListener('astro:before-swap', () => {
+    listeners.abort()
+    sizeObserver.disconnect()
+    cancelAnimationFrame(frame)
+  }, { once: true })
+  update()
+}
+document.addEventListener('astro:page-load', setupContents)
+setupContents()
+</script>

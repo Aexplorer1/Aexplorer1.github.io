@@ -1,0 +1,173 @@
+/* Reading links retain their width across hover, keyboard focus and active states. */
+.site-nav ul a {
+  min-height: 38px;
+  white-space: nowrap;
+  transition: color var(--ui-fade);
+}
+
+.site-nav ul a:focus-visible,
+.site-footer a:focus-visible {
+  color: var(--site-accent);
+}
+
+.site-nav ul .highlight-hover:focus-visible::after,
+.site-footer .highlight-hover:focus-visible::after {
+  transform-origin: left;
+  transform: scaleX(1);
+}
+
+.site-nav ul .highlight-hover::after,
+.site-footer .highlight-hover::after {
+  transition: transform var(--ui-fade);
+}
+
+.site-nav ul a:focus-visible,
+.site-footer a:focus-visible,
+.tag-list a:focus-visible {
+  outline-offset: 3px;
+}
+
+/* Keep headings readable when the adjacent timestamp occupies a full column. */
+.archive-index .index-heading p {
+  max-width: 24rem;
+  line-break: strict;
+}
+
+.archive-index .index-heading p span {
+  display: inline-block;
+}
+
+#notes-heading:focus-visible {
+  width: fit-content;
+  outline: none;
+  text-decoration: underline;
+  text-decoration-color: var(--site-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+
+.archive-index .index-item {
+  align-items: baseline;
+}
+
+.archive-index .item-main,
+.topic-posts .topic-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.archive-index .item-title {
+  display: inline;
+  line-height: 1.3;
+}
+
+.archive-index .item-number {
+  transition: color var(--ui-fade);
+}
+
+.archive-index .item-meta,
+.topic-posts .item-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: .72em;
+  white-space: nowrap;
+}
+
+.archive-index .index-item .item-meta > span,
+.topic-posts .item-meta > span {
+  margin: 0;
+  padding-inline-start: .72em;
+  border-inline-start: 1px solid var(--site-rule);
+  line-height: 1.1;
+}
+
+.archive-index .item-title:focus-visible {
+  outline: none;
+}
+
+.archive-index .item-title:focus-visible::after,
+.topic-posts a:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 2px;
+}
+
+.tag-list a {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+.tag-list a:is(:hover, :focus-visible):not([aria-current]) {
+  color: var(--site-accent);
+  border-color: var(--site-accent);
+}
+
+footer.site-footer {
+  font-size: .875rem;
+  line-height: 1.65;
+}
+
+.site-footer .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .7em;
+}
+
+.site-footer .footer-links a,
+.site-footer p a {
+  min-height: 28px;
+  min-width: 24px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-footer .footer-links a {
+  margin-inline: 0;
+}
+
+@media (min-width: 768px) {
+  .archive-index .item-meta {
+    justify-self: end;
+  }
+}
+
+@media (max-width: 767px) {
+  .site-nav ul {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  .archive-index .item-title {
+    font-size: 1.38rem;
+  }
+
+  .archive-index .item-main p {
+    margin-top: 6px;
+    font-size: .925rem;
+    line-break: strict;
+  }
+
+  .archive-index .item-meta,
+  .topic-posts .item-meta {
+    font-size: .79rem;
+  }
+
+  .tag-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+  }
+
+  .site-footer .footer-links a {
+    min-height: 36px;
+  }
+}
+
+.home-page .navigation-row .site-utility {
+  position: static;
+}
+
+@media (scripting: none) {
+  .site-utility { display: none; }
+}

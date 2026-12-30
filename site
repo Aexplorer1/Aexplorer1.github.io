@@ -1,0 +1,26 @@
+#!/bin/bash
+# Run the toolchain beside the project when present. Otherwise use the local package manager.
+set -euo pipefail
+cd "$(dirname "$0")"
+lab="$(cd ../../.. && pwd)/Aexplorer1.site-lab"
+export ASTRO_TELEMETRY_DISABLED=1
+if [[ -x "$lab/.runtime/bin/node" && -x "$lab/.toolchain/v11/node_modules/.bin/pnpm" ]]; then
+  export PATH="$lab/.runtime/bin:$lab/.toolchain/v11/node_modules/.bin:$PATH"
+  export pnpm_config_store_dir="$lab/.toolchain/store"
+  runner=(pnpm)
+elif command -v corepack >/dev/null 2>&1; then
+  runner=(corepack pnpm)
+elif command -v pnpm >/dev/null 2>&1; then
+  runner=(pnpm)
+else
+  echo "Install Node.js 24 and pnpm 11.9.0 or enable Corepack."
+  exit 1
+fi
+case "${1:-dev}" in
+  install) exec "${runner[@]}" install --frozen-lockfile ;;
+  dev|preview)
+    command_name="${1:-dev}"
+    if [[ $# -gt 0 ]]; then shift; fi
+    exec "${runner[@]}" run "$command_name" --host 127.0.0.1 "$@" ;;
+  *) exec "${runner[@]}" "$@" ;;
+esac

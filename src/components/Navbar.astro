@@ -1,0 +1,48 @@
+---
+import ReadingFocus from '@/components/Widgets/ReadingFocus.astro'
+import { ui } from '@/i18n/ui'
+import { getPageInfo } from '@/utils/page'
+import '@/styles/list.css'
+
+const { currentLang, isHome, isPost, isTag, isAbout, getLocalizedPath } = getPageInfo(Astro.url.pathname)
+const currentUI = ui[currentLang]
+const navItems = [
+  {
+    href: `${getLocalizedPath('/')}#index`,
+    label: currentUI.posts,
+    active: isHome || isPost,
+  },
+  {
+    href: getLocalizedPath('/tags/'),
+    label: currentUI.tags,
+    active: isTag,
+  },
+  {
+    href: getLocalizedPath('/about/'),
+    label: currentUI.about,
+    active: isAbout,
+  },
+]
+---
+
+<nav aria-label="Site Navigation" class="site-nav text-3.6 font-semibold leading-2.45em font-navbar cjk:tracking-wide">
+  <ul>
+    {navItems.map(({ href, label, active }) => {
+      const current = Astro.url.pathname === href
+        ? 'page'
+        : 'location'
+      return (
+        <li>
+          <a
+            href={href}
+            aria-current={active ? current : undefined}
+            class={active ? 'highlight-static' : 'highlight-hover'}
+          >
+            {label}
+          </a>
+        </li>
+      )
+    })}
+  </ul>
+  {isPost && <ReadingFocus />}
+</nav>

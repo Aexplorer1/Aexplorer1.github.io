@@ -1,0 +1,33 @@
+---
+import { openingOutline } from '@/utils/focus-curve'
+
+const [ink, accent] = openingOutline()
+---
+
+<section class="entry-stage" data-entry-stage aria-labelledby="entry-title">
+  <canvas class="entry-stage__ink" data-entry-ink aria-hidden="true"></canvas>
+  <div class="entry-stage__outline" aria-hidden="true">
+    <svg viewBox="-200 -150 400 300" preserveAspectRatio="none" fill="none">
+      <g>
+        <path d={ink} stroke="var(--site-ink)" vector-effect="non-scaling-stroke" />
+        <path d={accent} stroke="var(--focus-accent)" vector-effect="non-scaling-stroke" />
+      </g>
+    </svg>
+  </div>
+  <div class="entry-stage__rail">
+    <a class="entry-stage__brand" href="#top">Aexplorer</a>
+    <span class="entry-stage__status">a personal field / {new Date().getFullYear()}</span>
+    <a class="entry-stage__skip" href="#field" data-skip-entry aria-label="Skip introduction">skip <span class="entry-stage__skip-tail">introduction</span> <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <div class="entry-stage__phrase" id="entry-title" aria-label="Focus on yourself">
+    <span data-entry-word>Focus</span>
+    <span data-entry-word>on</span>
+    <span data-entry-word>yourself</span>
+  </div>
+
+  <button class="entry-stage__foot motion-prompt" type="button" data-entry-continue>
+    <span>下滑试试<span class="entry-stage__hint-tail">，会很好玩</span></span>
+    <span class="motion-prompt__icon" aria-hidden="true">↓</span>
+  </button>
+</section>

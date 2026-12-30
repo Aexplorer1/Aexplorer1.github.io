@@ -1,0 +1,219 @@
+---
+import type { ImageMetadata } from 'astro'
+import { Image } from 'astro:assets'
+
+interface FieldCard {
+  eyebrow: string
+  title: string
+  note: string
+  href: string
+  image: ImageMetadata
+  alt: string
+  external?: boolean
+  position: string
+  labelPosition: string
+}
+
+interface Props {
+  cards: FieldCard[]
+}
+
+const { cards } = Astro.props
+function compactPosition(index: number) {
+  const column = index % 2
+  const row = Math.floor(index / 2)
+  return `--node-order:${index};--wide-row:${Math.floor(index / 3)};--compact-x:${column ? 74 : 26}%;--compact-y:max(80px,${14 + row * 24}%);--wide-x:${17 + (index % 3) * 33}%;--wide-y:max(94px,${26 + Math.floor(index / 3) * 32}%)`
+}
+
+const lineRoutes = [
+  ['4', '16', '8', '22'],
+  ['8', '22', '13', '35'],
+  ['10', '42', '16', '29'],
+  ['17', '61', '28', '48'],
+  ['20', '20', '28', '48'],
+  ['24', '29', '22', '14'],
+  ['28', '48', '22', '72'],
+  ['32', '80', '40', '66'],
+  ['35', '57', '30', '42'],
+  ['42', '12', '50', '17'],
+  ['50', '17', '57', '10'],
+  ['55', '80', '62', '70'],
+  ['62', '70', '60', '86'],
+  ['72', '12', '80', '21'],
+  ['77', '38', '86', '30'],
+  ['86', '63', '95', '72'],
+  ['92', '45', '98', '37'],
+  ['4', '16', '16', '29'],
+  ['16', '29', '24', '29'],
+  ['24', '29', '31', '36'],
+  ['24', '29', '28', '48'],
+  ['28', '48', '35', '57'],
+  ['35', '57', '40', '66'],
+  ['40', '66', '50', '56'],
+  ['50', '56', '57', '48'],
+  ['57', '48', '65', '62'],
+  ['65', '62', '75', '57'],
+  ['75', '57', '86', '63'],
+  ['50', '17', '50', '26'],
+  ['50', '26', '43', '34'],
+  ['43', '34', '35', '43'],
+  ['43', '34', '59', '34'],
+  ['59', '34', '68', '27'],
+  ['68', '27', '80', '21'],
+  ['59', '34', '67', '47'],
+  ['67', '47', '77', '38'],
+  ['67', '47', '82', '51'],
+  ['82', '51', '92', '45'],
+  ['31', '36', '45', '20'],
+  ['45', '20', '56', '17'],
+  ['35', '57', '49', '72'],
+  ['49', '72', '62', '70'],
+  ['62', '70', '78', '76'],
+]
+const satelliteNodes = [
+  [0, '8,22', '30px'],
+  [2, '22,14', '28px'],
+  [4, '42,12', '30px'],
+  [5, '57,10', '28px'],
+  [0, '22,72', '32px'],
+  [1, '32,80', '30px'],
+  [2, '40,66', '38px'],
+  [3, '49,72', '30px'],
+  [5, '60,86', '28px'],
+  [1, '77,38', '30px'],
+  [2, '86,30', '32px'],
+  [3, '92,45', '28px'],
+  [5, '98,37', '26px'],
+] as const
+---
+
+<section id="field" class="field-map" data-field-map aria-labelledby="field-map-title">
+  <h2 id="field-map-title" class="sr-only">A connected field of notes, projects, and questions</h2>
+
+  <div class="field-map__canvas">
+    <div class="field-map__meta" aria-hidden="true">
+      <span>01 / PERSONAL FIELD</span>
+      <span>click an image to follow a thread</span>
+    </div>
+
+    <div class="field-map__graph" data-field-map-graph>
+      <svg class="field-map__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {lineRoutes.map(([x1, y1, x2, y2]) => (
+          <line data-field-path pathLength="1" x1={x1} y1={y1} x2={x2} y2={y2} />
+        ))}
+      </svg>
+
+      <svg class="field-map__connections" fill="none" aria-hidden="true">
+        <path data-field-thread />
+        <path data-field-rails />
+        <path data-field-spine />
+      </svg>
+
+      <div class="field-map__labels">
+        {cards.map((card, index) => (
+          <a
+            class="field-label"
+            data-node={index}
+            href={card.href}
+            tabindex="-1"
+            target={card.external ? '_blank' : undefined}
+            rel={card.external ? 'noopener noreferrer' : undefined}
+            style={`${compactPosition(index)};--label-x:${card.labelPosition.split(',')[0]}%;--label-y:${card.labelPosition.split(',')[1]}%`}
+          >
+            <span class="field-label__eyebrow">{card.eyebrow}</span>
+            <span class="field-label__title">{card.title}</span>
+            <span class="field-label__note">{card.note}</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="field-map__cards">
+        {cards.map((card, index) => (
+          <a
+            class="field-card"
+            data-node={index}
+            data-field-card
+            href={card.href}
+            aria-label={`${card.title}: ${card.note}`}
+            style={`${compactPosition(index)};--card-x:${card.position.split(',')[0]}%;--card-y:${card.position.split(',')[1]}%`}
+            target={card.external ? '_blank' : undefined}
+            rel={card.external ? 'noopener noreferrer' : undefined}
+          >
+            <span class="field-card__media">
+              <Image src={card.image} width={256} height={256} format="webp" quality={84} fit="cover" alt={card.alt} loading="lazy" />
+              <span class="field-card__marker" aria-hidden="true"></span>
+            </span>
+          </a>
+        ))}
+        {satelliteNodes.map(([cardIndex, position, size], index) => {
+          const card = cards[cardIndex]
+          return card && (
+            <a
+              class="field-card field-card--satellite"
+              data-field-card
+              data-satellite-index={index}
+              data-node={cardIndex}
+              tabindex="-1"
+              href={card.href}
+              aria-label={`Related image for ${card.title}`}
+              style={`--card-x:${position.split(',')[0]}%;--card-y:${position.split(',')[1]}%;--node-size:${size}`}
+              target={card.external ? '_blank' : undefined}
+              rel={card.external ? 'noopener noreferrer' : undefined}
+            >
+              <span class="field-card__media">
+                <Image src={card.image} width={256} height={256} format="webp" quality={84} fit="cover" alt="" loading="lazy" />
+              </span>
+            </a>
+          )
+        })}
+      </div>
+    </div>
+
+    <div class="field-map__controls">
+      <span>FIELD / 06</span>
+      <span class="field-map__zoom" aria-label="调整卡片大小">
+        <span aria-hidden="true">zoom</span>
+        <button type="button" data-field-zoom="in" aria-label="放大卡片" title="放大">+</button>
+        <button type="button" data-field-zoom-value aria-live="polite" title="还原到 100%">100%</button>
+        <button type="button" data-field-zoom="out" aria-label="缩小卡片" title="缩小">−</button>
+      </span>
+    </div>
+
+    <button class="field-map__continue motion-prompt" type="button" data-field-continue>
+      <span class="field-map__continue-line"></span>
+      <span>下滑进入完整宇宙</span>
+      <span class="motion-prompt__icon" aria-hidden="true">↓</span>
+    </button>
+  </div>
+</section>
+
+<script>
+import { connectField } from '@/utils/field-connections'
+
+function linkLabels() {
+  const graph = document.querySelector<HTMLElement>('[data-field-map-graph]')
+  if (!graph || graph.dataset.bound)
+    return
+  graph.dataset.bound = 'true'
+  const nodes = Array.from(graph.querySelectorAll<HTMLElement>('[data-node]'))
+  const select = connectField(graph)
+  const update = (event: Event) => {
+    const target = event.target instanceof Element
+      ? event.target.closest<HTMLElement>('[data-node]')
+      : null
+    const key = target?.dataset.node
+    select?.(key)
+    for (const node of nodes) node.classList.toggle('is-linked', key != null && key === node.dataset.node)
+  }
+  const reset = () => {
+    select?.()
+    nodes.forEach(node => node.classList.remove('is-linked'))
+  }
+  graph.addEventListener('pointerover', update)
+  graph.addEventListener('focusin', update)
+  graph.addEventListener('pointerleave', reset)
+  graph.addEventListener('focusout', reset)
+}
+document.addEventListener('astro:page-load', linkLabels)
+linkLabels()
+</script>

@@ -1,0 +1,16 @@
+<script>
+// Only desktop theme and language switches have a sound. No audio is fetched at startup.
+const taps = new Map<number, HTMLAudioElement>()
+document.addEventListener('click', (event) => {
+  if (window.matchMedia('(max-width: 1023px)').matches)
+    return
+  if (!(event.target instanceof Element) || !event.target.closest('#language-switcher, #theme-toggle-button'))
+    return
+  const index = Math.floor(Math.random() * 5) + 1
+  const sound = taps.get(index) ?? new Audio(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/sounds/tap_0${index}.wav`)
+  taps.set(index, sound)
+  sound.volume = 0.8
+  sound.currentTime = 0
+  void sound.play().catch(() => undefined)
+})
+</script>

@@ -1,0 +1,136 @@
+---
+interface Topic {
+  label: string
+  href: string
+  postIds: string[]
+}
+
+interface Props {
+  topics: Topic[]
+}
+
+const { topics } = Astro.props
+const wide = [
+  [13, 39],
+  [32, 15],
+  [41, 67],
+  [61, 45],
+  [74, 12],
+  [87, 66],
+]
+const compact = [
+  [16, 14],
+  [39, 38],
+  [20, 70],
+  [69, 13],
+  [82, 44],
+  [62, 71],
+]
+
+// Connect only topics that actually occur on the same article. Draw a small
+// fan for repeated connections, bounded even when the archive grows.
+const edges = topics.flatMap((topic, i) => topics.flatMap((other, j) => {
+  if (i >= j)
+    return []
+  const shared = topic.postIds.filter(id => other.postIds.includes(id)).length
+  return shared
+    ? [
+      { i, j, shared },
+    ]
+    : []
+}))
+
+function traces(points: number[][], i: number, j: number, shared: number) {
+  const [x, y] = points[i]
+  const [u, v] = points[j]
+  const count = Math.min(shared, 6)
+  const side = j - i > 1 || (y < v && x > u)
+    ? 1
+    : -1
+  return Array.from({ length: count }, (_, k) => {
+    const bend = 10 + (k - (count - 1) / 2) * 5
+    const dx = (u - x) * 0.3
+    if (points === compact) {
+      const offset = side * (bend * 0.85)
+      return `M${x} ${y} C${x - offset} ${y + 7} ${u - offset} ${v - 7} ${u} ${v}`
+    }
+    return `M${x} ${y} C${x + dx} ${y + side * bend} ${u - dx} ${v + side * bend} ${u} ${v}`
+  })
+}
+---
+
+{topics.length > 0 && (
+  <section class="knowledge-field" data-knowledge-field aria-labelledby="field-title">
+    <div class="field-heading">
+      <div class="eyebrow">02 / FIELD NOTES</div>
+      <h2 id="field-title">A map of attention.</h2>
+      <p>主题不是分类，它们是仍在互相影响的问题。</p>
+    </div>
+    <div class="topic-labels">
+      {[wide, compact].map(points => (
+        <svg
+          class:list={[
+'topic-traces',
+{ 'topic-traces--compact': points === compact },
+]}
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          {edges.map(({ i, j, shared }) => (
+            <g data-joins={`${i} ${j}`}>
+              {traces(points, i, j, shared).map(d => (
+                <path d={d} fill="none" vector-effect="non-scaling-stroke" />
+              ))}
+            </g>
+          ))}
+        </svg>
+      ))}
+      {topics.map(({ label, href, postIds }, i) => (
+        <a
+          class="topic-label"
+          data-topic={i}
+          href={href}
+          style={`--x:${wide[i][0]}%;--y:${wide[i][1]}%;--cx:${compact[i][0]}%;--cy:${compact[i][1]}%;--dot:${Math.min(15, 4 + 2 * Math.sqrt(postIds.length))}px`}
+        >
+          <span>{label}</span>
+          <sup>{postIds.length}<span class="sr-only"> 篇文章</span></sup>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
+
+<script>
+function connectTopics() {
+  const field = document.querySelector<HTMLElement>('[data-knowledge-field]')
+  if (!field || field.dataset.bound)
+    return
+  field.dataset.bound = 'true'
+  const links = field.querySelectorAll<HTMLElement>('[data-topic]')
+  const edges = field.querySelectorAll<SVGGElement>('[data-joins]')
+  const update = (link: HTMLElement | null) => {
+    const id = link?.dataset.topic
+    const related = new Set<string>()
+    for (const edge of edges) {
+      const pair = edge.dataset.joins!.split(' ')
+      const active = !!id && pair.includes(id)
+      edge.classList.toggle('is-connected', active)
+      if (active)
+        pair.forEach(key => related.add(key))
+    }
+    for (const node of links)
+      node.classList.toggle('is-connected', related.has(node.dataset.topic!))
+  }
+  const restore = () => update(field.querySelector<HTMLElement>('[data-topic]:hover, [data-topic]:focus-visible'))
+  for (const link of links) {
+    link.addEventListener('pointerenter', () => update(link))
+    link.addEventListener('focus', () => update(link))
+    link.addEventListener('pointerleave', restore)
+    link.addEventListener('blur', restore)
+  }
+}
+
+document.addEventListener('astro:page-load', connectTopics)
+connectTopics()
+</script>

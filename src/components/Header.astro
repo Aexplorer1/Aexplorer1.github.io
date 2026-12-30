@@ -1,0 +1,46 @@
+---
+import { themeConfig } from '@/config'
+import { getPageInfo } from '@/utils/page'
+
+const { currentLang, getLocalizedPath, isPost } = getPageInfo(Astro.url.pathname)
+const { title: headerTitle, subtitle: headerSubtitle } = themeConfig.site
+---
+
+<header class="site-header cjk:tracking-wide">
+  <div
+    class:list={[
+      'site-brand font-bold font-title',
+      isPost
+        ? 'text-5.375 c-secondary lg:text-9 c-primary'
+        : 'text-8 c-primary lg:text-9',
+    ]}
+  >
+    <!-- Fix text cropping issues during view transition on iOS by adding a div tag -->
+    <div
+      class="box-content inline-block pr-1"
+      transition:name={`site-title-${currentLang}`}
+      data-disable-theme-toggle-transition
+    >
+      <a
+        id="site-title-link"
+        href={getLocalizedPath('/')}
+      >
+          {headerTitle}
+      </a>
+    </div>
+  </div>
+
+  {headerSubtitle && (
+    <div
+      class:list={[
+        'site-deck text-3.5 c-secondary font-navbar lg:text-4',
+        isPost
+        ? `op-0 lg:op-100`
+        : '',
+      ]}
+      aria-hidden={isPost}
+    >
+      {headerSubtitle}
+    </div>
+  )}
+</header>

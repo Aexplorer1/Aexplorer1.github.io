@@ -1,0 +1,150 @@
+---
+import type { Language } from '@/i18n/config'
+import LanguageSwitcherIcon from '@/assets/icons/language-switcher.svg'
+import ThemeToggleIcon from '@/assets/icons/theme-toggle.svg'
+import { moreLocales, themeConfig } from '@/config'
+import { getNextGlobalLangPath, getNextSupportedLangPath } from '@/i18n/path'
+
+interface Props {
+  supportedLangs: Language[]
+}
+
+const {
+  light: { background: lightMode },
+  dark: { background: darkMode },
+} = themeConfig.color
+
+const { supportedLangs } = Astro.props
+const currentPath = Astro.url.pathname
+
+// Check if there are other languages to switch
+const showLanguageSwitcher = moreLocales.length > 0
+// Choose a language switch list according to supported languages
+const nextUrl = supportedLangs.length > 0
+  ? getNextSupportedLangPath(currentPath, supportedLangs) // Use supported languages when available
+  : getNextGlobalLangPath(currentPath) // Fallback to all languages when no supported languages data
+---
+
+<div class="site-utility">
+  <!-- Language Switcher -->
+  {showLanguageSwitcher && (
+    <a
+      id="language-switcher"
+      href={nextUrl}
+      class="aspect-square w-4 c-secondary active:scale-90 hover:c-primary"
+      aria-label="Switch website language"
+    >
+      <LanguageSwitcherIcon
+        aria-hidden="true"
+        fill="currentColor"
+      />
+    </a>
+  )}
+
+  <!-- Theme Toggle -->
+  <button
+    type="button"
+    id="theme-toggle-button"
+    class="aspect-square w-4 c-secondary active:scale-90 hover:c-primary"
+    data-theme-mode={themeConfig.color.mode}
+    data-light-mode={lightMode}
+    data-dark-mode={darkMode}
+    aria-label="切换明暗主题"
+    title="切换明暗主题"
+  >
+    <ThemeToggleIcon
+      aria-hidden="true"
+      fill="currentColor"
+    />
+  </button>
+</div>
+
+<script>
+// Keep a single control. It floats on the opening scene and docks in the
+// navigation once the reader enters the archive, outside article hit areas.
+function dockControls() {
+  const home = document.querySelector<HTMLElement>('[data-home]')
+  const row = home?.querySelector<HTMLElement>('[data-home-navigation]')
+  const buttons = document.querySelector<HTMLElement>('.site-utility')
+  if (!home || !row || !buttons || home.dataset.controlsBound)
+    return
+  home.dataset.controlsBound = 'true'
+  const place = () => {
+    const reading = home.dataset.stage === 'main' || home.hasAttribute('data-motion-skipped')
+    const host = reading ? row : document.body
+    if (buttons.parentElement !== host)
+      host.append(buttons)
+  }
+  const observer = new MutationObserver(place)
+  observer.observe(home, {
+    attributes: true,
+    attributeFilter: ['data-stage', 'data-motion-skipped'],
+  })
+  document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true })
+  place()
+}
+
+let transientTheme: boolean | undefined
+function applyTheme(dark: boolean, remember = true) {
+  document.documentElement.classList.toggle('dark', dark)
+  const control = document.getElementById('theme-toggle-button')
+  const color = dark ? control?.dataset.darkMode : control?.dataset.lightMode
+  if (color)
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color)
+  control?.setAttribute('aria-pressed', String(dark))
+  if (remember) {
+    try {
+      localStorage.setItem('theme', dark ? 'dark' : 'light')
+      transientTheme = undefined
+    }
+    catch {
+      transientTheme = dark
+    }
+  }
+  document.dispatchEvent(new Event('theme-changed'))
+}
+
+function syncControls() {
+  dockControls()
+  if (transientTheme !== undefined && transientTheme !== document.documentElement.classList.contains('dark'))
+    applyTheme(transientTheme)
+  document.getElementById('theme-toggle-button')?.setAttribute('aria-pressed', String(document.documentElement.classList.contains('dark')))
+}
+
+let revision = 0
+document.addEventListener('click', (event) => {
+  if (!(event.target instanceof Element) || !event.target.closest('#theme-toggle-button'))
+    return
+  const root = document.documentElement
+  const toggle = () => applyTheme(!root.classList.contains('dark'))
+  if (!document.startViewTransition || root.classList.contains('reduce-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    toggle()
+    return
+  }
+  const current = ++revision
+  root.style.setProperty('view-transition-name', 'theme-toggle-transition')
+  root.setAttribute('data-theme-changing', '')
+  const transition = document.startViewTransition(toggle)
+  const clean = () => {
+    if (current !== revision)
+      return
+    root.style.removeProperty('view-transition-name')
+    root.removeAttribute('data-theme-changing')
+  }
+  void transition.finished.then(clean, clean)
+})
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+  if (document.getElementById('theme-toggle-button')?.dataset.themeMode !== 'auto' || transientTheme !== undefined)
+    return
+  try {
+    if (localStorage.getItem('theme'))
+      return
+  }
+  catch {
+    // Follow the OS when no explicit preference can be stored.
+  }
+  applyTheme(event.matches, false)
+})
+document.addEventListener('astro:page-load', syncControls)
+syncControls()
+</script>

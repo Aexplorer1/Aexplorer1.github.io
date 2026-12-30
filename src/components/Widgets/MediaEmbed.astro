@@ -1,0 +1,123 @@
+---
+import 'lite-youtube-embed/src/lite-yt-embed.css'
+---
+
+<script>
+// Serialise Mermaid (global theme configuration) and skip obsolete requests.
+let diagramTask = Promise.resolve()
+let diagramVersion = 0
+let diagramId = 0
+function setupMermaidEmbeds() {
+  const version = ++diagramVersion
+  const dark = document.documentElement.classList.contains('dark')
+  const theme = dark ? 'dark' : 'light'
+  for (const diagram of document.querySelectorAll<HTMLElement>('pre.mermaid[data-static-flow]'))
+    diagram.dataset.mermaidTheme = theme
+  const nodes = Array.from(document.querySelectorAll<HTMLElement>('pre.mermaid:not([data-static-flow])'))
+    .filter(node => node.dataset.mermaidTheme !== theme)
+  if (!nodes.length)
+    return
+  diagramTask = diagramTask.then(async () => {
+    if (version !== diagramVersion)
+      return
+    const { default: mermaid } = await import('mermaid')
+    if (version !== diagramVersion || !nodes[0].isConnected)
+      return
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      themeVariables: {
+        darkMode: dark,
+        fontFamily: 'system-ui, sans-serif',
+        primaryColor: dark ? '#37332e' : '#f9f7f1',
+        primaryTextColor: dark ? '#eee9df' : '#27231f',
+        primaryBorderColor: dark ? '#b4a48e' : '#9c8b74',
+        lineColor: dark ? '#d3ba9f' : '#8c4638',
+        borderRadius: '4',
+      },
+      flowchart: { padding: 13, nodeSpacing: 28, rankSpacing: 28 },
+    })
+    for (const node of nodes) {
+      node.dataset.mermaidCode ??= node.textContent?.trim() ?? ''
+      // Keep the previous diagram in place until its replacement is ready.
+      const { svg, bindFunctions } = await mermaid.render(`post-diagram-${++diagramId}`, node.dataset.mermaidCode)
+      if (version !== diagramVersion || !node.isConnected)
+        return
+      node.innerHTML = svg
+      node.dataset.mermaidTheme = theme
+      node.dataset.processed = 'true'
+      bindFunctions?.(node)
+    }
+  }).catch((error) => {
+    console.error('[MediaEmbed] Failed to render Mermaid:', error)
+  })
+  return diagramTask
+}
+
+// Load YouTube embed script
+async function setupYouTubeEmbeds() {
+  const youtube = document.querySelectorAll('lite-youtube')
+  if (youtube.length === 0) {
+    return
+  }
+
+  try {
+    // @ts-expect-error - No type definitions available for lite-youtube-embed
+    await import('lite-youtube-embed')
+  }
+  catch (error) {
+    console.error('[MediaEmbed] Failed to load YouTube embed:', error)
+  }
+}
+
+// Initialize Twitter widgets
+async function setupTweetEmbeds() {
+  const tweets = document.querySelectorAll('.twitter-tweet')
+  if (tweets.length === 0) {
+    return
+  }
+
+  tweets.forEach((tweet) => {
+    tweet.setAttribute('data-theme', document.documentElement.classList.contains('dark')
+      ? 'dark'
+      : 'light')
+  })
+
+  // Inject Twitter script
+  const script = document.createElement('script')
+  script.src = 'https://platform.twitter.com/widgets.js'
+  script.async = true
+  document.head.appendChild(script)
+}
+
+// Initialize all media embeds
+async function setupMediaEmbeds() {
+  await Promise.allSettled([
+    setupYouTubeEmbeds(),
+    setupTweetEmbeds(),
+    setupMermaidEmbeds(),
+  ])
+}
+
+// Handle horizontal scrolling for gallery
+function handleGalleryWheel(e: WheelEvent) {
+  const container = (e.target as Element)?.closest('.gallery-container') as HTMLElement
+  if (!container) {
+    return
+  }
+
+  // Convert vertical scroll to horizontal
+  const previousScrollLeft = container.scrollLeft
+  container.scrollLeft += e.deltaY
+  if (container.scrollLeft === previousScrollLeft) {
+    return
+  }
+
+  // Prevent default scroll only if horizontal scroll occurred
+  e.preventDefault()
+}
+
+document.addEventListener('astro:page-load', setupMediaEmbeds)
+document.addEventListener('theme-changed', setupMermaidEmbeds)
+document.addEventListener('wheel', handleGalleryWheel, { passive: false })
+</script>

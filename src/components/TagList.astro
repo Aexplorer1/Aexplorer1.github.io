@@ -1,0 +1,25 @@
+---
+import type { Language } from '@/i18n/config'
+import { getTagPath } from '@/i18n/path'
+
+interface Props {
+  tags: string[]
+  currentTag?: string
+  lang: Language
+}
+
+const { tags, currentTag, lang } = Astro.props
+---
+
+<nav class="tag-list" aria-label="文章主题">
+  {tags.map(tag => (
+    <a
+      href={getTagPath(tag, lang)}
+      aria-current={currentTag === tag
+? 'page'
+: undefined}
+    >
+      {tag}
+    </a>
+  ))}
+</nav>

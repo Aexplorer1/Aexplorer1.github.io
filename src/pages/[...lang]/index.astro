@@ -1,0 +1,212 @@
+---
+import architectureImage from '@/assets/field/architecture.jpg'
+import landscapeImage from '@/assets/field/landscape.jpg'
+import libraryImage from '@/assets/field/library.jpg'
+import practiceImage from '@/assets/field/practice.jpg'
+import studioImage from '@/assets/field/studio.jpg'
+import workImage from '@/assets/field/work.jpg'
+import FieldMap from '@/components/FieldMap.astro'
+import Footer from '@/components/Footer.astro'
+import Header from '@/components/Header.astro'
+import HomeMotion from '@/components/HomeMotion.astro'
+import KnowledgeField from '@/components/KnowledgeField.astro'
+import Navbar from '@/components/Navbar.astro'
+import PathwayIntro from '@/components/PathwayIntro.astro'
+import PostDate from '@/components/PostDate.astro'
+import { allLocales } from '@/config'
+import { getLangFromLocale, getLangRouteParam } from '@/i18n/lang'
+import { getPostPath, getTagPath } from '@/i18n/path'
+import Layout from '@/layouts/Layout.astro'
+import { getPosts } from '@/utils/content'
+import { getPostDescription } from '@/utils/description'
+import { getPageInfo } from '@/utils/page'
+
+export async function getStaticPaths() {
+  return allLocales.map(lang => ({
+    params: {
+lang: getLangRouteParam(lang),
+    },
+  }))
+}
+
+const currentLang = getLangFromLocale(Astro.currentLocale)
+const posts = await getPosts(currentLang)
+const featured = posts[0]
+const indexPosts = posts.slice(1)
+const topics = Array.from(new Set(posts.flatMap(post => post.data.tags ?? [])))
+  .slice(0, 6)
+  .map(label => ({
+    label,
+    href: getTagPath(label, currentLang),
+    postIds: posts.filter(post => post.data.tags.includes(label)).map(post => post.id),
+  }))
+const { getLocalizedPath } = getPageInfo(Astro.url.pathname)
+// A labelled card should always open the named article, even when a new post is pinned.
+function articleCard(slug: string) {
+  const post = posts.find(post => (post.data.abbrlink || post.id) === slug)
+  return post
+    ? {
+        title: post.data.title,
+        href: getPostPath(slug, currentLang),
+      }
+    : { title: 'Recent notes', href: '#index' }
+}
+
+const fieldCards = [
+  {
+    eyebrow: 'WRITING',
+    title: 'Notes in motion',
+    note: 'systems / language / practice',
+    href: '#index',
+    image: studioImage,
+    alt: 'A quiet studio desk with light falling across the room',
+    position: '16,29',
+    labelPosition: '15,40',
+  },
+  {
+    eyebrow: 'ABOUT',
+    title: 'A short biography',
+    note: 'the person behind the index',
+    href: getLocalizedPath('/about/'),
+    image: libraryImage,
+    alt: 'A library shelf with books in warm natural light',
+    position: '28,48',
+    labelPosition: '25,60',
+  },
+  {
+    eyebrow: 'TOPIC',
+    title: topics[0]?.label || 'Attention',
+    note: 'a question worth returning to',
+    href: topics[0]?.href || '#index',
+    image: architectureImage,
+    alt: 'A geometric concrete building seen from below',
+    position: '43,34',
+    labelPosition: '43,22',
+  },
+  {
+    eyebrow: 'PRACTICE',
+    ...articleCard('the-long-work'),
+    note: 'notes on patience and making',
+    image: practiceImage,
+    alt: 'A hand writing in a notebook beside a pencil',
+    position: '67,47',
+    labelPosition: '65,59',
+  },
+  {
+    eyebrow: 'PROJECTS',
+    title: 'Things I am building',
+    note: 'code / experiments / tools',
+    href: 'https://github.com/Aexplorer1',
+    image: workImage,
+    alt: 'A bright modern workspace with desks and plants',
+    external: true,
+    position: '80,21',
+    labelPosition: '67,20',
+  },
+  {
+    eyebrow: 'FIELD NOTE',
+    ...articleCard('systems-and-language'),
+    note: 'where structure meets expression',
+    image: landscapeImage,
+    alt: 'A distant landscape under a wide open sky',
+    position: '86,63',
+    labelPosition: '85,76',
+  },
+]
+---
+
+<Layout>
+  <div id="top" class="home-experience" data-home>
+    <div class="home-scene" data-home-scene>
+      <div class="home-scene__viewport">
+        <PathwayIntro />
+        <FieldMap cards={fieldCards} />
+      </div>
+    </div>
+
+    <section id="main-interface" class="classic-interface" data-main-interface aria-label="Main site interface">
+      <div class="classic-interface__shell">
+        <button class="main-interface__return-hint motion-prompt" type="button" data-return-field>
+          <span>对我了解不够？上滑再逛逛</span>
+          <span class="motion-prompt__icon" aria-hidden="true">↑</span>
+        </button>
+        <Header />
+        <div class="navigation-row" data-home-navigation>
+          <Navbar />
+        </div>
+
+        <div class="editorial-home">
+          <section class="home-intro" data-reveal>
+            <div class="eyebrow">PERSONAL ARCHIVE / 01</div>
+            <h1>Ideas in progress.</h1>
+            <div class="intro-grid">
+              <p class="intro-lede">记录系统、语言、实践，以及那些需要时间才能看清的问题。</p>
+              <p class="intro-note">A living index of notes, questions, and unfinished work.</p>
+            </div>
+            <a class="home-jump" href="#index">向下阅读 <span aria-hidden="true">↓</span></a>
+          </section>
+
+          {featured && (
+            <section class="featured-entry" data-reveal>
+              <div class="section-rule" />
+              <div class="featured-grid">
+                <div class="entry-label">01 / FEATURED</div>
+                <div class="featured-copy">
+                  <div class="entry-meta">
+                    <PostDate date={featured.data.published} minutes={featured.remarkPluginFrontmatter.minutes} />
+                  </div>
+                  <h2>
+                    <a href={getPostPath(featured.data.abbrlink || featured.id, currentLang)}>{featured.data.title}</a>
+                  </h2>
+                  <p>{getPostDescription(featured, 'list')}</p>
+                  <a class="text-link" href={getPostPath(featured.data.abbrlink || featured.id, currentLang)}>阅读全文 <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="featured-mark" aria-hidden="true">A</div>
+              </div>
+            </section>
+          )}
+
+          <KnowledgeField topics={topics} />
+
+          <section id="index" aria-labelledby="notes-heading" class="archive-index" data-reveal>
+            <div class="section-rule" />
+            <div class="index-heading">
+              <div>
+                <div class="eyebrow">03 / INDEX</div>
+                <h2 id="notes-heading" tabindex="-1">Recent notes</h2>
+              </div>
+              <p><span>按时间排列的思考片段。</span><span>它们不必立即完成。</span></p>
+            </div>
+
+            {indexPosts.length > 0
+              ? (
+                <ol class="index-list" start="2">
+                  {indexPosts.map((post, index) => {
+                    const slug = post.data.abbrlink || post.id
+                    return (
+                      <li class="index-item" data-index-item>
+                        <div class="item-number" aria-hidden="true">{String(index + 2).padStart(2, '0')}</div>
+                        <div class="item-main">
+                          <a class="item-title" href={getPostPath(slug, currentLang)}>{post.data.title}</a>
+                          <p>{getPostDescription(post, 'list')}</p>
+                        </div>
+                        <div class="item-meta">
+                          <PostDate date={post.data.published} minutes={post.remarkPluginFrontmatter.minutes} />
+                        </div>
+                      </li>
+                    )
+                  })}
+                </ol>
+              )
+              : (
+                <p class="empty-index">新的记录正在形成。</p>
+              )}
+          </section>
+        </div>
+
+        <Footer />
+      </div>
+    </section>
+  </div>
+  <HomeMotion />
+</Layout>
