@@ -23,7 +23,7 @@ export function connectField(graph: HTMLElement) {
       return
     }
     const [x, y] = point(card)
-    const paths = extras.filter(node => node.dataset.node === key).map((node) => {
+    const paths = extras.filter(node => node.dataset.node === key && node.offsetWidth).map((node) => {
       const [u, v] = point(node)
       const a = (x + u) / 2 + (v - y) * 0.18
       const b = (y + v) / 2 - (u - x) * 0.18

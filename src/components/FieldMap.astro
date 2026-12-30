@@ -13,10 +13,73 @@ const records = cards.map(card => [
   ...card.items.filter(record => record.images[0]?.image !== card.image),
   ...card.items.filter(record => record.images[0]?.image === card.image),
 ])
+// The tall map has its own composition. Its anchors drive both the
+// photographs and the SVG segments, so no JS layout pass is needed.
+const portrait = {
+  code: [21, 17],
+  reading: [68, 26],
+  kitchen: [40, 42],
+  people: [80, 50],
+  cat: [18, 65],
+  essays: [58, 74],
+} as const
+const details: Record<number, Point> = {
+  0: [44, 10],
+  1: [9, 39],
+  3: [38, 79],
+  5: [90, 31],
+  7: [89, 68],
+  12: [60, 48],
+}
+const { code, reading, kitchen, people, cat, essays } = portrait
+type Point = readonly [number, number]
+function edge([x, y]: Point, [u, v]: Point, phase?: number) {
+  return [x, y, u, v, phase] as const
+}
+const portraitEdges = [
+  edge([3, 10], code),
+  edge(code, details[0]),
+  edge(details[0], [53, 15]),
+  edge(code, [42, 22]),
+  edge([42, 22], reading),
+  edge([42, 22], [36, 33], -0.6),
+  edge([36, 33], kitchen),
+  edge(reading, [53, 35]),
+  edge([53, 35], kitchen),
+  edge(reading, details[5]),
+  edge(details[5], [79, 38]),
+  edge([79, 38], people),
+  edge([2, 31], details[1]),
+  edge(details[1], [17, 44]),
+  edge([17, 44], kitchen),
+  edge(details[1], [10, 54]),
+  edge([10, 54], cat),
+  edge([10, 54], [3, 57]),
+  edge(kitchen, details[12]),
+  edge(details[12], people),
+  edge(details[12], [52, 58], -3.2),
+  edge([52, 58], [37, 60]),
+  edge([37, 60], cat),
+  edge([37, 60], [39, 70]),
+  edge(cat, [39, 70]),
+  edge([39, 70], details[3]),
+  edge([39, 70], essays),
+  edge(people, [94, 56]),
+  edge([94, 56], details[7]),
+  edge(details[7], [76, 74]),
+  edge(essays, [76, 74]),
+  edge([76, 74], [84, 82], -5.9),
+]
+function portraitPosition(point?: Point) {
+  return point
+    ? `--portrait-x:${point[0]}%;--portrait-y:${point[1]}%;`
+    : ''
+}
+
 function compactPosition(index: number) {
   const column = index % 2
   const row = Math.floor(index / 2)
-  return `--node-order:${index};--wide-row:${Math.floor(index / 3)};--compact-x:${column ? 74 : 26}%;--compact-y:max(80px,${14 + row * 24}%);--wide-x:${17 + (index % 3) * 33}%;--wide-y:max(94px,${26 + Math.floor(index / 3) * 32}%)`
+  return `${portraitPosition(portrait[cards[index].key as keyof typeof portrait])}--node-order:${index};--wide-row:${Math.floor(index / 3)};--compact-x:${column ? 74 : 26}%;--compact-y:max(80px,${14 + row * 24}%);--wide-x:${17 + (index % 3) * 33}%;--wide-y:max(94px,${26 + Math.floor(index / 3) * 32}%)`
 }
 
 // The optional fifth value sets the phase of a travelling dot on that edge.
@@ -99,13 +162,22 @@ const satelliteNodes = [
         ))}
       </svg>
 
-      {lineRoutes.map(([x, y, u, v, delay]) => delay && (
+      <svg class="field-map__portrait" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {portraitEdges.map(([x1, y1, x2, y2]) => (
+          <line x1={x1} y1={y1} x2={x2} y2={y2} />
+        ))}
+      </svg>
+
+      {[lineRoutes, portraitEdges].map((routes, layout) => routes.map(([x, y, u, v, delay]) => delay && (
         <span
           aria-hidden="true"
           class="field-map__pulse"
+          data-route={layout === 0
+            ? 'wide'
+            : 'portrait'}
           style={`left:${x}%;top:${y}%;--dx:${Number(u) - Number(x)}cqw;--dy:${Number(v) - Number(y)}cqh;--delay:${delay}s`}
         />
-      ))}
+      )))}
 
       <svg class="field-map__connections" fill="none" aria-hidden="true">
         <path data-field-thread />
@@ -159,6 +231,7 @@ const satelliteNodes = [
               class="field-card field-card--satellite"
               data-field-card
               data-satellite-index={index}
+              data-portrait={Boolean(details[index]) || undefined}
               data-node={cardIndex}
               data-chapter={item.title}
               data-life-item={item.id}
@@ -167,7 +240,7 @@ const satelliteNodes = [
               data-fragment={itemIndex}
               href={href}
               aria-label={`${card.title} · ${item.sample ? '示例 · ' : ''}${item.title}`}
-              style={`--card-x:${position.split(',')[0]}%;--card-y:${position.split(',')[1]}%;--node-size:${size}`}
+              style={`${portraitPosition(details[index])}--card-x:${position.split(',')[0]}%;--card-y:${position.split(',')[1]}%;--node-size:${size}`}
             >
               <span class="field-card__media">
                 <span class:list={[

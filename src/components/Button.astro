@@ -70,7 +70,7 @@ function dockControls() {
     return
   home.dataset.controlsBound = 'true'
   const place = () => {
-    const reading = home.dataset.stage === 'main' || home.hasAttribute('data-motion-skipped')
+    const reading = home.dataset.stage === 'main'
     const host = reading ? row : document.body
     if (buttons.parentElement !== host)
       host.append(buttons)
@@ -78,7 +78,7 @@ function dockControls() {
   const observer = new MutationObserver(place)
   observer.observe(home, {
     attributes: true,
-    attributeFilter: ['data-stage', 'data-motion-skipped'],
+    attributeFilter: ['data-stage'],
   })
   document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true })
   place()

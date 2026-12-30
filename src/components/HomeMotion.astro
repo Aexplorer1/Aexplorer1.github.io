@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger, ScrollToPlugin)
 
 function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
   const root = document.querySelector<HTMLElement>('[data-home]')
-  if (!root || root.hasAttribute('data-motion-ready') || root.hasAttribute('data-motion-skipped')) {
+  if (!root || root.hasAttribute('data-motion-ready')) {
     return
   }
 
@@ -35,6 +35,15 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
     return
   }
 
+  // Capture the lightweight page before turning two normal screens into
+  // the sticky scene. Preserve the actual reading offset if the reader moved on.
+  const pending = document.documentElement.hasAttribute('data-intro-pending')
+  const readingTop = resume?.reading
+    ? resume.indexTop
+    : pending && mainInterface.getBoundingClientRect().top <= 1
+      ? indexSection.getBoundingClientRect().top
+      : null
+  const pendingMap = pending && fieldMap.getBoundingClientRect().top <= entry.offsetHeight / 2
   const listeners = new AbortController()
   const { signal } = listeners
   const fieldPathLengths = fieldPaths.map(path => path.getTotalLength())
@@ -51,7 +60,7 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
     : readingSection(window.location.hash)
   const enteringAtMap = resume
     ? !resume.reading
-    : window.location.hash === '#field'
+    : window.location.hash === '#field' || pendingMap
   const routeState = history.state
   const historyY = Number(routeState?.scrollY) || 0
   const restoredY = historyY || window.scrollY
@@ -758,6 +767,8 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
   fieldZoomValue?.addEventListener('click', resetMapZoom, { signal })
   root.toggleAttribute('data-static-field', reducedMotion)
   root.setAttribute('data-motion-ready', '')
+  if (pending)
+    document.dispatchEvent(new Event('home:ready'))
   setStage(reducedMotion ? 'main' : 'intro')
   root.addEventListener('click', handleAnchorClick, { signal, capture: true })
   window.addEventListener('hashchange', handleHash, { signal })
@@ -815,7 +826,7 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
     window.addEventListener('touchend', handleTouchEnd, { signal, passive: true })
     window.addEventListener('touchcancel', handleTouchEnd, { signal, passive: true })
 
-    if (!landing && !restoredY) {
+    if (!landing && !restoredY && !pendingMap) {
       reveal = gsap.from('[data-reveal]', {
         opacity: 0,
         y: 8,
@@ -828,11 +839,11 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
     }
   }, root)
 
-  if (resume?.reading) {
-    // The two scenes have different heights and the return control disappears
-    // in static mode. Use a content landmark, not the old pixel scroll offset.
+  if (readingTop !== null) {
+    // The return controls and the fallback links change the height of the
+    // archive header. Keep the reader's place relative to the article list.
     openReading(getMainStart())
-    const delta = indexSection.getBoundingClientRect().top - resume.indexTop
+    const delta = indexSection.getBoundingClientRect().top - readingTop
     window.scrollTo({
       top: Math.max(getMainStart(), window.scrollY + delta),
       behavior: 'instant',

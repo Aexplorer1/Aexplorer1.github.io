@@ -179,63 +179,35 @@ function getFeedPath(path: string) {
 {isHome && (
 <script is:inline>
 (function () {
-  // Reserve the opening screen while its module loads. Never gate the index
-  // on scripting, deep links, history restoration, or a failed dependency.
+  // Until HomeMotion is available, the opening and the map are ordinary
+  // scrollable sections. A slow or missing module must never time out the map.
   const root = document.documentElement
-  if (!root.classList.contains('reduce-motion') && !location.hash && !history.state?.scrollY) {
-    root.dataset.introPending = ''
-    const pending = new AbortController()
-    const { signal } = pending
-    const timer = window.setTimeout(release, 4500)
-    function release() {
-      const home = document.querySelector('[data-home]')
-      if (!home && document.readyState === 'loading') {
-        document.addEventListener('readystatechange', release, { signal, once: true })
-        return
-      }
-      const fallback = home && !home.hasAttribute('data-motion-ready')
-      const top = fallback
-        ? Math.max(0, scrollY - (home.querySelector('[data-home-scene]')?.offsetHeight || 0))
-        : 0
-      if (fallback)
-        home.dataset.motionSkipped = ''
-      delete root.dataset.introPending
-      pending.abort()
-      window.clearTimeout(timer)
-      if (fallback && scrollY)
-        window.scrollTo({ top, behavior: 'instant' })
-    }
-    window.addEventListener('load', release, { signal })
-    // On reload the browser and Astro restore scroll before HomeMotion is
-    // ready. Only a reader's own scroll should skip the pending scene.
-    const watchScroll = () => window.addEventListener('scroll', release, { signal, passive: true })
-    if (history.state) {
-      for (const input of [
-        'wheel',
-        'touchstart',
-        'pointerdown',
-        'keydown',
-      ])
-        window.addEventListener(input, watchScroll, { signal, passive: true, once: true })
-    }
-    else {
-      watchScroll()
-    }
-    document.addEventListener('astro:before-swap', release, { signal })
-    document.addEventListener('click', (event) => {
-      if (event.target.closest?.('[data-home]:not([data-motion-ready]) :is([data-entry-continue], [data-skip-entry])')) {
-        event.preventDefault()
-        release()
-      }
-    }, { signal })
+  if (root.classList.contains('reduce-motion') || (location.hash && location.hash !== '#field') || history.state?.scrollY)
+    return
+  root.dataset.introPending = location.hash === '#field'
+    ? 'map'
+    : 'intro'
+  const pending = new AbortController()
+  const { signal } = pending
+  const finish = () => {
+    pending.abort()
+    delete root.dataset.introPending
   }
+  document.addEventListener('home:ready', finish, { signal, once: true })
+  document.addEventListener('astro:before-swap', finish, { signal, once: true })
+  document.addEventListener('click', (event) => {
+    const control = event.target.closest?.('[data-entry-continue],[data-skip-entry],[data-field-continue]')
+    if (!control)
+      return
+    const target = document.querySelector(control.matches('[data-field-continue]')
+      ? '[data-main-interface]'
+      : '[data-field-map]')
+    if (target) {
+      event.preventDefault()
+      target.scrollIntoView({ block: 'start', behavior: 'instant' })
+    }
+  }, { signal })
 })()
 </script>
 )}
-<style is:global>
-  html[data-intro-pending] [data-home]:not([data-motion-ready]) [data-home-scene] {
-    display: block;
-    height: 100svh;
-  }
-</style>
 </head>

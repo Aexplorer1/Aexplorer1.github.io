@@ -447,3 +447,34 @@ test('record prints accompany the selected songs in their original order', () =>
     assert.deepEqual(leaf.querySelectorAll('.tracks li span').map(track => track.text.trim()), songs.map(song => `《${song}》`))
   }
 })
+
+test('the portrait map keeps one detail per collection and three lights on each network', () => {
+  const home = parse(readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8'))
+  const details = home.querySelectorAll('[data-portrait][data-life-item]')
+  const main = home.querySelectorAll('[data-field-card][data-life]')
+  assert.equal(details.length, main.length)
+  for (const node of main) {
+    const peer = details.filter(item => item.getAttribute('data-node') === node.getAttribute('data-node'))
+    assert.equal(peer.length, 1)
+    for (const part of [node, peer[0]]) {
+      const style = part.getAttribute('style')
+      assert.match(style, /--portrait-x:[\d.]+%/)
+      assert.match(style, /--portrait-y:[\d.]+%/)
+    }
+  }
+  for (const [route, selector] of [
+    ['wide', '.field-map__lines'],
+    ['portrait', '.field-map__portrait'],
+  ]) {
+    const lights = home.querySelectorAll(`.field-map__pulse[data-route="${route}"]`)
+    assert.equal(lights.length, 3)
+    const lines = home.querySelectorAll(`${selector} line`)
+    for (const light of lights) {
+      const style = light.getAttribute('style')
+      const [, x, y, dx, dy] = style.match(/left:([\d.]+)%;top:([\d.]+)%;--dx:([-\d.]+)cqw;--dy:([-\d.]+)cqh/)
+      assert.ok(lines.some(line => line.getAttribute('x1') === x && line.getAttribute('y1') === y
+        && Number(line.getAttribute('x2')) === Number(x) + Number(dx)
+        && Number(line.getAttribute('y2')) === Number(y) + Number(dy)))
+    }
+  }
+})

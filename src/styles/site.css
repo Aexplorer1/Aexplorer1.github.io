@@ -1041,6 +1041,7 @@ html.dark .entry-stage {
 }
 
 .home-scene .field-map__lines,
+.field-map__portrait,
 .field-map__connections {
   position: absolute;
   inset: 0;
@@ -1050,7 +1051,8 @@ html.dark .entry-stage {
   pointer-events: none;
 }
 
-.home-scene .field-map__lines line {
+.field-map__portrait { display:none; }
+.home-scene :is(.field-map__lines,.field-map__portrait) line {
   fill: none;
   stroke: var(--site-ink);
   stroke-width: 0.7;
@@ -1289,20 +1291,20 @@ html.dark .entry-stage {
 
   /* Three dots travel together. Keep both ends clear of enlarged photos. */
   @container scene (width >= 64rem) and (height >= 40.625rem) {
-    .home-scene--map-visible .field-map__pulse {
-      position:absolute;
-      display:block;
-      z-index:1;
-      width:4px;
-      height:4px;
-      margin:-2px;
-      border-radius:50%;
-      background:var(--site-accent);
-      box-shadow:0 0 0 3px color-mix(in srgb,var(--site-accent) 10%,transparent);
-      pointer-events:none;
-      animation: field-passage 4s ease-in-out var(--delay) infinite alternate;
-      animation-play-state:var(--field-play,paused);
-    }
+    .home-scene--map-visible .field-map__pulse[data-route="wide"] { display:block; }
+  }
+  .home-scene--map-visible .field-map__pulse {
+    position:absolute;
+    z-index:1;
+    width:4px;
+    height:4px;
+    margin:-2px;
+    border-radius:50%;
+    background:var(--site-accent);
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--site-accent) 10%,transparent);
+    pointer-events:none;
+    animation: field-passage 4s ease-in-out var(--delay) infinite alternate;
+    animation-play-state:var(--field-play,paused);
   }
   @keyframes field-passage {
     from { transform:translate3d(calc(var(--dx) * .47),calc(var(--dy) * .47),0); opacity:.65; }
@@ -1436,6 +1438,65 @@ html.dark .entry-stage {
   pointer-events: auto;
   transform: none;
   transition: none;
+}
+
+/* During a cold load the native scroll path already contains both screens.
+   This also works when the animation bundle never arrives. */
+html[data-intro-pending] { scroll-snap-type:y proximity; }
+html[data-intro-pending] [data-home]:not([data-motion-ready]) [data-home-scene] {
+  display:block;
+  height:200svh;
+}
+html[data-intro-pending] .home-scene__viewport {
+  position:relative;
+  overflow:visible;
+}
+html[data-intro-pending] :is(.entry-stage, .field-map, .classic-interface) {
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+}
+html[data-intro-pending] .home-scene .field-map {
+  top:100%;
+  visibility:visible;
+  opacity:1;
+  pointer-events:auto;
+}
+html[data-intro-pending="map"] [data-home]:not([data-motion-ready]) [data-home-scene] { height:100svh; }
+html[data-intro-pending="map"] .entry-stage { display:none; }
+html[data-intro-pending="map"] .home-scene .field-map { top:0; }
+html[data-intro-pending] .field-map__zoom { display:none; }
+html[data-intro-pending] .field-map__continue {
+  visibility:visible;
+  opacity:1;
+  pointer-events:auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-intro-pending] .entry-stage__outline svg {
+    animation:opening-preview 3.4s ease-in-out infinite alternate;
+  }
+  html[data-intro-pending] .entry-stage__outline path:last-child {
+    transform-origin:center;
+    animation:opening-accent 3.4s ease-in-out infinite alternate;
+  }
+  @keyframes opening-preview {
+    from { transform:translate(-50%,-50%) rotate(-5deg) scale(.95); }
+    to { transform:translate(-50%,-50%) rotate(5deg) scale(1.035); }
+  }
+  @keyframes opening-accent {
+    from { transform:rotate(-3deg) translateY(-5px); }
+    to { transform:rotate(4deg) translateY(6px); }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (pointer: coarse) {
+  /* Touch screens have no idle pointer to move the lines. Keep the canvas
+     bitmap still between inputs and animate only its composited layer. */
+  [data-stage="intro"] .entry-stage__ink[data-painted] {
+    animation:opening-drift 5s ease-in-out 1.7s infinite alternate;
+  }
+  @keyframes opening-drift {
+    from { transform:rotate(0deg) scale(1); }
+    to { transform:rotate(4deg) scale(1.035); }
+  }
 }
 
 .field-label:hover .field-label__title,
@@ -1621,6 +1682,70 @@ html.dark .entry-stage {
 @container scene (width < 64rem) or (height < 40.625rem) {
   .field-map__hint i { display: inline; }
   .field-map__hint b { display: none; }
+}
+
+/* The portrait drawing uses the same 100 × 100 coordinates as its prints.
+   Leave the compact rails available for very short and landscape windows. */
+@container scene (orientation:portrait) and (width < 64rem) and (width >= 18.5rem) and (height >= 540px) {
+  .field-map__graph {
+    --print-size:clamp(42px,min(15.4cqw,8.35cqh),80px);
+    --label-gap:calc(var(--print-size) * var(--field-map-zoom,1) * .5 + clamp(7px,1.35cqh,12px));
+  }
+  .field-map__portrait { display:block; }
+  .field-map__portrait line { opacity:.27; }
+  /* Offset the three words independently of the intro's GSAP transforms. */
+  .entry-stage__phrase span { transition:translate .64s var(--site-ease); }
+  .home-scene--map-visible .entry-stage__phrase span:first-child { translate:3cqw -3cqh !important; }
+  .home-scene--map-visible .entry-stage__phrase span:nth-child(2) { translate:42cqw 19cqh !important; }
+  .home-scene--map-visible .entry-stage__phrase span:last-child { translate:14cqw -1cqh !important; }
+  .field-map__connections :is([data-field-rails],[data-field-spine]) { display:none; }
+  .home-scene .field-card:not(.field-card--satellite),
+  .home-scene .field-card--satellite[data-portrait] {
+    display:block;
+    top:var(--portrait-y);
+    left:var(--portrait-x);
+    width:var(--print-size);
+  }
+  .home-scene .field-card--satellite[data-portrait] {
+    width:clamp(19px,min(6cqw,3.45cqh),32px);
+  }
+  .field-card--satellite[data-portrait]::before {
+    content:'';
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:42px;
+    height:42px;
+    transform:translate(-50%,-50%);
+  }
+  .home-scene .field-card__media { transform-origin:center; }
+  .field-label {
+    left:var(--portrait-x);
+    top:calc(var(--portrait-y) + var(--label-gap));
+    width:max-content;
+    max-width:40cqw;
+    transition:top .2s ease-out;
+  }
+  .field-label:is([data-node="1"],[data-node="5"]) {
+    top:calc(var(--portrait-y) - var(--label-gap));
+    transform:translate(-50%,-100%);
+  }
+  .field-label__note { display:none; }
+  .field-label__eyebrow { font-size:clamp(.62rem,2.65cqw,.76rem); }
+  .field-label__title {
+    font-family:var(--site-reading);
+    font-weight:500;
+    font-size:clamp(1rem,4.8cqw,1.42rem);
+    letter-spacing:.02em;
+    margin-top:2px;
+  }
+  .field-map__hint b { display:inline; }
+  .field-map__hint i { display:none; }
+  .field-map__meta { align-items:center; }
+  .field-map__meta span:last-child { max-width:none; }
+  @media (prefers-reduced-motion:no-preference) {
+    .home-scene--map-visible .field-map__pulse[data-route="portrait"] { display:block; }
+  }
 }
 
 /* Keep each record visible. Crop a detail only for a repeated cover. */
