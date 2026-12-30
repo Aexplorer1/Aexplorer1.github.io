@@ -5,12 +5,280 @@
         <title>Aexplorer</title>
         <link>https://aexplorer1.github.io/</link>
         <description>A quiet index of ideas, systems, language, and the long work of becoming.</description>
-        <lastBuildDate>Tue, 04 Aug 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>Astro-Theme-Retypeset with Feed for Node.js</generator>
         <language>zh</language>
         <copyright>Copyright © 2026 Aexplorer</copyright>
         <atom:link href="https://aexplorer1.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[保持好玩]]></title>
+            <link>https://aexplorer1.github.io/posts/stay-playful/</link>
+            <guid isPermaLink="false">https://aexplorer1.github.io/posts/stay-playful/</guid>
+            <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[从费曼和一台连接机，想起高中物理晚自习，后排的书堆、蝉声和穿堂风。]]></description>
+            <content:encoded><![CDATA[<p>上周偶然读到<a href="https://longnow.org/ideas/richard-feynman-and-the-connection-machine/">《Richard Feynman and The Connection Machine》</a>，讲的是诺贝尔物理学奖得主理查德·费曼参与发明“The Connection Machine”（连接机）的故事，十分有趣！</p>
+<p>我第一次听说费曼是在忘了哪本物理学科普读物上，那些书上会简要的介绍各个物理学家的成就，诸如“费米子”、“希格斯粒子”、“狄拉克方程”等等，我知道费曼，即是从“费曼图”。</p>
+<p>那时年少，一方面觉得这些人真牛逼，能把自己名字永远镌刻下来，让以后无数代像我这样的小孩都知道他们；另一方面，我又觉得他们真讨厌，妈妈把我生得太晚，他们已经把这宇宙中好多宝藏发掘并占为己有了。我尚在小学，总觉得自己也可以去发现什么。</p>
+<hr />
+<p>再到后来，上了中学，开始有物理课，我对物理学的爱好更是一发不可收拾。</p>
+<p>课堂内，我的物理成绩总是很好，初中的时候，我记得很清楚有一年发寒假作业，物理老师说：“谁期末考试物理能考一百分，就不用做寒假作业。”老师前脚在讲台上说完，我后脚就把寒假作业册子直接撕了丢到垃圾桶了。之后才考试，考完试成绩出来，我果然是满分，满分的还有我另一个哥们，他现在保研到大连理工读计算力学，比我离物理更近一些。</p>
+<p>课堂外，我十分热爱各类物理学故事和知识。我很喜欢爱因斯坦，当时我有一本《相对论》，是别的同学送我的，不过薄薄的，算是科普类书籍。但尽管这样，里面还是有大量的数学，我看不懂，只能大致的了解到一些：“有狭义相对论，广义相对论”，“在火箭上放块表它会比地面上走得慢”，“宇宙空间是个橡皮膜，天体把这层膜压了好多凹陷出来”之类的。里面的大部分内容我是理解不了的，但还是喜欢，喜欢爱因斯坦。</p>
+<p>当时牛顿在初高中物理课本里简直跟创世神一样，他的光芒似乎把黑夜都照亮（当然后来书读得多了发现这话确实不假）。所以身边所有人都把牛顿吹上天，在这种环境下，我了解到相对论推翻了经典力学，爱因斯坦驳倒了牛顿，就觉得”爱因斯坦是个人物，牛顿也并非那么无敌”。</p>
+<p>很可惜的是，上了大学读的是计算机专业，四年的课程里仅有一门《大学物理》，但整体很水，连代课的老师都说这课是为了教育部的学科评估才设置的，现在也只记得这门课是纯英文，期末考试的时候在英文试卷上用微积分算了几个 “F=ma”之类的简单问题。于是那片我最能活泼玩耍的奇妙天地就这么沉寂了四年。</p>
+<p>直到现在上班了，前几天再读到开头提到的那篇文章，感谢费曼——这个最能向大众展现物理学学科奇妙有趣风貌的人。</p>
+<hr />
+<p>稍加了解，就能发现费曼是一个好奇又顽劣的天才，或者叫小孩。他讨厌繁琐，讨厌形式主义，说话直接了当，文章开头，当作者向他提出要制造一台“百万处理器并行的计算机”时，他会unequivocal（毫不含糊的）的说，“这是我听过的最傻逼的想法”。</p>
+<p>这还不算完，接下来，他为了证明这句话，要求主动加入到团队里参与建设，用身体力行来证明这个想法确实很傻逼。就像《别逗了，费曼先生》这本书中讲述的，他会倒立尿尿来向别人证明尿液不是靠重力排出体外的（这样的故事太多了，像开保险箱，修收音机，大家有兴趣可以去看看这本书）。</p>
+<p>这些有趣之外，最最最难得的是他身为诺贝尔物理学奖得主，却有着令人不可思议的科普能力，试想这样一位大师能让一个为她倒咖啡的女生搞懂量子力学，这里我们是有福气的，除了他那三本大名鼎鼎的《费曼物理学讲义》，网络上有很多费曼讲课和费曼访谈的视频。</p>
+<p>这种讲述能力，唤起我高中时的很多美好回忆。高中时，我的物理成绩依旧很好，考试的那些东西我总是很轻松就能应对。于是到了物理课，物理晚自习的时候，我总会故意跟最后一排同学换座位，然后把书都堆在书桌上高高一摞，再躲在后面看物理学的课外书。我印象最深的是《上帝掷骰子吗》这本书，讲的是量子力学的发展史，十分十分有趣，我常常看的兴奋难抑。</p>
+<p>但喜悦需要分享，很快，我找到一个同样对这本书发生兴趣的同学，先是推荐她自己读，读过哪章了不太懂，我就给她讲。</p>
+<p>于是，那段时间的晚自习真是难忘，我们坐在教室后排，炎炎的夏日由蝉鸣送进窗户，教室后门对流的凉风像天然空调一样吹在我的后背，等她写完作业，两个人就弯着腰交流讨论，我常双手比划着给她讲各种有趣的知识，从“笼罩物理学大厦的两朵乌云”到“普朗克发现能量并非无限可分”，从“1905年爱因斯坦震惊世界的五篇论文”到“玻尔提出的原子原型”，再到后面“波动派”与“粒子派”之争，双缝干涉实验的诡异，薛定谔的猫，以及那最迷人的“哥本哈根诠释”，爱因斯坦那句有名的“上帝是不掷骰子的！”</p>
+<p>这些有趣的故事和知识像道路两旁美妙的风景，两个“不好好学习”的人坐在观光车上一路欣赏，那种从心底里腾起的喜悦和兴奋，过了这么久还是萦绕在此刻我敲击键盘的指尖上。</p>
+<hr />
+<p>现在的我好像每天都被催着长大，那种好玩的心态也渐行渐远，所以很感谢这篇文章，让将要干枯的柳树再次抽出嫩芽，我的脸上又再次露出“费曼式”的笑容！</p>
+]]></content:encoded>
+            <author>Aexplorer</author>
+        </item>
+        <item>
+            <title><![CDATA[源码在另一台电脑]]></title>
+            <link>https://aexplorer1.github.io/posts/another-computer/</link>
+            <guid isPermaLink="false">https://aexplorer1.github.io/posts/another-computer/</guid>
+            <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[网站能打开，仓库也还在。可我想改的那个组件，在哪里？]]></description>
+            <content:encoded><![CDATA[<p>我想改一下这个网站的开场。</p>
+<p>打开网页，三个英文单词还在。打开 GitHub，仓库里有几百个文件。把仓库拉到这台电脑上，找了一圈，没找到写下这三个词的组件。</p>
+<p>源码在另一台电脑。</p>
+<h2>两种“有备份”</h2>
+<p>我能在 <code>index.html</code> 里搜到 “Focus on yourself”。只改这几个字，保存，刷新，网页就变了。</p>
+<p>麻烦要等到下一次构建才出现。生成首页的组件里还是那几个旧字。再构建一次，刚才的修改就被覆盖了。</p>
+<p>这件事让我发现，问“网站有备份吗”，很容易得到一个过于乐观的回答。我现在更愿意把问题拆开问。</p>
+<ul>
+<li>如果网站现在消失，能把它原样放回去吗？</li>
+<li>如果明天想改一个细节，知道该从哪个文件开始吗？</li>
+</ul>
+<p>那天，只有第一个问题有答案。</p>
+<h2>换一台电脑试试</h2>
+<p>后来找回了旧工程。里面有好几代东西挤在一起，最后留下的是能把眼前这个站重新做出来的那一套。</p>
+<p>现在，同一个仓库里有两个分支。</p>
+<table>
+<thead>
+<tr>
+<th>想做的事</th>
+<th>从哪里开始</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>看网站交给浏览器的文件</td>
+<td><a href="https://github.com/Aexplorer1/Aexplorer1.github.io/tree/main">main</a></td>
+</tr>
+<tr>
+<td>改开场、写文章、调整目录</td>
+<td><a href="https://github.com/Aexplorer1/Aexplorer1.github.io/tree/source">source</a></td>
+</tr>
+</tbody>
+</table>
+<p>把源码推上去以后，还有一步。我从 GitHub 另外克隆了一份，按锁文件装好依赖，在干净的目录里重新构建。那一版的 334 个发布文件，逐个比过去，全部一致。</p>
+<p>这才是我想留给下一台电脑的东西。</p>
+<p>至于一开始想改的那几个字，最后一个也没换。<a href="https://aexplorer1.github.io/posts/six-points/">变的是字的周围。</a></p>
+]]></content:encoded>
+            <author>Aexplorer</author>
+        </item>
+        <item>
+            <title><![CDATA[三笔账，漏了谁？]]></title>
+            <link>https://aexplorer1.github.io/posts/three-entries/</link>
+            <guid isPermaLink="false">https://aexplorer1.github.io/posts/three-entries/</guid>
+            <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[三个事件被接收，账本也正好多了三笔。花十秒钟，找出漏掉的那个事件。]]></description>
+            <content:encoded><![CDATA[<p>接收了三次，入账也有三笔。每件事都处理好了吗？</p>
+<p>这是 <a href="https://github.com/Aexplorer1/Scientist-Subagents">Scientist Subagents</a> 里的一个虚构样例。先试着自己查一遍。</p>
+<h2>先看三笔记录</h2>
+<p>A、B、C 各被接收一次。批次已经结束，下表列出了全部入账记录。每个编号代表一笔实际入账。</p>
+<table>
+<thead>
+<tr>
+<th>入账编号</th>
+<th>事件</th>
+<th>第几次尝试</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L501</td>
+<td>A</td>
+<td>1</td>
+</tr>
+<tr>
+<td>L502</td>
+<td>B</td>
+<td>1</td>
+</tr>
+<tr>
+<td>L503</td>
+<td>B</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>哪个事件没有入账？</strong></p>
+<ul>
+<li><strong>A</strong> A 对应 L501。再看看哪个字母没有出现。</li>
+<li><strong>B</strong> B 恰好相反，L502 和 L503 都属于它。</li>
+<li><strong>C</strong> 对。C 一笔也没有，B 多出来的那一笔恰好补平了总数。</li>
+<li><strong>都记了</strong> 试着把中间一列读出来。三个位置里，只有两个不同的字母。</li>
+</ul>
+<h2>超时后又记了一笔</h2>
+<p>回到<a href="https://github.com/Aexplorer1/Scientist-Subagents/blob/main/references/example-events.csv">原始记录</a>，把和 B 有关的几行单独挑出来。</p>
+<table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>发生的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>第一次尝试，写入 L502</td>
+</tr>
+<tr>
+<td>7</td>
+<td>等待确认超时</td>
+</tr>
+<tr>
+<td>9</td>
+<td>用相同的事件编号重试</td>
+</tr>
+<tr>
+<td>10</td>
+<td>第二次尝试，写入 L503</td>
+</tr>
+</tbody>
+</table>
+<p>把手指停在第 7 条。发出请求的人等到了超时，可账本在上一条就已经记下了 L502。如果这时只看手里的超时提示，再试一次似乎再自然不过。</p>
+<p>两笔记录都在，重复入账已经能确定。为什么第二次写入没被拦下来，这十一行还回答不了。</p>
+<h2>谁写下了“完成”</h2>
+<p>刚才跳过了第 8 条。处理器在这里为 C 写下了 <code>completed</code>。顺着 C 的编号找遍这一批记录，却没有一笔对应的入账。</p>
+<p><a href="https://github.com/Aexplorer1/Scientist-Subagents/blob/main/references/example-investigation.json">样例说明</a>里有个容易忽略的条件。批次已经结束，账本记录完整。要是手里只有一小截日志，结论就得收回来一些。那时只能说“在这一截里没找到”。</p>
+<p>这也是我喜欢这个例子的地方。让一个人核总数，让另一个人逐笔对账，他们都可以把手上的工作做对，却交回两份听起来完全不同的答案。</p>
+<p>如果把这个问题放到投影幕上，<a href="https://aexplorer1.github.io/posts/two-views/">你会先给观众看哪一列？</a></p>
+]]></content:encoded>
+            <author>Aexplorer</author>
+        </item>
+        <item>
+            <title><![CDATA[把删除键挪远]]></title>
+            <link>https://aexplorer1.github.io/posts/move-delete/</link>
+            <guid isPermaLink="false">https://aexplorer1.github.io/posts/move-delete/</guid>
+            <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[记录工时的时候，为什么要一直看见“删除工人”？一次关于按钮命名和位置的小改动。]]></description>
+            <content:encoded><![CDATA[<p>设想一下，你刚记完今天最后一笔工时，发现名单里少了一个人。眼前有个按钮，写着“管理”。</p>
+<p>点下去，会发生什么？</p>
+<h2>“管理”到底会做什么？</h2>
+<p>在 <a href="https://github.com/Aexplorer1/Tally_book">Tally Book</a> 里，工人、工时和计件记录放在一起。第一次看到“工人管理”，很难猜到点进去可以做哪些事。</p>
+<p>有一次更新，我把两个入口的名字重新写了一遍。</p>
+<table>
+<thead>
+<tr>
+<th>之前</th>
+<th>后来</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工人管理</td>
+<td>增加工人</td>
+</tr>
+<tr>
+<td>管理</td>
+<td>删除工人</td>
+</tr>
+</tbody>
+</table>
+<p>名字换好，两件事的区别一下就露出来了。一个是为了把今天的记录补齐，另一个会把一个人从名单上移走。</p>
+<p>如果两个按钮仍然挨在一起，读得再明白，手指也可能点偏。</p>
+<h2>多走一步的价值</h2>
+<p>于是我把删除入口从日常管理页移到了设置里。删除前还要再确认一次。</p>
+<p>这个改动有代价。真想删掉一个人时，得多找一个入口，多点一下确认。如果评审时只看这条路径，操作显然变慢了。</p>
+<p>我更想看一段长一点的时间。假设一个人每天打开应用记工，偶尔才调整名单。哪件事应该伸手就够得着，哪件事值得让他停一下？</p>
+<p>这次修改避免了多少误删？光看<a href="https://github.com/Aexplorer1/Tally_book/blob/main/README.md">更新记录</a>算不出来。倒有一件事很确定，明天再打开记工那一页，手指可以少绕开一个按钮。</p>
+<p>同样是“完成一次操作”，软件写下的状态和真正发生的事，有时还隔着<a href="https://aexplorer1.github.io/posts/three-entries/">一张账本</a>。</p>
+]]></content:encoded>
+            <author>Aexplorer</author>
+        </item>
+        <item>
+            <title><![CDATA[一页，两种视角]]></title>
+            <link>https://aexplorer1.github.io/posts/two-views/</link>
+            <guid isPermaLink="false">https://aexplorer1.github.io/posts/two-views/</guid>
+            <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[把同一道问题放进投影和讲稿。观众看到一个悬念，演讲者看到下一句话。]]></description>
+            <content:encoded><![CDATA[<p>接收了三个事件，账本里也多了三笔。要让一屋子人看出这笔账哪里不对，第一张幻灯片上应该写多少字？</p>
+<p>如果把过程、结论和原因全塞进一页，观众还没来得及猜，视线就会先落到答案上。</p>
+<p>换个写法。把最重要的一句话从投影上拿下来，留在讲稿里。</p>
+<h2>演讲者多看见了什么</h2>
+<p><a href="https://github.com/Aexplorer1/SlideMind">SlideMind</a> 是一个用 JavaFX 做的幻灯片工具。它把放映窗口和演讲者视图分开，讲稿、计时和预览可以留在讲的人眼前。</p>
+<p>我用<a href="https://aexplorer1.github.io/posts/three-entries/">三笔账的虚构例子</a>写了一页。先坐在台下看三秒，再切到演讲者的讲稿。</p>
+<p><strong>这一页怎么讲？</strong></p>
+<ul>
+<li><strong>观众看到的</strong> <em>3 = 3 ?</em> 接收三次，入账三笔。每一笔都对吗？</li>
+<li><strong>演讲者的讲稿</strong> 先等三秒。有人点头了，再给大家看 A、B、B 三个字母。最后问一句，C 去哪了？</li>
+</ul>
+<p>如果把第二段也投到大屏幕上，观众读到 C 的那一刻，前面的悬念就消失了。</p>
+<p>这让我重新看待讲稿。它可以只写一句“先等三秒”。这样的一句提醒，写在幻灯片上很奇怪，放在演讲者眼前却正合适。</p>
+<p><a href="https://aexplorer1.github.io/posts/three-entries/">自己核对这三笔账</a> · <a href="https://github.com/Aexplorer1/SlideMind/blob/main/README.md">查看 SlideMind 的项目说明</a></p>
+]]></content:encoded>
+            <author>Aexplorer</author>
+        </item>
+        <item>
+            <title><![CDATA[六个点的去向]]></title>
+            <link>https://aexplorer1.github.io/posts/six-points/</link>
+            <guid isPermaLink="false">https://aexplorer1.github.io/posts/six-points/</guid>
+            <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[从三个英文单词到六张照片，开场里每一个点都有自己的落点。]]></description>
+            <content:encoded><![CDATA[<p>这个网站的开场，原先只有三个英文单词。</p>
+<p><strong>Focus on yourself.</strong></p>
+<p>字已经够大了。再放大一点，也不会让人知道，往下滑会发生什么。</p>
+<h2>保留这三个词</h2>
+<p>最想保留的其实是纸的颜色、衬线字，还有中间那个斜体的 <em>on</em>。</p>
+<p><img src="https://aexplorer1.github.io/_astro/field-before-desktop.Dyy7Xbi0_xWHJ7.webp" alt="最初的开场，画面中央只有三个词" /></p>
+<p>后来给标题周围添了一束线。线条弯折的时候，文字留在原位。移动鼠标，或在手机上轻点一下，折叠的位置会改变。</p>
+<p><img src="https://aexplorer1.github.io/_astro/field-after-desktop.DXBPcbs5_UnEjQ.webp" alt="改版后，墨色和铜红色的线条沿着标题展开" /></p>
+<h2>下滑之后，点成了照片</h2>
+<p>为什么偏偏是六个点？因为下一屏有六张主图。</p>
+<p>它们在开场时分散在曲线上。下滑之后，线条渐渐淡去，点向各自的照片靠拢。手机横过来，图片重新排列，落点也得跟着改。</p>
+<p>我喜欢这个细节。它让人往下滑一次，就知道刚才那几个点在等什么。</p>
+<p><a href="https://aexplorer1.github.io/">回到开场试一次</a></p>
+<h2>多出来的那支箭头</h2>
+<p>改版时，最难忽略的箭头倒是在一篇线性代数笔记里。原稿只写了一次公式，目录却把排版结果、辅助阅读信息和公式源码都读了出来。</p>
+<p><strong>同一个章节目录</strong></p>
+<ul>
+<li><strong>现在</strong> <img src="https://aexplorer1.github.io/_astro/field-after-contents.CCvPmHN-_ZgcqjI.webp" alt="每个标题里只有一份公式" /></li>
+<li><strong>之前</strong> <img src="https://aexplorer1.github.io/_astro/field-before-contents.RN563e5g_2qPQcq.webp" alt="向量箭头和源码挤在一起" /></li>
+</ul>
+<p>正文仍然保留辅助阅读信息，目录只排一份公式。现在可以从<a href="https://aexplorer1.github.io/posts/obsidian-linear-algebra-03/">线性代数笔记的目录</a>直接跳到第 3.2 节，看看那支箭头回到了哪里。</p>
+<p>开场加了那么多条线，这里只想让一条线留在该在的地方。</p>
+]]></content:encoded>
+            <author>Aexplorer</author>
+        </item>
+        <item>
+            <title><![CDATA[谁也没有来验票]]></title>
+            <link>https://aexplorer1.github.io/posts/no-one-checked/</link>
+            <guid isPermaLink="false">https://aexplorer1.github.io/posts/no-one-checked/</guid>
+            <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[一件旧羽绒服，一元纸钞。一瞬间，我把那一元钱当成了回去的门票。]]></description>
+            <content:encoded><![CDATA[<p>北京又变冷了，在这里，多愁善感是恒温动物才有的奢侈。</p>
+<p>我从柜子里翻出去年冬，不，前年冬天穿在A身上的我的羽绒服。右手兜里掏出一块钱纸钞，又欣喜的挨着翻遍其他口袋，有一瞬间，我把那一元钱当成了回去的门票。</p>
+<p>我攥着它等了一会儿。</p>
+<p>自然，谁也没有来验票。</p>
+<p>冬月的冷气迎面灌进来，刺鼻，呛人，不经你的允许就长驱直入，像一口五十三度的汾酒。舌尖还没尝清楚，喉咙里已经烧完了。</p>
+<p>走马灯般的画面在脑海里不断跳帧，从开头到结尾，几乎只用了一口气。偏有几处跳了过去，我越想看清，它跳得越快。最后以一阵寒风收尾，心里只剩下落叶在柏油路上刮蹭的声音。</p>
+<p>恍惚间，似乎又看见那个在操场上偷偷拍我的小鱼，在将要对视之际，她从操场上游开，像小南湖里一尾怎么也捉不住的鱼，一直游回高中的楼道转角，又途径初中的球场围栏，那里也曾有快门声响起，在黑胡桃实木的相框里定格下我的青春年华，在拍立得的胶卷中刻下少女的脸红。</p>
+<p>往事又一次涌上心头，这次它改用斜线切割的刀法，每一刀都精准的切到痛觉神经。</p>
+<p>远处供暖厂巨大的烟囱喷发，撒下一片雾霾，让明明欢乐的部分也蒙上一层灰色，我的眼泪流淌，刚要哭出一声，呜咽声也被冻住，掉在地上摔成几瓣，捡起来拼一拼，勉强能听出是在说悲伤。</p>
+<p><img src="https://aexplorer1.github.io/_astro/winter-still.UVo3c-SW_j571C.webp" alt="两个人隔桌说话的电影画面，画面下方是中英双语字幕" /></p>
+]]></content:encoded>
+            <author>Aexplorer</author>
+        </item>
         <item>
             <title><![CDATA[A map of attention]]></title>
             <link>https://aexplorer1.github.io/posts/map-of-attention/</link>
@@ -51,6 +319,47 @@
             <pubDate>Tue, 02 Jun 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[有些工作没有清晰的完成线，只有一次又一次更准确的返回。]]></description>
             <content:encoded><![CDATA[<p>所谓长期工作，不是把速度放慢，而是接受理解需要多次抵达。</p>
+]]></content:encoded>
+            <author>Aexplorer</author>
+        </item>
+        <item>
+            <title><![CDATA[从二食堂到图书馆]]></title>
+            <link>https://aexplorer1.github.io/posts/road-to-the-library/</link>
+            <guid isPermaLink="false">https://aexplorer1.github.io/posts/road-to-the-library/</guid>
+            <pubDate>Wed, 31 Dec 2025 00:00:00 GMT</pubDate>
+            <description><![CDATA[挂了电话，又得接着去图书馆做题。那晚的秋风把落叶刮过沥青路。]]></description>
+            <content:encoded><![CDATA[<blockquote>
+<p>“孩子哭了找妈，大人哭了想他。”</p>
+</blockquote>
+<p>这一年过得很是不容易。</p>
+<p>全年的主线当然是考研这件事，不只是考研，是考11408（数学一＋英语一＋408）。</p>
+<p>命理学上讲“十年大运”，常话也说“三十年河东三十年河西”，意指人一生的运势是好坏变化的。今年前半年，也就是六月前，我依旧过着前20年那种安安稳稳平平淡淡的安逸日子。</p>
+<p>直到前任Q要毕业离校，我才算正式开启我的后20年大运，开始失去整日“诗和远方”的浪漫与“小布尔乔亚”式的娇作。</p>
+<p>读资治，左传，史记，甚至当年明月，你会发现中国人自古是“共患难易，共荣华难”。六月中旬，Q毕业离校时的态度算是我人生第一堂大课，无情，决然，蔑视，鄙夷。一瞬之间的态度转变实在让人难以想象这是朝夕相处两年的耳边语，枕边人。昔日点点滴滴的全心付出跟对未来的美好构想全成了狗屎，满目望去只有“你不再对我有价值”的漠然。</p>
+<p>漠然便漠然吧，日子总得向前。感情也只是生活的一部分。可上帝似乎觉得仅就如此还远远不够。</p>
+<hr />
+<p>靠着反应机敏和一些小聪明，学业方面的事情，从小习惯了自己稍稍努努力就能做个差不多的感觉。但到了今年八月多的时候，一切都变了。11408这座考研界的珠穆朗玛峰屹立在我面前，压得人喘不过气来——看当下自己学的狗屎一样，看未来时间仅剩不多，压垮心理防线的是：看过去“明明自己也没偷什么懒”。</p>
+<p>于是好戏开始了！</p>
+<p>短期内，在心理本就不堪重负的前提下，先是Q半夜来联系，没谈拢以后彻底撕下面子，碾碎两人分手后仅剩下的美好回忆，狠狠地将过去的一切全盘否定：“你从来没为我做过什么。”</p>
+<p>第二天心里实在苦闷得紧，想着先不学习了打两把游戏逃避逃避，结果发现电脑坏了，初步排查检测后发现得1-2k元去修；</p>
+<p>再过了几天，早上一个人去校医院抽血化验的时候休克晕倒在校医院门口，失去意识三分钟。再醒来时躺在病床上，周围围着一堆医生护士。</p>
+<p>那时候躺在病床上就想啊，想，“事业不顺，感情破灭，金钱受损，就连身体健康也没了。”我是谁，我从哪里来，我到何处去？</p>
+<p>那几天晚上睡不着啊，痛苦像藤蔓一样缠绕全身，绑得人喘不上气来。天天晚上就两眼圆睁，盯着寝室窗户，心里升起一股冲动……</p>
+<p>那几夜理解了很多自杀的人，身体上的痛苦尚可忍耐，可心理上的痛苦如万虫蚀骨，命运又将你“架在火上，绑在树上”，你没得躲，也逃不了。于是很多人选择了一种能一瞬之间将这种痛苦结束的办法。</p>
+<p>可于我呢？犹记得那天晚上吃完晚饭，父母打来电话，我已被生活锤得三天说不出一句话了，只得隔半天“嗯”一句，挂了电话，又得接着去图书馆做题。</p>
+<p>从二食堂到图书馆，路上眼泪止不住的流，北国的秋又是如此的萧瑟，秋风吹得落叶刮在沥青路上吱吱作响，放眼望去是一片深渊般的漆黑。心里只想着立马买张机票跑回家去：“我要回家”。</p>
+<p>可我真的能就这么丢盔弃甲，跑回家当狗熊吗？真的就能从窗户上一跃而下吗？不，绝对不是，我坚信上天在给我这些考验的时候，必定伴随着另一种馈赠——天生的伟大的意志。</p>
+<p>于是在痛苦中，又开始一点一点去做事，心里一直想着五次反围剿及长征途中的毛泽东和红军，他们当时的困难大得多得多得多，当时会想到后来的“漫山红遍”吗？如果没有坚持下来，还有这么伟大的新中国吗？</p>
+<hr />
+<p>就这么一直咬着牙到了12月19号，考研前一天，泰山一般的压力又开始了（这里理解哈登，Chovy，Niko）。看到这里，很多考过的同学应该都有体会了。第二天早上就要考政治，那天晚上早早上床，却怎么都睡不着。好不容易熬的睡着了，又频繁惊醒。第二天又是两场三小时的大考试，各种压力和焦虑交织在一起，脑力和体力极尽榨干。</p>
+<p>那两天早上吃早餐的时候，面包嚼来嚼去实在咽不下去，就用茶水往下硬冲，明明不想吃，却还得保证身体摄入能量。“睡不着，吃不下，去硬扛”，写到这里，再次致敬所有坚持到最后的朋友。</p>
+<p>今年的408和英语一还是压力巨大，《魔鬼代言人》中有句台词：“Pressure, change everything.”平时做什么跟在高压下做什么完全不同，甚至完全可以说是两个不同的世界，虽然自己从10月份开始平时进行了很多压力测试，可真考的时候，考场上的压力和复杂情况还是平时远远不能模拟出来的。但好在有心理预期，小有遗憾也罢，总的算是按计划进行了都。</p>
+<p>12月21号下午17:00考完最后一门出来的时候，考场外是各种鲜花跟横幅，热闹都是别人的，我什么也没有，一瞬之间会想哭，但下一秒一想，好像一直也都是一个人，人生本身也就是一场一个人的战争，更庆幸自己早早领略到了这一点。</p>
+<p>自此，我人生前21年最艰难时刻都是一个人扛过来的，一切的一切都是我自己的一颗大脑想出来做出来的，再无他人他物。于是更觉得所谓的爱人与被爱没有意义。没有意义，加缪且说“人生和世界本就是没有意义的，但与这种无意义对抗的过程才是意义所在。”</p>
+<hr />
+<p>新的一年，希望我们都能在未来的压力和考验到来之前多做准备，把目光更多地放在当下每一天的好好生活上。</p>
+<p>苦难不值得歌颂，但为一个远大目标长跑的过程确是有意义的，永远“相信自己”！</p>
+<p>写于2025年12月31日</p>
 ]]></content:encoded>
             <author>Aexplorer</author>
         </item>
@@ -2754,1567 +3063,6 @@ OF=Cn⊕Cn−1=1⊕1=0OF = C_n \oplus C_{n-1} = 1 \oplus 1 = 0<br />
 <p><strong>左移：高位移出，低位补0；（此时若移出前的高位和移出后补上来的高位不同，则溢出）</strong></p>
 <p><strong>右移：低位移出，高位补符号位（此时若低位的1移出，则影响精度）</strong></p>
 <p>如：1001和0101左移会溢出，右移会丢失精度</p>
-]]></content:encoded>
-            <author>Aexplorer</author>
-        </item>
-        <item>
-            <title><![CDATA[一、ARP协议]]></title>
-            <link>https://aexplorer1.github.io/posts/obsidian-computer-networks-03/</link>
-            <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-computer-networks-03/</guid>
-            <pubDate>Sun, 12 Oct 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[核心问题：网络层使用 IP地址 进行寻址，而数据链路层使用 MAC地址 （硬件地址）来实际传输帧。]]></description>
-            <content:encoded><![CDATA[<hr />
-<h1>一、ARP协议</h1>
-<h2>1. 概述：ARP的作用</h2>
-<ul>
-<li><strong>核心问题</strong>：网络层使用<strong>IP地址</strong>进行寻址，而数据链路层使用<strong>MAC地址</strong>（硬件地址）来实际传输帧。一台主机如何知道目标IP地址对应的MAC地址？</li>
-<li><strong>解决方案</strong>：<strong>地址解析协议 (Address Resolution Protocol, ARP)</strong> 应运而生。它负责根据本网内的<strong>IP地址</strong>解析出其对应的<strong>MAC地址</strong>。</li>
-<li><strong>工作层次</strong>：虽然ARP的功能是为网络层服务，但它严格来说是一个工作在<strong>数据链路层</strong>之上的协议，它的报文是直接封装在<strong>数据链路层帧</strong>中传输的。</li>
-</ul>
-<hr />
-<h2>2. ARP的工作原理与报文</h2>
-<h3>2.1 基本原理</h3>
-<ol>
-<li><strong>ARP缓存表</strong>：每台主机和路由器都维护一个<strong>ARP缓存表</strong>，存放着<code>{IP地址 : MAC地址}</code>的映射关系，并设有生存时间（TTL）。</li>
-<li><strong>ARP请求 (广播)</strong>：当需要解析一个未知的IP地址时，主机会在本局域网内广播一个 <strong>“ARP请求报文”</strong> ，内容大致是：<strong>“我的IP和MAC是XX，谁的IP是YY？请告诉你的MAC地址。”</strong></li>
-<li><strong>ARP响应 (单播)</strong>：局域网内所有主机都会收到该请求，但只有IP地址匹配的目标主机会响应该请求，向请求方<strong>单播</strong>一个 <strong>“ARP响应报文”</strong> ，告知其MAC地址。</li>
-<li><strong>更新缓存</strong>：请求方收到响应后，将得到的<code>IP:MAC</code>映射存入自己的ARP缓存表，以备后续使用。</li>
-</ol>
-<h3>2.2 ARP报文封装</h3>
-<ul>
-<li>ARP报文是直接封装在<strong>数据链路层的帧</strong>中进行传输的。</li>
-<li>封装时，帧首部的<strong>类型字段 (Type)</strong> 会设置为 <code>0x0806</code>，以表明帧的数据部分是一个ARP报文。</li>
-</ul>
-<hr />
-<h2>3. ARP的四种典型应用场景</h2>
-<p>这四种场景是理解ARP和整个网络通信过程的关键。我们假设有一个由两个路由器互联的三个网络组成的拓扑（<code>网1 -- R1 -- 网2 -- R2 -- 网3</code>）。</p>
-<pre><code>flowchart TD
-    subgraph Net1 [网 1]
-        H1[主机H1]
-    end
-
-    subgraph Net2 [网 2]
-        H3[主机H3]
-    end
-
-    subgraph Net3 [网 3]
-        H4[主机H4]
-    end
-
-    R1[路由器R1&lt;br&gt;（接口L1, L2）]
-    R2[路由器R2&lt;br&gt;（接口L3, L4）]
-
-    H1 -- 网1 --- R1
-    R1 -- 网2 --- H3
-    R1 -- 网2 --- R2
-    R2 -- 网3 --- H4
-</code></pre>
-<p>参考上图，有以下四种场景</p>
-<h3>场景一：本网络内，主机到主机</h3>
-<ul>
-<li><strong>描述</strong>：发送方是主机（如 <code>H1</code>），要把IP数据报发送到<strong>本网络</strong>上的另一台主机（如 <code>H3</code>，假设H3在网1）。</li>
-<li><strong>ARP过程</strong>：<code>H1</code> 首先检查目标IP地址 <code>H3</code> 是否在同一网段。确认后，<code>H1</code> 在<strong>网1</strong>内广播ARP请求，询问 <code>H3</code> 的MAC地址。<code>H3</code> 收到后，单播回应自己的MAC地址。</li>
-<li><strong>后续操作</strong>：<code>H1</code> 获取到 <code>H3</code> 的MAC地址后，将IP数据报封装成目的地址为 <code>H3-MAC</code> 的帧，直接发送给 <code>H3</code>。</li>
-</ul>
-<h3>场景二：跨网络，主机到主机（需经过网关）</h3>
-<ul>
-<li><strong>描述</strong>：发送方是主机（如 <code>H1</code>），要把IP数据报发送到<strong>其他网络</strong>上的一台主机（如 <code>H4</code>，在网3）。</li>
-<li><strong>ARP过程</strong>：<code>H1</code> 通过计算，发现目标IP <code>H4</code> 不在本网段。因此，它不会去解析 <code>H4</code> 的MAC地址（因为也解析不到），而是需要将数据报先发给<strong>默认网关</strong>（即 <code>R1</code> 的接口 <code>L1</code>）。于是，<code>H1</code> 在<strong>网1</strong>内广播ARP请求，询问<strong>网关 <code>L1</code> 的IP地址对应的MAC地址</strong>。</li>
-<li><strong>后续操作</strong>：<code>H1</code> 获取到 <code>L1</code> 的MAC地址后，将IP数据报封装成目的地址为 <code>L1-MAC</code>、但目的IP仍是 <code>H4</code> 的帧，发送给路由器 <code>R1</code>。&lt;font color="#ff0000"&gt;剩下的工作由路由器 R1来完成。&lt;/font&gt;</li>
-</ul>
-<h3>场景三：路由器到本网络主机</h3>
-<ul>
-<li><strong>描述</strong>：发送方是路由器（如 <code>R1</code>），需要把IP数据报转发到与它<strong>直接相连的网络</strong>（网2）上的一台主机（如 <code>H3</code>）。</li>
-<li><strong>ARP过程</strong>：路由器 <code>R1</code> 查询路由表后，确定下一跳就是目标主机 <code>H3</code> 本身。于是，<code>R1</code> 在<strong>网2</strong>内广播ARP请求，询问 <code>H3</code> 的MAC地址。<code>H3</code> 回应。</li>
-<li><strong>后续操作</strong>：<code>R1</code> 获取到 <code>H3</code> 的MAC地址后，将IP数据报封装成目的地址为 <code>H3-MAC</code> 的帧，从它的 <code>L2</code> 接口直接发送给 <code>H3</code>。</li>
-</ul>
-<h3>场景四：路由器到路由器（下一跳）</h3>
-<ul>
-<li><strong>描述</strong>：发送方是路由器（如 <code>R1</code>），需要把IP数据报转发给<strong>另一个路由器</strong>（如 <code>R2</code>），以最终到达目标网络（网3）。</li>
-<li><strong>ARP过程</strong>：路由器 <code>R1</code> 查询路由表后，确定下一跳是路由器 <code>R2</code> 的接口 <code>L3</code>。于是，<code>R1</code> 在<strong>网2</strong>内广播ARP请求，询问下一跳地址 <code>L3-IP</code> 对应的MAC地址（即 <code>L3-MAC</code>）。<code>R2</code> 的 <code>L3</code> 接口回应。</li>
-<li><strong>后续操作</strong>：<code>R1</code> 获取到 <code>L3-MAC</code> 后，将IP数据报封装成目的地址为 <code>L3-MAC</code>、但目的IP仍是最终目标 <code>H4</code> 的帧，发送给路由器 <code>R2</code>。&lt;font color="#ff0000"&gt;剩下的工作由 R2 来完成。&lt;/font&gt;</li>
-</ul>
-<blockquote>
-<p><strong>关键点总结</strong>：</p>
-<ol>
-<li><strong>通信双方是否在同一网段，决定了ARP解析的目标是谁</strong>。</li>
-<li>只要跨网络通信，源主机ARP解析的目标一定是其<strong>默认网关</strong>的MAC地址。</li>
-<li>路由器在转发时，每跳都会<strong>重新封装MAC帧</strong>，源和目的MAC地址都会改变，但内部的IP首部（源IP和目的IP）<strong>始终不变</strong>。</li>
-</ol>
-</blockquote>
-<hr />
-<h1>二、DHCP协议</h1>
-<hr />
-<h2>1. 概述：为什么需要DHCP？</h2>
-<ul>
-<li><strong>核心问题</strong>：为局域网内的每一台主机<strong>手动配置</strong>IP地址、子网掩码、默认网关和DNS服务器地址是一项繁琐且容易出错的工作。</li>
-<li><strong>解决方案</strong>：<strong>动态主机配置协议 (Dynamic Host Configuration Protocol, DHCP)</strong> 应运而生。它允许一台主机从网络中的DHCP服务器<strong>自动获取</strong>IP地址等配置信息。</li>
-<li><strong>工作模式</strong>：<strong>即插即用</strong>。主机接入网络后，无需任何手动配置即可上网。</li>
-<li><strong>工作层次</strong>：DHCP是一个<strong>应用层</strong>协议，它使用<strong>UDP</strong>作为其传输层协议。DHCP服务器侦听<strong>67端口</strong>，DHCP客户端使用<strong>68端口</strong>。</li>
-</ul>
-<hr />
-<h2>2. DHCP的工作过程（DORA）</h2>
-<p>DHCP客户机与服务器的交互过程遵循经典的<strong>DORA</strong>四步流程（Discover, Offer, Request, Acknowledge）。整个过程都使用<strong>广播</strong>进行。</p>
-<pre><code>sequenceDiagram
-    participant Client as DHCP客户端
-    participant Server as DHCP服务器
-    Note over Client: 初始化状态&lt;br&gt;IP: 0.0.0.0
-    Client-&gt;&gt;Server: 1. DHCP Discover&lt;br&gt;广播: 谁他妈有IP？
-    Note left of Client: 源: 0.0.0.0:68&lt;br&gt;目的: 255.255.255.255:67
-    Server-&gt;&gt;Client: 2. DHCP Offer&lt;br&gt;广播: 我他妈有一个IP！
-    Note right of Server: 源: 服务器IP:67&lt;br&gt;目的: 255.255.255.255:68
-    Client-&gt;&gt;Server: 3. DHCP Request&lt;br&gt;广播: 我他妈要用这个IP！
-    Note left of Client: 源: 0.0.0.0:68&lt;br&gt;目的: 255.255.255.255:67
-    Server-&gt;&gt;Client: 4. DHCP ACK&lt;br&gt;广播: 给他妈你！
-    Note right of Server: 源: 服务器IP:67&lt;br&gt;目的: 255.255.255.255:68
-    Note over Client: 绑定IP地址&lt;br&gt;配置完成
-</code></pre>
-<h3>步骤一：DHCP发现 (DHCP Discover)</h3>
-<ul>
-<li><strong>发起者</strong>：DHCP客户端。</li>
-<li><strong>时机</strong>：客户端启动时（或租约到期需要续约时）。</li>
-<li><strong>操作</strong>：客户端在本地物理子网内<strong>广播</strong>一个 <strong><code>DHCP Discover</code></strong> 报文。</li>
-<li><strong>报文细节</strong>：
-<ul>
-<li><strong>源IP地址</strong>：<code>0.0.0.0</code> （因为客户端还没有IP地址）</li>
-<li><strong>目的IP地址</strong>：<code>255.255.255.255</code> （受限广播地址）</li>
-<li><strong>源MAC地址</strong>：客户端自己的MAC地址</li>
-<li><strong>目的MAC地址</strong>：<code>FF:FF:FF:FF:FF:FF</code> （广播MAC地址）</li>
-</ul>
-</li>
-<li><strong>目的</strong>：寻找网络中的DHCP服务器，并请求一个IP地址。</li>
-</ul>
-<h3>步骤二：DHCP提供 (DHCP Offer)</h3>
-<ul>
-<li><strong>发起者</strong>：DHCP服务器。</li>
-<li><strong>操作</strong>：收到<code>DHCP Discover</code>报文的服务器，从自己的IP地址池中选择一个<strong>可用的IP地址</strong>，然后<strong>广播</strong>一个 <strong><code>DHCP Offer</code></strong> 报文作为响应。</li>
-<li><strong>报文细节</strong>：
-<ul>
-<li><strong>源IP地址</strong>：DHCP服务器自己的IP地址</li>
-<li><strong>目的IP地址</strong>：<code>255.255.255.255</code> （仍然是广播）</li>
-<li><strong>报文内容</strong>：包含为客户端<strong>预分配</strong>的IP地址、子网掩码、租期（Lease Time）、默认网关、DNS服务器等配置信息。</li>
-</ul>
-</li>
-<li><strong>目的</strong>：告知客户端，“我可以为你提供这个IP地址”。</li>
-</ul>
-<blockquote>
-<p><strong>注意</strong>：<strong>为什么第二步还是广播？因为此时客户端还没有IP地址，如果服务器单播回复，客户端无法识别是否是发给自己的</strong>。</p>
-</blockquote>
-<h3>步骤三：DHCP请求 (DHCP Request)</h3>
-<ul>
-<li><strong>发起者</strong>：DHCP客户端。</li>
-<li><strong>操作</strong>：客户端可能会收到多个服务器的<code>DHCP Offer</code>（如果网络中有多个DHCP服务器）。它会选择<strong>第一个</strong>或<strong>最好的</strong>一个Offer，然后向网络<strong>广播</strong>一个 <strong><code>DHCP Request</code></strong> 报文。</li>
-<li><strong>报文细节</strong>：
-<ul>
-<li><strong>源IP地址</strong>：<code>0.0.0.0</code></li>
-<li><strong>目的IP地址</strong>：<code>255.255.255.255</code></li>
-<li><strong>报文内容</strong>：明确指明它选择接受哪个服务器的哪个IP地址。</li>
-</ul>
-</li>
-<li><strong>目的</strong>：
-<ol>
-<li>告知被选中的服务器：“我决定使用你提供的IP地址”。</li>
-<li>告知其他未被选中的服务器：“谢谢你们的Offer，但我现在不需要了”，以便它们释放预分配的IP地址。</li>
-</ol>
-</li>
-</ul>
-<h3>步骤四：DHCP确认 (DHCP ACK)</h3>
-<ul>
-<li><strong>发起者</strong>：被选中的DHCP服务器。</li>
-<li><strong>操作</strong>：服务器收到<code>DHCP Request</code>后，确认该IP地址的分配，并向客户端<strong>广播</strong>一个 <strong><code>DHCP ACK</code></strong> 报文。</li>
-<li><strong>报文细节</strong>：
-<ul>
-<li><strong>源IP地址</strong>：服务器自己的IP地址</li>
-<li><strong>目的IP地址</strong>：<code>255.255.255.255</code></li>
-<li><strong>报文内容</strong>：包含客户端所请求的IP地址的所有正式配置参数。</li>
-</ul>
-</li>
-<li><strong>目的</strong>：正式完成IP地址的分配过程。客户端收到<code>DHCP ACK</code>后，即可使用该IP地址进行网络通信。</li>
-</ul>
-<hr />
-<h2>3. 租期与续租</h2>
-<p>DHCP分配的IP地址是有<strong>租期 (Lease Time)</strong> 的（如8天）。租期到了之后，地址会被服务器收回。</p>
-<ol>
-<li><strong>租期过半 (T1)</strong>：客户端会尝试向原服务器<strong>单播</strong>一个<code>DHCP Request</code>来续租。如果原服务器同意，则会回复一个<code>DHCP ACK</code>，并重置租期。</li>
-<li><strong>租期过87.5% (T2)</strong>：如果第一次续租失败，客户端会<strong>广播</strong>一个<code>DHCP Request</code>，请求任何DHCP服务器延长租期。</li>
-<li><strong>租期到期</strong>：如果两次续租都失败，客户端必须停止使用当前IP地址，并重新发起<code>DHCP Discover</code>过程。</li>
-</ol>
-<hr />
-<h2>4. 为什么全程使用广播？</h2>
-<p>这是理解DHCP的关键。根本原因在于：<strong>在完成整个DORA过程之前，客户端没有一个有效的IP地址</strong>。因此，服务器无法通过单播IP数据报与之通信。使用广播（MAC层广播和IP层广播）确保了通信双方在地址未知的情况下依然能够完成交互。</p>
-<hr />
-<h1>三、难点题出发的各种报文传播方式汇总</h1>
-<h2>核心概念辨析</h2>
-<p>在分析具体协议之前，必须牢记两个关键点：</p>
-<ol>
-<li><strong>网络层广播</strong>：指目的<strong>IP地址</strong>是广播地址（如<code>255.255.255.255</code>或<code> Net-id.255.255.255</code>）。</li>
-<li><strong>数据链路层广播</strong>：指目的<strong>MAC地址</strong>是广播地址（<code>FF:FF:FF:FF:FF:FF</code>）。</li>
-<li><strong>单播</strong>：目的IP和目的MAC都是某一个特定设备的地址。</li>
-</ol>
-<p>这两种广播在不同层级独立工作，一个报文可以同时是IP广播和MAC广播，也可以是IP广播但MAC单播。</p>
-<hr />
-<h2>ARP报文传播类型</h2>
-<h3>1. ARP请求 (ARP Request)</h3>
-<ul>
-<li><strong>网络层 (IP)</strong>：
-<ul>
-<li><strong>目的IP地址</strong>：<strong>要解析的目标IP地址</strong>（这是一个<strong>单播IP地址</strong>）。</li>
-<li>例如，H1要解析H2的MAC，目的IP就是H2的IP。</li>
-</ul>
-</li>
-<li><strong>数据链路层 (MAC)</strong>：
-<ul>
-<li><strong>目的MAC地址</strong>：<strong><code>FF:FF:FF:FF:FF:FF</code></strong> （<strong>广播MAC地址</strong>）。</li>
-<li>因为此时H1还不知道H2的MAC，所以必须广播让所有人都听到。</li>
-</ul>
-</li>
-<li><strong>结论</strong>：<strong>目的IP是单播，目的MAC是广播</strong>。</li>
-</ul>
-<h3>2. ARP响应 (ARP Reply)</h3>
-<ul>
-<li><strong>网络层 (IP)</strong>：
-<ul>
-<li><strong>目的IP地址</strong>：<strong>发起请求的主机的IP地址</strong>（这是一个<strong>单播IP地址</strong>）。</li>
-<li>例如，H2回应H1，目的IP就是H1的IP。</li>
-</ul>
-</li>
-<li><strong>数据链路层 (MAC)</strong>：
-<ul>
-<li><strong>目的MAC地址</strong>：<strong>发起请求的主机的MAC地址</strong>（这是一个<strong>单播MAC地址</strong>）。</li>
-<li>因为H2已经从请求报文中知道了H1的MAC地址，可以直接回复。</li>
-</ul>
-</li>
-<li><strong>结论</strong>：<strong>目的IP是单播，目的MAC是单播</strong>。</li>
-</ul>
-<hr />
-<h2>DHCP报文传播类型 (DORA过程)</h2>
-<p>DHCP的过程更特殊，因为客户端在获得配置之前<strong>没有IP地址</strong>。</p>
-<h3>1. DHCP发现 (DHCP Discover) &amp; 3. DHCP请求 (DHCP Request)</h3>
-<p>这两个报文的发送方和地址特性完全相同。</p>
-<ul>
-<li><strong>发送方</strong>：<strong>客户端</strong>（无IP地址状态）。</li>
-<li><strong>网络层 (IP)</strong>：
-<ul>
-<li><strong>目的IP地址</strong>：<strong><code>255.255.255.255</code></strong> （<strong>受限广播IP地址</strong>）。</li>
-<li>因为客户端不知道网络中存在谁，只能向全世界喊话。</li>
-</ul>
-</li>
-<li><strong>数据链路层 (MAC)</strong>：
-<ul>
-<li><strong>目的MAC地址</strong>：<strong><code>FF:FF:FF:FF:FF:FF</code></strong> （<strong>广播MAC地址</strong>）。</li>
-<li>同样是因为不知道服务器的MAC地址。</li>
-</ul>
-</li>
-<li><strong>结论</strong>：<strong>目的IP是广播，目的MAC是广播</strong>。</li>
-</ul>
-<h3>2. DHCP提供 (DHCP Offer) &amp; 4. DHCP确认 (DHCP ACK)</h3>
-<p>这两个报文的发送方和地址特性完全相同。</p>
-<ul>
-<li><strong>发送方</strong>：<strong>DHCP服务器</strong>。</li>
-<li><strong>网络层 (IP)</strong>：
-<ul>
-<li><strong>目的IP地址</strong>：<strong><code>255.255.255.255</code></strong> （<strong>受限广播IP地址</strong>）。</li>
-<li><strong>为什么？</strong> 因为此时客户端还没有正式获得IP地址。如果服务器使用单播IP（如预分配的<code>192.168.1.100</code>）回复，这个数据包到达客户端后，客户端的IP协议栈会认为这个目标是别人的地址而将其丢弃。因此，必须使用IP广播，确保所有主机（包括没有IP的客户端）都会处理这个包。</li>
-</ul>
-</li>
-<li><strong>数据链路层 (MAC)</strong>：
-<ul>
-<li><strong>目的MAC地址</strong>：<strong>客户端的MAC地址</strong>（<strong>单播MAC地址</strong>）。</li>
-<li><strong>为什么？</strong> 服务器在第一步收到的<code>DHCP Discover</code>报文中，已经看到了客户端的<strong>源MAC地址</strong>。因此它知道客户端的物理地址，可以直接进行链路层的单播。</li>
-</ul>
-</li>
-<li><strong>结论</strong>：<strong>目的IP是广播，目的MAC是单播</strong>。<strong>这正是题目所问的情况</strong>。</li>
-</ul>
-<hr />
-<h2>总结表格</h2>
-<table>
-<thead>
-<tr>
-<th>协议报文</th>
-<th>发送方</th>
-<th>目的 IP 地址</th>
-<th>目的 MAC 地址</th>
-<th>传播类型</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ARP Request</strong></td>
-<td>客户端</td>
-<td><strong>单播</strong> (目标IP)</td>
-<td><strong>广播</strong> (<code>FF:FF:...</code>)</td>
-<td>IP单播, MAC广播</td>
-</tr>
-<tr>
-<td><strong>ARP Reply</strong></td>
-<td>目标主机</td>
-<td><strong>单播</strong> (请求者IP)</td>
-<td><strong>单播</strong> (请求者MAC)</td>
-<td><strong>IP单播, MAC单播</strong></td>
-</tr>
-<tr>
-<td><strong>DHCP Discover</strong></td>
-<td>客户端</td>
-<td><strong>广播</strong> (<code>255.255.255.255</code>)</td>
-<td><strong>广播</strong> (<code>FF:FF:...</code>)</td>
-<td><strong>IP广播, MAC广播</strong></td>
-</tr>
-<tr>
-<td><strong>DHCP Offer</strong></td>
-<td>服务器</td>
-<td><strong>广播</strong> (<code>255.255.255.255</code>)</td>
-<td><strong>单播</strong> (客户端MAC)</td>
-<td><strong>IP广播, MAC单播</strong></td>
-</tr>
-<tr>
-<td><strong>DHCP Request</strong></td>
-<td>客户端</td>
-<td><strong>广播</strong> (<code>255.255.255.255</code>)</td>
-<td><strong>广播</strong> (<code>FF:FF:...</code>)</td>
-<td><strong>IP广播, MAC广播</strong></td>
-</tr>
-<tr>
-<td><strong>DHCP ACK</strong></td>
-<td>服务器</td>
-<td><strong>广播</strong> (<code>255.255.255.255</code>)</td>
-<td><strong>单播</strong> (客户端MAC)</td>
-<td><strong>IP广播, MAC单播</strong></td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2>记忆技巧与常见考点</h2>
-<ul>
-<li><strong>考题-ARP/DHCP地址类型</strong>：这是最高频的考题形式，要求准确判断不同报文的目的IP和MAC地址类型。</li>
-<li><strong>理解为什么DHCP Offer/ACK是IP广播</strong>：这是最容易错的地方。关键记住<strong>客户端在收到ACK前都没有正式IP</strong>，服务器无法对其进行IP单播。</li>
-<li><strong>理解为什么DHCP Offer/ACK是MAC单播</strong>：因为服务器已经从Discover/Request报文中知道了客户端的MAC地址，无需再进行MAC广播。</li>
-</ul>
-]]></content:encoded>
-            <author>Aexplorer</author>
-        </item>
-        <item>
-            <title><![CDATA[1) 基本定义]]></title>
-            <link>https://aexplorer1.github.io/posts/obsidian-data-structures-01/</link>
-            <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-data-structures-01/</guid>
-            <pubDate>Sun, 12 Oct 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[基本定义 · 直观含义（用语言解释） · 纠正 / 明确你原来的推理]]></description>
-            <content:encoded><![CDATA[<h1>1) 基本定义</h1>
-<p>设有有环无环图（DAG），弧 $((u\to v))$ 表示一个活动（duration 为 $w_{uv}$），顶点表示事件（事件发生意味着所有进入该事件的活动都完成）。</p>
-<ul>
-<li>
-<p>顶点的<strong>最早发生时间</strong> $E(v)$：在不违反前置约束的前提下，事件 $v$ 最早可以发生的时间。<br />
-递推公式：<br />
-$$<br />
-E(v)=\max_{(u\to v)}{E(u)+w_{uv}},<br />
-$$<br />
-起点（没有入弧）的 $E=0$。</p>
-</li>
-<li>
-<p>顶点的<strong>最迟发生时间</strong> $L(v)$：为了不延误整个项目（把终点的最早发生时间作为项目工期），事件 $v$ 最晚可以发生的时间而不使项目延长。<br />
-递推公式（从终点向回）：<br />
-$$<br />
-L(v)=\min_{(v\to s)}{L(s)-w_{vs}},<br />
-$$<br />
-终点 $t$ 的 $L(t)=E(t)$（项目工期）。</p>
-</li>
-<li>
-<p>弧（活动）$((u\to v))$ 的<strong>最早开始时间</strong>（ES）就是活动可以最早开始的时刻，等于尾事件的最早发生时间：<br />
-$$<br />
-ES(u\to v)=E(u).<br />
-$$<br />
-它的最早完成时间是 $E(u)+w_{uv}$。</p>
-</li>
-<li>
-<p>弧（活动）$((u\to v))$ 的<strong>最迟开始时间</strong>（LS）就是在不延误项目的情况下该活动最晚能开始的时刻：<br />
-$$<br />
-LS(u\to v)=L(v)-w_{uv}.<br />
-$$<br />
-它的最迟完成时间是 $L(v)$。</p>
-</li>
-<li>
-<p><strong>时差/松弛（slack 或 float）</strong>：<br />
-$$<br />
-\text{slack}(u\to v)=LS-ES = L(v)-w_{uv}-E(u).<br />
-$$<br />
-当 slack = 0 时该活动位于<strong>关键路径</strong>上（不能延迟）。</p>
-</li>
-</ul>
-<h1>2) 直观含义（用语言解释）</h1>
-<ul>
-<li>
-<p>$E(v)$ 用“<strong>必须等待所有前置活动完成</strong>”来理解：事件 $v$ 要发生，所有通向 $v$ 的活动都要结束——因此要等“最慢（耗时最长）的一条路径”到达 $v$。这就是用 <strong>max</strong> 的原因。</p>
-</li>
-<li>
-<p>$L(v)$ 用“<strong>为了不延长后续最紧约束，事件 $v$ 最晚不能超过某个时间</strong>”来理解：看 $v$ 的所有出弧，每一条出弧通向某个后继事件 $s$，为了不拖延 $s$（以及最终项目），$v$ 最晚只能到 $L(s)-w_{vs}$。因为 $v$ 要同时满足所有后继的约束，所以取这些值的 <strong>min</strong>。</p>
-</li>
-<li>
-<p>活动（弧）的最早开始就是“<strong>尾事件一旦发生就可以立刻开始</strong>”，因为尾事件发生意味着它的所有前置都已完成；活动的最迟开始是“<strong>必须在某个时刻之前启动，才能保证到达头事件 $v$ 时不超过 $L(v)$</strong>”，这就是 $L(v)-w$ 的意义。</p>
-</li>
-</ul>
-<h1>3) 纠正 / 明确你原来的推理</h1>
-<p>你写的：</p>
-<blockquote>
-<p>顶点的最早发生时间是指到达该顶点的各个路径中的最大值，因为只有花费最大的那个事件完成，整个活动才能开始。<br />
-这句话<strong>完全正确</strong>（就是 $E(v)=\max(E(u)+w_{uv})$ 的直观）。</p>
-</blockquote>
-<p>然后你说：</p>
-<blockquote>
-<p>在最早发生时间的基础上，从该顶点 m 往回看，减去其路径上上一个节点 n 到达该节点 m 的边权值，即是上一个顶点 n 的最晚发生时间，其本质含义在于，为了按最早发生时间到达下一个节点 m，必须把到 m 的弧值算在内，然后 n 必须最迟按这个时间发生。</p>
-</blockquote>
-<p>这条<strong>需要补充</strong>：对于某一对 $n\to m$，确实有一个约束 $L(n)\le L(m)-w_{nm}$，也就是说“为了保证按 $L(m)$ 到达 $m$，$n$ 最迟不能晚于 $L(m)-w_{nm}$”。但如果顶点 $n$ 有多个后继（多个出弧），那么 $L(n)$ 必须同时满足<strong>所有</strong>这些后继的约束，因此取所有后继给出的上界中的最小值：<br />
-$$<br />
-L(n)=\min_{(n\to s)} (L(s)-w_{ns}).<br />
-$$<br />
-所以你关于“从 m 往回减去边权得到前一个顶点的最晚发生时间”<strong>在单条路径上的推理是对的</strong>，但要注意如果前一个顶点有多条出路，需要取这些约束的 <strong>最紧（最小）</strong> 那个。</p>
-<h1>4) 总结 — 本质一言以蔽之</h1>
-<ul>
-<li>
-<p>顶点（事件）的<strong>最早</strong>时间是“必须等到所有前置活动中<strong>最晚完成</strong>的那一个” —— 所以用 <strong>最大值</strong>。</p>
-</li>
-<li>
-<p>顶点（事件）的<strong>最迟</strong>时间是“为了不影响后续事件/最终工期，所能容忍的<strong>最紧约束</strong>” —— 所以用 <strong>最小值</strong>（看所有出弧产生的限制并取最小）。</p>
-</li>
-<li>
-<p>弧（活动）的最早开始 = 尾事件的最早发生；弧的最迟开始 = 头事件的最迟发生减去该活动耗时。</p>
-</li>
-<li>
-<p>若某条活动的最早开始等于最迟开始（slack=0），则该活动在关键路径上，不能被延迟。</p>
-</li>
-</ul>
-]]></content:encoded>
-            <author>Aexplorer</author>
-        </item>
-        <item>
-            <title><![CDATA[漫谈线代：Section 3 — 两个核心方程问题]]></title>
-            <link>https://aexplorer1.github.io/posts/obsidian-linear-algebra-03/</link>
-            <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-linear-algebra-03/</guid>
-            <pubDate>Sun, 12 Oct 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[齐次系统 —— 零空间与基础解系 · 非齐次系统 —— 列空间与通解结构 · 为特征值/特征向量做铺垫]]></description>
-            <content:encoded><![CDATA[<blockquote>
-<p>本节聚焦线性代数中最核心的两个方程：</p>
-<ol>
-<li>齐次系统 $A\vec{x}=0$ —— 零空间 &amp; 基础解系</li>
-<li>非齐次系统 $A\vec{x}=\vec b$ —— 列空间 &amp; 通解结构</li>
-</ol>
-<p>它们不仅是方程求解的基石，更为 <strong>特征值/特征向量</strong> 等高级主题打下坚实几何与代数基础。</p>
-</blockquote>
-<hr />
-<h2>3.1 齐次系统 $A\vec{x}=0$ —— 零空间与基础解系</h2>
-<h3>具体详见：问题一：Ax=0</h3>
-<h3>3.1.1 问题背景</h3>
-<p>求解
-$$
-A\vec{x} = \vec{0},\qquad A\in\mathbb{R}^{m\times n}.
-$$</p>
-<p>所有解构成矩阵 $A$ 的 <strong>零空间</strong> $\mathrm{Null}(A)$，它是一个向量 <strong>子空间</strong>。</p>
-<blockquote>
-<p>🗣 <strong>Strang</strong>：“The solution to $A\vec{x}=0$ lives in the null space. That’s a whole subspace.”</p>
-</blockquote>
-<h3>3.1.2 几何视角</h3>
-<ul>
-<li><strong>Null$(A)$</strong> 是通过原点的线/面/超平面（维度 = $n-r$）。</li>
-<li>每个自由变量对应一个“方向”：向量组 ${\vec{v}<em>1,\dots,\vec{v}</em>{n-r}}$ 张成该空间。</li>
-<li>若 $r=n$，则 Null$(A)={\vec0}$ ⇒ 唯一解。</li>
-</ul>
-<hr />
-<h2>3.2 非齐次系统 $A\vec{x}=\vec b$ —— 列空间与通解结构</h2>
-<h2>具体详见：问题二：Ax=b</h2>
-<h3>3.2.1 问题背景</h3>
-<p>求解
-$$
-A\vec{x} = \vec b,\qquad A\in\mathbb{R}^{m\times n},~\vec b\in\mathbb{R}^m.
-$$</p>
-<p>解的存在性 &amp; 结构由 <strong>列空间</strong> Col$(A)$ 与 Null$(A)$ 决定。</p>
-<blockquote>
-<p>🗣 <strong>Strang</strong>：“The column space tells you which $\vec b$ are possible.”</p>
-</blockquote>
-<h3>3.2.3 几何视角</h3>
-<ul>
-<li><strong>列空间</strong> Col$(A)$ 是 $A\vec{x}$ 能达到的所有点。</li>
-<li>解存在 ⇔ $\vec b\in\mathrm{Col}(A)$。</li>
-<li>通解 = <strong>特解</strong>（一个点） + <strong>Null$(A)$</strong>（穿过该点的平移子空间）。</li>
-</ul>
-<hr />
-<h2>3.3 为特征值/特征向量做铺垫</h2>
-<h3>3.3.1 齐次系统推广</h3>
-<ul>
-<li><strong>特征向量</strong> $v$ 满足
-$$
-A v = \lambda v
-;\Longleftrightarrow;
-(A - \lambda I)v = 0.
-$$</li>
-<li>这恰是齐次系统 $(A-\lambda I)v=0$ 有非零解的条件 ⇒ <strong>$\det(A-\lambda I)=0$</strong>。</li>
-</ul>
-<h3>3.3.2 本质联系</h3>
-<table>
-<thead>
-<tr>
-<th>主题</th>
-<th>解空间</th>
-<th>自由度</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Null$(A)$</td>
-<td>$A x = 0$</td>
-<td>$n - r$</td>
-</tr>
-<tr>
-<td>Eigen$(A)$</td>
-<td>$(A-\lambda I)x=0$</td>
-<td>几何重数</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>特征值出现时，$(A-\lambda I)$ 的 Null 空间突然<strong>维度增大</strong>。</li>
-<li>理解 Null 空间机制，有助迅速掌握特征向量构造与重数概念。</li>
-</ul>
-<hr />
-<h2>🔗 小结链接</h2>
-<p><strong>承上启下：</strong></p>
-<ul>
-<li>漫谈线代：Section 1—向量</li>
-<li>漫谈线代：Section 2—矩阵</li>
-<li><strong>本章：Section 3—两个核心方程问题</strong></li>
-<li>漫谈线代：Section 4—特征值与特征向量</li>
-</ul>
-<hr />
-]]></content:encoded>
-            <author>Aexplorer</author>
-        </item>
-        <item>
-            <title><![CDATA[全景解析：从向量空间到二次型]]></title>
-            <link>https://aexplorer1.github.io/posts/obsidian-linear-algebra-04/</link>
-            <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-linear-algebra-04/</guid>
-            <pubDate>Sun, 12 Oct 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[2025年7月5日 正式过完张宇线代全书后，笔者准备结合《MIT18.06》课程的底子，写一篇题为《漫谈线性代数》的笔记，以统筹纵横，高山看海的视角，兼顾局部细节和实战计算的手法，来将整个线性代数在考研范围内的知识向第三者能够讲解清楚。同时在后两轮的学习实战中不断回顾复看兼完善哺育，到最后也算留下一]]></description>
-            <content:encoded><![CDATA[<p><strong>2025年7月5日</strong>
-<strong>正式过完张宇线代全书后，笔者准备结合《MIT18.06》课程的底子，写一篇题为《漫谈线性代数》的笔记，以统筹纵横，高山看海的视角，兼顾局部细节和实战计算的手法，来将整个线性代数在考研范围内的知识向第三者能够讲解清楚。同时在后两轮的学习实战中不断回顾复看兼完善哺育，到最后也算留下一笔颇有成就感的资产。</strong></p>
-<hr />
-<p>&lt;div style="border: none; padding: 1.5em; background: #f8f9fa; position: relative; font-family: 'Noto Serif SC Black', 'Source Han Serif SC', serif;"&gt;<br />
-&lt;p style="font-size: 1.4em; color: #333; margin: 0; line-height: 1.5; text-shadow: 0 1px 0 #ccc, 1px 2px 0 #999; letter-spacing: 0.05em;"&gt;<br />
-“雄关漫道真如铁，而今迈步从头越。&lt;br&gt;<br />
-&lt;span style="display: inline-block; margin-top: 0.3em;"&gt;从头越，苍山如海，残阳如血。”&lt;/span&gt;<br />
-&lt;/p&gt;<br />
-&lt;div style="border-top: 2px solid #8b0000; margin-top: 1em; padding-top: 0.5em; text-align: right; color: #8b0000; font-weight: bold;"&gt;——毛泽东&lt;/div&gt;<br />
-&lt;/div&gt;</p>
-<h3>谨引用，以怀念我的人生导师毛泽东同志，在无数沉默的时刻给我以力量和决心。</h3>
-<hr />
-<hr />
-<h2>大致思路：</h2>
-<blockquote>
-<p>这篇笔记先从<strong>向量和空间</strong>讲起，再到<strong>矩阵</strong>，再结合 <strong>$Ax=0,Ax=b$</strong> 这两个问题将相关核心基础知识例如“秩”串联进去，最后利用解这两个方程的问题去处理<strong>特征值和特征向量</strong>，同时搞懂特征值和特征向量相关问题背后的本质是什么，最后综合运用前面所有知识去深入浅出的讲解<strong>二次型</strong>。而行列式则作为计算和某些性质保证来贯穿始终。
-<strong>总之，要先抓理解和本质，再去扎扎实实解决每一部分的”基本问题“，基本问题解决了，其他的所谓复杂问题也都是纸老虎。</strong></p>
-</blockquote>
-<ol>
-<li>
-<p><strong>由向量→空间→矩阵→方程组→特征→二次型</strong></p>
-<ul>
-<li>
-<p>向量空间是所有概念的<strong>语境</strong></p>
-</li>
-<li>
-<p>矩阵是<strong>线性变换</strong>的坐标表示</p>
-</li>
-<li>
-<p>解方程组（$Ax=0$, $Ax=b$）既考察<strong>秩/基底</strong>，又引入<strong>投影/最小二乘</strong></p>
-</li>
-<li>
-<p>特征值/特征向量是对变换的<strong>本征方向</strong>探索</p>
-</li>
-<li>
-<p>二次型则是对所有前面工具的<strong>综合应用</strong></p>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>行列式贯穿始终</strong></p>
-<ul>
-<li>行列式既是“可逆性”判据，也是几何体积伸缩因子，完全可以在“可逆矩阵”“体积”“特征多项式”乃至“配方法”中多次提及</li>
-</ul>
-</li>
-<li>
-<p><strong>本质先行，之后解决基本问题</strong></p>
-<ul>
-<li>先打通“为什么学”与“它背后在描述什么”的思路，再用“怎么做”来填实细节——非常符合MIT/3B1B的教学理念，也契合考研“理解+计算”双重要求</li>
-</ul>
-</li>
-</ol>
-<hr />
-<h1>全景解析：从向量空间到二次型</h1>
-<h1>Row operation :Left</h1>
-<h2>Column operation ：Right</h2>
-<h2>🧭 第一章 向量：线性代数的原子 漫谈线代：Section 1—向量</h2>
-<p><strong>核心概念</strong></p>
-<ul>
-<li><strong>向量本质</strong>：有序数组 $\vec{v} \in \mathbb{R}^n$，兼具<strong>大小</strong>与<strong>方向</strong>的几何对象。</li>
-<li><strong>线性组合</strong>：$c_1\vec{v_1} + \cdots + c_n\vec{v_n}$，是矩阵乘法的本质。</li>
-<li><strong>张成空间</strong>：$\text{span}{\vec{v_1}, \dots, \vec{v_n}}$ 的几何形态（线/面/体）由线性无关性决定：
-<ul>
-<li>$\mathbb{R}^2$ 中：1个向量→直线；2个无关向量→平面；相关向量→退化。</li>
-</ul>
-</li>
-<li><strong>秩</strong> = 极大线性无关组向量个数 = 张成空间的维度。</li>
-<li><strong>基</strong>：线性无关且能张成全空间的向量组（如 $\mathbb{R}^3$ 的标准基 $[1,0,0]^T, [0,1,0]^T, [0,0,1]^T$）。</li>
-</ul>
-<blockquote>
-<p><strong>几何洞见</strong>：</p>
-<ul>
-<li>线性无关向量是“硬气独立”的；相关向量是“冗余窝囊”的。</li>
-<li>基是空间的坐标系，维度是坐标轴的个数。</li>
-</ul>
-</blockquote>
-<hr />
-<h2>🧮 第二章 矩阵：线性变换的代数表示 漫谈线代：Section 2—矩阵</h2>
-<p><strong>核心概念</strong></p>
-<ul>
-<li><strong>矩阵视角</strong>：
-<ul>
-<li>列视角：$A = [\vec{a_1}, \dots, \vec{a_n}]$，矩阵乘法 $A\vec{x}$ 是列的线性组合。</li>
-<li>行视角：$A = [\vec{r_1}^T; \dots; \vec{r_m}^T]$，$\vec{y}^T A$ 是行的线性组合。</li>
-</ul>
-</li>
-<li><strong>秩的几何</strong>：$\text{rank}(A) = \dim(\text{col}(A))$，表示变换后空间的维度（如秩为1将平面压缩到直线）。<br />
-<strong>逆矩阵</strong></li>
-<li><strong>存在条件</strong>：$\det(A) \neq 0 \iff \text{rank}(A)=n \iff A$ 列无关。</li>
-<li><strong>几何意义</strong>：可逆变换保持空间维度（双射），不可逆变换压缩空间。</li>
-</ul>
-<blockquote>
-<p><strong>本质思考</strong>：矩阵是线性变换的坐标表示，如同向量是点的坐标表示。</p>
-</blockquote>
-<hr />
-<h2>⚖️ 第三章 两个核心方程问题  漫谈线代：Section 3 — 两个核心方程问题</h2>
-<h4>1. 齐次系统 $A\vec{x}=0$</h4>
-<ul>
-<li><strong>解空间</strong>：零空间 $\text{null}(A)$，维度 $n-r$。</li>
-<li><strong>基础解系</strong>：自由变量对应的线性无关解向量。</li>
-</ul>
-<h4>2. 非齐次系统 $A\vec{x}=\vec{b}$</h4>
-<ul>
-<li><strong>解存在</strong>：$\vec{b} \in \text{col}(A)$。</li>
-<li><strong>通解结构</strong>：特解 + 零空间平移（$\vec{x} = \vec{x_p} + \text{null}(A)$）。</li>
-</ul>
-<blockquote>
-<p><strong>承上启下</strong>：<br />
-特征值问题 $(A-\lambda I)\vec{v}=0$ 是齐次系统的推广，解空间维度跃升处对应 $\lambda$ 的几何重数。</p>
-</blockquote>
-<hr />
-<h2>🔍 第四章 特征值与特征向量 漫谈线代：Section 4—特征值与特征向量</h2>
-<p><strong>核心定义</strong></p>
-<ul>
-<li>$A\vec{v} = \lambda \vec{v} \iff (A-\lambda I)\vec{v}=0$，非零解存在的 $\lambda$ 为特征值。</li>
-<li><strong>几何意义</strong>：
-<ul>
-<li>特征向量 $\vec{v}$：变换后方向不变的本征方向。</li>
-<li>特征值 $\lambda$：沿 $\vec{v}$ 的伸缩因子（$|\lambda|&gt;1$ 拉伸，$\lambda&lt;0$ 反向）。</li>
-</ul>
-</li>
-</ul>
-<p><strong>对角化与相似变换</strong></p>
-<ul>
-<li><strong>条件</strong>：$A$ 有 $n$ 个线性无关特征向量。</li>
-<li><strong>形式</strong>：$A = Q\Lambda Q^{-1}$，其中 $\Lambda = \text{diag}(\lambda_1,\dots,\lambda_n)$。</li>
-<li><strong>本质</strong>：换基到特征向量坐标系，变换退化为纯伸缩。</li>
-</ul>
-<p><strong>实对称矩阵特性</strong></p>
-<ul>
-<li>特征值全为实数，特征向量正交 → 可正交对角化 $A=Q\Lambda Q^T$。</li>
-</ul>
-<blockquote>
-<p><strong>示例</strong>：<br />
-$A = \begin{bmatrix} 3&amp;1&amp;0 \ 1&amp;3&amp;0 \ 0&amp;0&amp;2 \end{bmatrix}$ 的特征值 $\lambda=4,2,2$，特征向量 $[1,1,0]^T, [1,-1,0]^T, [0,0,1]^T$，可对角化。</p>
-</blockquote>
-<hr />
-<h2>📐 第五章 行列式：体积因子与可逆判据 漫谈线代：Section 5 — 行列式</h2>
-<p><strong>三大定义等价</strong></p>
-<ol>
-<li><strong>体积定义</strong>：$|\det(A)|$ 是列向量张成的平行六面体体积。</li>
-<li><strong>置换定义</strong>：$\det(A) = \sum_{\sigma} \text{sgn}(\sigma) \prod a_{i,\sigma(i)}$。</li>
-<li><strong>展开定义</strong>：按行展开 $\det(A) = \sum (-1)^{i+j} a_{ij} M_{ij}$。</li>
-</ol>
-<p><strong>关键性质与特殊行列式</strong></p>
-<table>
-<thead>
-<tr>
-<th>类型</th>
-<th>公式</th>
-<th>示例</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>三角矩阵</td>
-<td>$\prod a_{ii}$</td>
-<td>$\det \begin{bmatrix} 2&amp;1 \ 0&amp;3 \end{bmatrix} = 6$</td>
-</tr>
-<tr>
-<td>范德蒙德</td>
-<td>$\prod_{i&lt;j}(x_j-x_i)$</td>
-<td>$\det \begin{bmatrix} 1&amp;1 \ 1&amp;2 \end{bmatrix} = 1$</td>
-</tr>
-<tr>
-<td>副对角线</td>
-<td>$(-1)^{n(n-1)/2} \prod b_i$</td>
-<td>$\det \begin{bmatrix} 0&amp;2 \ 3&amp;0 \end{bmatrix} = -6$</td>
-</tr>
-</tbody>
-</table>
-<p><strong>克拉默法则</strong>：$x_i = \det(A_i(\vec{b})) / \det(A)$，其中 $A_i(\vec{b})$ 是 $A$ 的第 $i$ 列替换为 $\vec{b}$。</p>
-<hr />
-<h2>🧩 第六章 二次型：矩阵合同的综合应用漫谈线代：Section 6 — 二次型</h2>
-<p><strong>核心概念</strong></p>
-<ul>
-<li><strong>二次型</strong>：$Q(\vec{x}) = \vec{x}^T A \vec{x}$（$A$ 对称）。</li>
-<li><strong>合同变换</strong>：$B = P^T A P$，保持惯性指数 $(p,q)$（正/负特征值个数）。</li>
-</ul>
-<p><strong>标准化方法</strong></p>
-<ol>
-<li><strong>配方法</strong>（示例）：<br />
-$$
-Q = 2x^2 + 4xy + 2y^2 + 4xz + z^2 = 2U^2 - 2V^2 + 2W^2 \quad (U=x+y+z, V=y+z, W=y).
-$$</li>
-<li><strong>正交变换法</strong>（特征值法）：
-<ul>
-<li>对 $A$ 正交对角化 $A = Q\Lambda Q^T$，令 $\vec{x} = Q\vec{y}$，则 $Q(\vec{x}) = \lambda_1 y_1^2 + \lambda_2 y_2^2 + \lambda_3 y_3^2$。</li>
-</ul>
-</li>
-</ol>
-<p><strong>正定判别</strong><br />
-$Q(\vec{x}) &gt; 0 \iff A$ 的特征值全正 $\iff$ 所有顺序主子式 $&gt;0$。</p>
-<blockquote>
-<p><strong>示例</strong>：<br />
-$f = kx_1^2 + 2x_2^2 - 2x_3^2 + 2m x_1 x_3$，由特征值和为1、积为-12得 $k=1, m=2$，正交变换后标准形 $2y_1^2 + 2y_2^2 - 3y_3^2$。</p>
-</blockquote>
-<hr />
-<h2>💎 总结：线性代数的统一框架</h2>
-<table>
-<thead>
-<tr>
-<th>概念</th>
-<th>代数意义</th>
-<th>几何意义</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>向量</td>
-<td>有序数组</td>
-<td>空间中的有向线段</td>
-</tr>
-<tr>
-<td>矩阵</td>
-<td>线性变换表示</td>
-<td>空间的旋转/伸缩/投影</td>
-</tr>
-<tr>
-<td>行列式</td>
-<td>可逆判据</td>
-<td>体积缩放因子</td>
-</tr>
-<tr>
-<td>特征值</td>
-<td>本征方向伸缩率</td>
-<td>变换的不动方向</td>
-</tr>
-<tr>
-<td>二次型</td>
-<td>二次齐次函数</td>
-<td>高维空间的二次曲面</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p><strong>贯穿始终的洞见</strong>：</p>
-<ul>
-<li><strong>列视角</strong>：矩阵是列向量的有序组合，矩阵乘法是列的线性组合。</li>
-<li><strong>秩</strong>：衡量变换后空间维度的标尺，串联零空间、列空间、特征值重数。</li>
-<li><strong>相似 vs 合同</strong>：
-<ul>
-<li>相似 $B=P^{-1}AP$ 保留特征值（同一变换不同基）；</li>
-<li>合同 $B=P^TAP$ 保留二次型惯性指数（同一二次型不同坐标）。</li>
-</ul>
-</li>
-</ul>
-</blockquote>
-]]></content:encoded>
-            <author>Aexplorer</author>
-        </item>
-        <item>
-            <title><![CDATA[📐 Strang 教授讲解的矩阵乘法（列运算法）]]></title>
-            <link>https://aexplorer1.github.io/posts/obsidian-linear-algebra-06/</link>
-            <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-linear-algebra-06/</guid>
-            <pubDate>Sun, 12 Oct 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[列视角思路总览 · 矩阵乘法的“行视角”理解法（Row Picture）]]></description>
-            <content:encoded><![CDATA[<p><em><strong>——by Aexplorer</strong></em></p>
-<h1>列视角思路总览</h1>
-<blockquote>
-<p><strong>矩阵乘法 $AB$ 的第 $j$ 列，是 $A$ 的列向量按 $B$ 第 $j$ 列的系数加权求和。</strong></p>
-</blockquote>
-<hr />
-<h2>✏️ 示例：两个 $3 \times 3$ 矩阵相乘</h2>
-<p>定义两个矩阵：</p>
-<p>$$
-A = \begin{bmatrix}
-1 &amp; 0 &amp; 2 \
-2 &amp; 1 &amp; 0 \
-0 &amp; 3 &amp; 1
-\end{bmatrix}, \quad
-B = \begin{bmatrix}
-1 &amp; 2 &amp; 0 \
-0 &amp; -1 &amp; 4 \
-3 &amp; 1 &amp; 5
-\end{bmatrix}
-$$</p>
-<p>我们要计算：</p>
-<p>$$
-C = AB
-$$</p>
-<p><strong>列运算时：盯住右边矩阵，即B</strong>。</p>
-<hr />
-<h2>🧮 第一步：看 $B$ 的第一列</h2>
-<p>$$
-\vec{b}_1 = \begin{bmatrix} 1 \ 0 \ 3 \end{bmatrix}
-$$</p>
-<p>我们用这个向量告诉我们如何线性组合 $A$ 的三列：</p>
-<p>$$
-C_1 = 1 \cdot A_1 + 0 \cdot A_2 + 3 \cdot A_3
-$$</p>
-<p>即：</p>
-<p>$$
-C_1 = 1 \cdot
-\begin{bmatrix} 1 \ 2 \ 0 \end{bmatrix}</p>
-<ul>
-<li>3 \cdot
-\begin{bmatrix} 2 \ 0 \ 1 \end{bmatrix}
-=
-\begin{bmatrix} 1 \ 2 \ 0 \end{bmatrix}</li>
-<li></li>
-</ul>
-<h1>\begin{bmatrix} 6 \ 0 \ 3 \end{bmatrix}</h1>
-<p>\begin{bmatrix} 7 \ 2 \ 3 \end{bmatrix}
-$$</p>
-<hr />
-<h2>🧮 第二步：看 $B$ 的第二列</h2>
-<p>$$
-\vec{b}_2 = \begin{bmatrix} 2 \ -1 \ 1 \end{bmatrix}
-$$</p>
-<p>对应线性组合：</p>
-<p>$$
-C_2 = 2 \cdot A_1 - 1 \cdot A_2 + 1 \cdot A_3
-$$</p>
-<p>计算：</p>
-<p>$$
-\begin{aligned}
-2 \cdot A_1 &amp;= \begin{bmatrix} 2 \ 4 \ 0 \end{bmatrix} \
--1 \cdot A_2 &amp;= \begin{bmatrix} 0 \ -1 \ -3 \end{bmatrix} \
-1 \cdot A_3 &amp;= \begin{bmatrix} 2 \ 0 \ 1 \end{bmatrix}
-\end{aligned}
-$$</p>
-<p>相加得：</p>
-<p>$$
-C_2 = \begin{bmatrix} 4 \ 3 \ -2 \end{bmatrix}
-$$</p>
-<hr />
-<h2>🧮 第三步：看 $B$ 的第三列</h2>
-<p>$$
-\vec{b}_3 = \begin{bmatrix} 0 \ 4 \ 5 \end{bmatrix}
-$$</p>
-<p>对应线性组合：</p>
-<p>$$
-C_3 = 0 \cdot A_1 + 4 \cdot A_2 + 5 \cdot A_3
-$$</p>
-<p>计算：</p>
-<h1>$$
-C_3 =
-\begin{bmatrix} 0 \ 4 \ 12 \end{bmatrix}
-+
-\begin{bmatrix} 10 \ 0 \ 5 \end{bmatrix}</h1>
-<p>\begin{bmatrix} 10 \ 4 \ 17 \end{bmatrix}
-$$</p>
-<hr />
-<h2>✅ 最终结果矩阵</h2>
-<p>$$
-AB = C =
-\begin{bmatrix}
-7 &amp; 4 &amp; 10 \
-2 &amp; 3 &amp; 4 \
-3 &amp; -2 &amp; 17
-\end{bmatrix}
-$$</p>
-<hr />
-<h2>📌 总结</h2>
-<ul>
-<li>每一列 $\vec{b}_j$ 告诉你该怎么组合 $A$ 的列；</li>
-<li>把 $A$ 的列当“材料”，$B$ 的列当“配方”；</li>
-<li>用 $B$ 的每一列，对 $A$ 的所有列做线性组合，就得到结果矩阵的每一列。</li>
-</ul>
-<hr />
-<hr />
-<h1>矩阵乘法的“行视角”理解法（Row Picture）</h1>
-<hr />
-<h2>🎯 核心思想</h2>
-<blockquote>
-<p><strong>结果矩阵 $C = AB$ 的第 $i$ 行，是 $A$ 的第 $i$ 行 与 $B$ 的每一列做点积所得。</strong></p>
-</blockquote>
-<hr />
-<h2>✏️ 示例：两个 $3 \times 3$ 矩阵相乘</h2>
-<p>设：</p>
-<p>$$
-A = \begin{bmatrix}
-1 &amp; 0 &amp; 2 \
-2 &amp; 1 &amp; 0 \
-0 &amp; 3 &amp; 1
-\end{bmatrix}, \quad
-B = \begin{bmatrix}
-1 &amp; 2 &amp; 0 \
-0 &amp; -1 &amp; 4 \
-3 &amp; 1 &amp; 5
-\end{bmatrix}
-$$</p>
-<p>我们要计算：</p>
-<p>$$
-C = AB
-$$
-<strong>行运算时：盯住左边矩阵，即A</strong>。</p>
-<hr />
-<h3>步骤1：计算 $C$ 的第一行</h3>
-<p>$A$ 的第一行 $A_{1*} = \begin{bmatrix} 1 &amp; 0 &amp; 2 \end{bmatrix}$<br />
-$C$ 的第一行为 $B$ 的行向量的线性组合：
-$$
-\begin{aligned}
-C_{1*} &amp;= 1 \cdot B_{1*} + 0 \cdot B_{2*} + 2 \cdot B_{3*} \
-&amp;= 1 \cdot \begin{bmatrix} 1 &amp; 2 &amp; 0 \end{bmatrix} + 2 \cdot \begin{bmatrix} 3 &amp; 1 &amp; 5 \end{bmatrix} \
-&amp;= \begin{bmatrix} 1 &amp; 2 &amp; 0 \end{bmatrix} + \begin{bmatrix} 6 &amp; 2 &amp; 10 \end{bmatrix} \
-&amp;= \begin{bmatrix} 7 &amp; 4 &amp; 10 \end{bmatrix}
-\end{aligned}
-$$</p>
-<h3>步骤2：计算 $C$ 的第二行</h3>
-<p>$A$ 的第二行 $A_{2*} = \begin{bmatrix} 2 &amp; 1 &amp; 0 \end{bmatrix}$<br />
-$$
-\begin{aligned}
-C_{2*} &amp;= 2 \cdot B_{1*} + 1 \cdot B_{2*} + 0 \cdot B_{3*} \
-&amp;= 2 \cdot \begin{bmatrix} 1 &amp; 2 &amp; 0 \end{bmatrix} + 1 \cdot \begin{bmatrix} 0 &amp; -1 &amp; 4 \end{bmatrix} \
-&amp;= \begin{bmatrix} 2 &amp; 4 &amp; 0 \end{bmatrix} + \begin{bmatrix} 0 &amp; -1 &amp; 4 \end{bmatrix} \
-&amp;= \begin{bmatrix} 2 &amp; 3 &amp; 4 \end{bmatrix}
-\end{aligned}
-$$</p>
-<h3>步骤3：计算 $C$ 的第三行</h3>
-<p>$A$ 的第三行 $A_{3*} = \begin{bmatrix} 0 &amp; 3 &amp; 1 \end{bmatrix}$<br />
-$$
-\begin{aligned}
-C_{3*} &amp;= 0 \cdot B_{1*} + 3 \cdot B_{2*} + 1 \cdot B_{3*} \
-&amp;= 3 \cdot \begin{bmatrix} 0 &amp; -1 &amp; 4 \end{bmatrix} + 1 \cdot \begin{bmatrix} 3 &amp; 1 &amp; 5 \end{bmatrix} \
-&amp;= \begin{bmatrix} 0 &amp; -3 &amp; 12 \end{bmatrix} + \begin{bmatrix} 3 &amp; 1 &amp; 5 \end{bmatrix} \
-&amp;= \begin{bmatrix} 3 &amp; -2 &amp; 17 \end{bmatrix}
-\end{aligned}
-$$</p>
-<hr />
-<h2>结果验证</h2>
-<p>$$
-C = \begin{bmatrix}
-7 &amp; 4 &amp; 10 \
-2 &amp; 3 &amp; 4 \
-3 &amp; -2 &amp; 17
-\end{bmatrix}
-$$
-与列视角计算结果一致。</p>
-<hr />
-<hr />
-<h2>行视角与列视角的数学对偶性</h2>
-<table>
-<thead>
-<tr>
-<th>特性</th>
-<th>列视角</th>
-<th>行视角</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>计算单元</strong></td>
-<td>$B$ 的列向量</td>
-<td>$A$ 的行向量</td>
-</tr>
-<tr>
-<td><strong>组合方式</strong></td>
-<td>$A$ 的列向量的线性组合</td>
-<td>$B$ 的行向量的线性组合</td>
-</tr>
-<tr>
-<td><strong>结果结构</strong></td>
-<td>$C$ 的列是 $\mathbb{R}^m$ 中的向量</td>
-<td>$C$ 的行是 $\mathbb{R}^p$ 中的余向量</td>
-</tr>
-<tr>
-<td><strong>代数操作</strong></td>
-<td>矩阵右乘向量</td>
-<td>矩阵左乘行向量</td>
-</tr>
-<tr>
-<td><strong>空间映射</strong></td>
-<td>$\text{col}(AB) \subseteq \text{col}(A)$</td>
-<td>$\text{row}(AB) \subseteq \text{row}(B)$</td>
-</tr>
-</tbody>
-</table>
-<p>这种对偶性反映了线性代数中列空间与行空间的对称关系，也是秩等式 $\text{rank}(A) = \text{rank}(A^T)$ 的深层体现。</p>
-<hr />
-]]></content:encoded>
-            <author>Aexplorer</author>
-        </item>
-        <item>
-            <title><![CDATA[设备驱动程序理解]]></title>
-            <link>https://aexplorer1.github.io/posts/obsidian-operating-systems-02/</link>
-            <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-operating-systems-02/</guid>
-            <pubDate>Sun, 12 Oct 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[设备驱动程序 是操作系统I/O系统的核心模块，负责 高层软件（如文件系统）与设备控制器之间的通信，将抽象的I/O请求（如 read、 write）转换为具体的硬件操作指令，并管理设备的运行状态。]]></description>
-            <content:encoded><![CDATA[<h4><strong>1. 设备驱动程序概述</strong></h4>
-<p><strong>设备驱动程序</strong>是操作系统I/O系统的核心模块，负责<strong>高层软件（如文件系统）与设备控制器之间的通信</strong>，将抽象的I/O请求（如<code>read</code>、<code>write</code>）转换为具体的硬件操作指令，并管理设备的运行状态。</p>
-<hr />
-<h4><strong>2. 设备驱动程序的功能</strong></h4>
-<ol>
-<li>
-<p><strong>抽象到具体的转换</strong></p>
-<ul>
-<li>将上层发来的<strong>抽象I/O请求</strong>转换为设备控制器能识别的<strong>具体操作序列</strong>。</li>
-<li><strong>示例</strong>：将逻辑盘块号转换为磁盘的物理地址（盘面、磁道、扇区）。</li>
-</ul>
-</li>
-<li>
-<p><strong>I/O请求的合法性校验</strong></p>
-<ul>
-<li>检查用户请求是否合法（如禁止从打印机读取数据）。</li>
-<li>验证设备是否支持当前操作（如以只读模式打开设备时拒绝写请求）。</li>
-</ul>
-</li>
-<li>
-<p><strong>设备状态管理</strong></p>
-<ul>
-<li>通过读取设备控制器的<strong>状态寄存器</strong>，判断设备是否就绪（空闲/忙碌）。</li>
-<li>若设备忙碌，将请求加入设备队列等待。</li>
-</ul>
-</li>
-<li>
-<p><strong>中断处理</strong></p>
-<ul>
-<li>响应设备控制器发来的<strong>中断请求</strong>，调用对应的中断处理程序。</li>
-<li><strong>示例</strong>：数据读取完成后触发中断，唤醒等待进程。</li>
-</ul>
-</li>
-<li>
-<p><strong>参数传递与设备初始化</strong></p>
-<ul>
-<li>向设备控制器传递操作参数（如波特率、数据格式）。</li>
-<li>设置设备的工作方式（如DMA传输模式）。</li>
-</ul>
-</li>
-</ol>
-<hr />
-<h4><strong>3. 设备驱动程序的特点</strong></h4>
-<table>
-<thead>
-<tr>
-<th><strong>特点</strong></th>
-<th><strong>说明</strong></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>与硬件紧密相关</strong></td>
-<td>不同类型的设备需要不同的驱动程序（如打印机与显示器驱动不同）。</td>
-<td></td>
-</tr>
-<tr>
-<td><strong>与I/O控制方式相关</strong></td>
-<td>支持中断驱动、DMA等I/O控制方式。</td>
-<td></td>
-</tr>
-<tr>
-<td><strong>部分用汇编语言实现</strong></td>
-<td>直接操作硬件寄存器，部分代码需用汇编编写（部分固化在ROM中）。</td>
-<td></td>
-</tr>
-<tr>
-<td><strong>可重入性</strong></td>
-<td>允许在未完成前被再次调用（需处理共享资源竞争问题）。</td>
-<td></td>
-</tr>
-<tr>
-<td><strong>分层设计</strong></td>
-<td>分为与设备无关层（通用逻辑）和与设备相关层（硬件操作）。</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h4><strong>4. 设备处理方式</strong></h4>
-<ol>
-<li>
-<p><strong>每类设备一个进程</strong></p>
-<ul>
-<li><strong>示例</strong>：为所有终端设备设置一个终端进程。</li>
-<li><strong>适用场景</strong>：大型系统，需要高并发管理。</li>
-</ul>
-</li>
-<li>
-<p><strong>全局I/O进程</strong></p>
-<ul>
-<li>系统设置一个I/O进程（或输入/输出分离进程）统一处理所有设备I/O操作。</li>
-<li><strong>优点</strong>：简化管理；<strong>缺点</strong>：可能成为性能瓶颈。</li>
-</ul>
-</li>
-<li>
-<p><strong>无专门进程，仅驱动程序</strong></p>
-<ul>
-<li>用户进程直接调用驱动程序完成I/O操作（当前主流方式）。</li>
-<li><strong>优点</strong>：灵活高效；<strong>缺点</strong>：需处理同步问题。</li>
-</ul>
-</li>
-</ol>
-<hr />
-<h4><strong>5. 设备驱动程序的处理流程</strong></h4>
-<ol>
-<li>
-<p><strong>抽象请求转具体操作</strong></p>
-<ul>
-<li>解析上层命令，转换为设备控制器寄存器能识别的指令（如磁盘寻址参数）。</li>
-</ul>
-</li>
-<li>
-<p><strong>校验请求合法性</strong></p>
-<ul>
-<li>检查请求是否与设备能力匹配（如禁止向只读设备写入）。</li>
-</ul>
-</li>
-<li>
-<p><strong>检查设备状态</strong></p>
-<ul>
-<li>读取状态寄存器，若设备“忙”则挂起请求；若“就绪”则继续。</li>
-</ul>
-</li>
-<li>
-<p><strong>传递参数</strong></p>
-<ul>
-<li>向控制器的寄存器写入控制参数（如波特率、DMA地址、传输长度）。</li>
-</ul>
-</li>
-<li>
-<p><strong>启动设备</strong></p>
-<ul>
-<li>发送启动命令至命令寄存器，设备开始执行操作。</li>
-<li><strong>后续动作</strong>：
-<ul>
-<li>驱动程序阻塞，等待中断唤醒（中断驱动方式）。</li>
-<li>设备控制器独立完成数据传输（DMA方式）。</li>
-</ul>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>中断处理</strong></p>
-<ul>
-<li>中断发生时，驱动程序处理结果（如读取数据或报告错误）。</li>
-</ul>
-</li>
-</ol>
-<hr />
-<h4><strong>6. 关键概念对比</strong></h4>
-<table>
-<thead>
-<tr>
-<th><strong>概念</strong></th>
-<th><strong>说明</strong></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>中断驱动</strong></td>
-<td>设备完成操作后通过中断通知CPU，适用于小数据量传输（如键盘输入）。</td>
-<td></td>
-</tr>
-<tr>
-<td><strong>DMA方式</strong></td>
-<td>设备控制器直接与内存交互，无需CPU干预，适合大数据块传输（如磁盘读写）。</td>
-<td></td>
-</tr>
-<tr>
-<td><strong>状态寄存器</strong></td>
-<td>存储设备当前状态（如就绪、忙碌、错误），驱动程序通过读取其值进行判断。</td>
-<td></td>
-</tr>
-<tr>
-<td><strong>命令寄存器</strong></td>
-<td>接收驱动程序发送的控制命令（如读、写、复位）。</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h4><strong>7. 总结</strong></h4>
-<ul>
-<li><strong>核心作用</strong>：实现硬件操作的抽象化，隔离上层软件与设备差异。</li>
-<li><strong>关键流程</strong>：请求转换→校验→状态检查→参数传递→启动设备→中断处理。</li>
-<li><strong>设计难点</strong>：硬件兼容性、中断竞争、同步与异步操作管理。</li>
-<li><strong>联系其他技术</strong>：
-<ul>
-<li>与<strong>缓冲池</strong>配合，减少I/O等待时间。</li>
-<li>通过<strong>SPOOLing技术</strong>实现设备虚拟化（如共享打印机）。</li>
-</ul>
-</li>
-</ul>
-<hr />
-<p><strong>复习提示</strong>：重点理解驱动程序如何<strong>桥接软硬件</strong>，掌握中断与DMA的工作机制，并结合实际场景（如磁盘读写、终端输入）分析处理流程。</p>
-]]></content:encoded>
-            <author>Aexplorer</author>
-        </item>
-        <item>
-            <title><![CDATA[连续随机变量函数分布 —— 定义法（CDF法）]]></title>
-            <link>https://aexplorer1.github.io/posts/obsidian-probability-02/</link>
-            <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-probability-02/</guid>
-            <pubDate>Sun, 12 Oct 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[例题描述 · 分布函数法（定义法）本质 · 本质小结]]></description>
-            <content:encoded><![CDATA[<h1>连续随机变量函数分布 —— 定义法（CDF法）</h1>
-<hr />
-<h2>一、例题描述</h2>
-<p>设随机变量 $X$ 的概率密度为：</p>
-<p>$$
-f_X(x)=
-\begin{cases}
-\frac12, &amp; -1&lt;x&lt;0,\
-\frac14, &amp; 0\le x&lt;2,\
-0, &amp; \text{其他}.
-\end{cases}
-$$</p>
-<p>令 $Y = X^2$，求 $Y$ 的概率密度 $f_Y(y)$。</p>
-<hr />
-<h2>二、分布函数法（定义法）本质</h2>
-<ol>
-<li><strong>目标</strong>：求 $F_Y(y)=P{Y\le y}$，再对 $y$ 求导得密度 $f_Y(y)=F_Y'(y)$。</li>
-<li><strong>核心思想</strong>：把关于 $Y$ 的事件“拉回”到 $X$ 轴上，用已有的 $f_X(x)$ 做积分：</li>
-</ol>
-<p>$$
-F_Y(y)
-= P{g(X)\le y}
-= \int_{{x: g(x)\le y}} f_X(x),dx.
-$$</p>
-<ol>
-<li>
-<p><strong>可视化理解</strong>：</p>
-<ul>
-<li>在 $y=g(x)$ 曲线上画水平线 $y=y_0$；</li>
-<li>看这条线以下的图像映射到 $x$ 轴上的哪些区域；</li>
-<li>用 $f_X(x)$ 在这些区间积分。</li>
-</ul>
-</li>
-<li>
-<p><strong>注意非单调情形</strong>：</p>
-<ul>
-<li>若 $g(x)$ 非单调（如 $g(x)=x^2$），则需分段求解；</li>
-<li>解 $g(x)=y$ 得到多根，结合 $f_X(x)$ 的支持集筛选有效解。</li>
-</ul>
-</li>
-</ol>
-<hr />
-<h2>三、步骤详解（以 $Y = X^2$ 为例）</h2>
-<ol>
-<li>
-<p>写出分布函数：
-$$
-F_Y(y) = P(Y \le y) = P(X^2 \le y)
-$$</p>
-</li>
-<li>
-<p>解不等式 $X^2 \le y$：</p>
-<ul>
-<li>等价于 $-\sqrt y \le X \le \sqrt y$；</li>
-<li>结合 $X$ 的支持集 $(-1,0)\cup[0,2)$，对不同 $y$ 分段讨论。</li>
-</ul>
-</li>
-</ol>
-<hr />
-<h3>（1）当 $y&lt;0$ 时：</h3>
-<p>无解，$F_Y(y) = 0$。</p>
-<hr />
-<h3>（2）当 $0 \le y &lt; 1$ 时：</h3>
-<p>两个根都在支持集内：</p>
-<p>$$
-F_Y(y) = P(-\sqrt y \le X \le \sqrt y)
-= \int_{-\sqrt y}^0 \frac12,dx + \int_0^{\sqrt y} \frac14,dx
-= \frac12 \sqrt y + \frac14 \sqrt y
-= \frac34 \sqrt y
-$$</p>
-<hr />
-<h3>（3）当 $1 \le y &lt; 4$ 时：</h3>
-<p>$-\sqrt y &lt; -1$ 不在支持中，只保留正根：</p>
-<p>$$
-F_Y(y) = P(0 \le X \le \sqrt y)
-= \int_0^{\sqrt y} \frac14,dx
-= \frac14 \sqrt y
-$$</p>
-<hr />
-<h3>（4）当 $y \ge 4$ 时：</h3>
-<p>整个支持区间都被覆盖：</p>
-<p>$$
-F_Y(y) = 1
-$$</p>
-<hr />
-<h2>四、汇总 $F_Y(y)$ 表达式</h2>
-<p>$$
-F_Y(y) =
-\begin{cases}
-0, &amp; y &lt; 0, \\
-\frac34 \sqrt y, &amp; 0 \le y &lt; 1, \\
-\frac14 \sqrt y, &amp; 1 \le y &lt; 4, \\
-1, &amp; y \ge 4.
-\end{cases}
-$$</p>
-<hr />
-<h2>五、求概率密度函数 $f_Y(y)$</h2>
-<p>$$
-f_Y(y) = \frac{d}{dy}F_Y(y)
-= \begin{cases}
-\frac{3}{8\sqrt y}, &amp; 0 &lt; y &lt; 1, \\
-\frac{1}{8\sqrt y}, &amp; 1 &lt; y &lt; 4, \\
-0, &amp; \text{其他}.
-\end{cases}
-$$</p>
-<hr />
-<h2>六、本质小结</h2>
-<p>本质上是在把原来由 $f_X(x)$ 刻画的“概率微元”</p>
-<p>$$
-f_X(x),dx
-$$</p>
-<p>通过映射</p>
-<p>$$
-y = g(x)
-$$</p>
-<p>“搬运”到 $y$ 轴上，变成</p>
-<p>$$
-f_Y(y),dy
-$$</p>
-<p>——只是中间要经过两步：</p>
-<hr />
-<h3>1. <strong>拉回事件</strong></h3>
-<p>$$
-F_Y(y)=P{Y\le y}
-=P{g(X)\le y}
-=\int_{{x:g(x)\le y}} f_X(x),dx.
-$$</p>
-<p>这一步把“在 $y$ 轴上看 $Y\le y$”的事件，转换成“在 $x$ 轴上 $g(x)\le y$”的区间积分。</p>
-<hr />
-<h3>2. <strong>求密度</strong></h3>
-<p>$$
-f_Y(y)
-=\frac{d}{dy}F_Y(y),
-$$</p>
-<p>或者更快捷地用 Jacobian 公式：</p>
-<p>$$
-f_Y(y)
-=\sum_{x_i:g(x_i)=y}\frac{f_X(x_i)}{\bigl|g'(x_i)\bigr|}.
-$$</p>
-<hr />
-<p>所以，你的理解很到位 —— 我们只是把原来的概率密度“按 $g$”搬到新的坐标系里，但为了保证“概率不变”，中间要把事件预像找出来（CDF法），或者算上局部伸缩因子（Jacobian法）。</p>
-<hr />
-<blockquote>
-<p>✅ 提示：此法适用于所有连续随机变量的函数变换问题，尤其当函数 $g(x)$ 非单调时更应优先使用定义法。</p>
-</blockquote>
-]]></content:encoded>
-            <author>Aexplorer</author>
-        </item>
-        <item>
-            <title><![CDATA[例题]]></title>
-            <link>https://aexplorer1.github.io/posts/obsidian-probability-03/</link>
-            <guid isPermaLink="false">https://aexplorer1.github.io/posts/obsidian-probability-03/</guid>
-            <pubDate>Sun, 12 Oct 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[记号与直观说明 · 条件概率（利用指数分布的无记忆性） · 泊松分布 —— 定义与常用公式]]></description>
-            <content:encoded><![CDATA[<h1>例题</h1>
-<blockquote>
-<p><strong>题目</strong>：假设大型设备在任意长度为 $t$ 的时间内发生故障的次数 $N(t)$ 服从参数为 $\lambda$ 的泊松过程（速率为 $\lambda$）。<br />
-(1) 求相邻两次故障之间时间间隔 $T$ 的分布函数 $F_T(t)$。<br />
-(2) 若设备已经无故障工作 $8$ 小时，继续无故障运行 $10$ 小时的条件概率是多少？</p>
-</blockquote>
-<hr />
-<h2>记号与直观说明</h2>
-<ul>
-<li>
-<p>$N(t)$：时间区间 $(0,t]$ 内故障的个数，已知 $N(t)\sim\operatorname{Poisson}(\lambda t)$。</p>
-</li>
-<li>
-<p>$T$：相邻两次故障的时间间隔（从某一时刻起到下一次故障的等待时间）。</p>
-</li>
-</ul>
-<hr />
-<h2>（1）求 $T$ 的分布函数 $F_T(t)$</h2>
-<ol>
-<li>
-<p>事件等价：<br />
-$${T&gt;t}\Longleftrightarrow{\text{在 }(0,t]\ \text{内没有故障}}={N(t)=0}.$$</p>
-</li>
-<li>
-<p>因为 $N(t)\sim\operatorname{Poisson}(\lambda t)$，所以<br />
-$$P(T&gt;t)=P{N(t)=0}=e^{-\lambda t},\qquad t\ge0.$$</p>
-</li>
-<li>
-<p>因而分布函数为<br />
-$$F_T(t)=P(T\le t)=\begin{cases}0,&amp;t&lt;0,\[4pt]1-e^{-\lambda t},&amp;t\ge0,\end{cases}$$<br />
-即 $T\sim\operatorname{Exp}(\lambda)$（指数分布，参数 $\lambda$）。</p>
-</li>
-</ol>
-<hr />
-<h2>（2）条件概率（利用指数分布的无记忆性）</h2>
-<p>指数分布的无记忆性：<br />
-$$P(T&gt;s+t\mid T&gt;s)=P(T&gt;t),\qquad s,t\ge0.$$<br />
-因此当设备已无故障工作 $8$ 小时时，继续无故障 $10$ 小时的条件概率为<br />
-$$<br />
-\begin{aligned}<br />
-P(\text{再无故障 10 小时}\mid\text{已无故障 8 小时})  \
-=P(T&gt;8+10\mid T&gt;8)<br />
-=P(T&gt;10)\ =1-P(T\leq10) \
-=e^{-\lambda\cdot 10}.<br />
-\end{aligned}<br />
-$$</p>
-<hr />
-<h2>备注</h2>
-<p>计数分布：<br />
-$$P{N(t)=k}=\frac{(\lambda t)^k}{k!}e^{-\lambda t},\qquad k=0,1,2,\dots$$</p>
-<p>两种常见推导（可选写入答案加分）：</p>
-<ul>
-<li><strong>二项→泊松极限法</strong>（直观）<br />
-将 $[0,t]$ 划分为 $n$ 段，每段长度 $\Delta=t/n$。令每段内发生 1 次故障的概率约为 $p=\lambda\Delta=\lambda t/n$（短段发生多次为高阶小量可忽略）。于是<br />
-$$N(t)\approx\operatorname{Bin}\big(n,p\big).$$<br />
-当 $n\to\infty$，$p\to0$ 且 $np=\lambda t$ 固定时，二项分布极限为泊松分布：<br />
-$$\lim_{n\to\infty}\binom{n}{k}p^k(1-p)^{n-k}=\frac{(\lambda t)^k}{k!}e^{-\lambda t}.$$</li>
-</ul>
-<hr />
-<h1>泊松分布的本质理解与补充</h1>
-<h2>泊松分布 —— 定义与常用公式</h2>
-<p><strong>定义（概率质量函数）</strong><br />
-若随机变量 $X$ 表示单位时间（或单位空间）内发生某类稀疏独立事件的次数，参数 $\lambda&gt;0$ 表示平均发生率，则称 $X$ 服从参数为 $\lambda$ 的泊松分布，记作<br />
-$$X\sim\operatorname{Poisson}(\lambda).$$<br />
-其概率质量函数（PMF）为<br />
-$$<br />
-P(X=k)=\frac{\lambda^k}{k!}e^{-\lambda},\qquad k=0,1,2,\dots<br />
-$$</p>
-<p><strong>累积分布函数（CDF）</strong><br />
-$$<br />
-F_X(x)=P(X\le x)=\sum_{k=0}^{\lfloor x\rfloor}\frac{\lambda^k}{k!}e^{-\lambda}.<br />
-$$</p>
-<p><strong>数学期望与方差</strong><br />
-$$\mathbb{E}[X]=\lambda,\qquad \operatorname{Var}(X)=\lambda.$$</p>
-<p><strong>概率生成函数（PGF） / 矩母函数（MGF） / 特征函数</strong><br />
-$$G_X(s)=\mathbb{E}[s^X]=\exp\big(\lambda(s-1)\big),\quad s\in\mathbb{R}.$$<br />
-$$M_X(t)=\mathbb{E}[e^{tX}]=\exp\big(\lambda(e^{t}-1)\big).$$<br />
-$$\varphi_X(t)=\mathbb{E}[e^{itX}]=\exp\big(\lambda(e^{it}-1)\big).$$</p>
-<p><strong>重要性质（要点）</strong></p>
-<ul>
-<li>
-<p>支持：$k=0,1,2,\dots$。</p>
-</li>
-<li>
-<p>加法性：若 $X\sim\operatorname{Poisson}(\lambda_1)$，$Y\sim\operatorname{Poisson}(\lambda_2)$ 且独立，则 $X+Y\sim\operatorname{Poisson}(\lambda_1+\lambda_2)$.</p>
-</li>
-<li>
-<p>稀疏极限（常用近似）：当 $n\to\infty,\ p\to0$ 且 $np\to\lambda$ 时，<br />
-$$\operatorname{Bin}(n,p)\xrightarrow{d}\operatorname{Poisson}(\lambda).$$</p>
-</li>
-<li>
-<p>与泊松过程的关系：若事件随时间为速率 $\lambda$ 的泊松过程，则在时长 $t$ 的区间内事件数 $N(t)\sim\operatorname{Poisson}(\lambda t)$；相邻到达间隔服从指数分布 $\operatorname{Exp}(\lambda)$（注意：<strong>无记忆性</strong>是指数分布的性质，而非泊松计数的直接性质）。</p>
-</li>
-</ul>
-<h2>一、两种等价刻画（核心）</h2>
-<ul>
-<li>
-<p><strong>计数视角（Poisson）</strong>：在任意长度为 $t$ 的时间窗内，事件次数 $N(t)\sim\operatorname{Poisson}(\lambda t)$；不重叠区间独立（Independent increments），且均值、方差均为 $\lambda t$。</p>
-</li>
-<li>
-<p><strong>间隔视角（Exponential）</strong>：相邻事件之间的时间间隔独立同分布，服从指数分布 $T\sim\operatorname{Exp}(\lambda)$。<br />
-两者等价地刻画同一个泊松过程（这是理解题目中 $T$ 与 $N(t)$ 关系的关键）。</p>
-</li>
-</ul>
-<h2>二、二项分布近似泊松</h2>
-<p><strong>结论</strong>（常用近似条件）：当试验次数 $n$ 很大、单次成功概率 $p$ 很小、且 $np=\lambda$（有限常数）时，<br />
-$$\operatorname{Bin}(n,p)\approx\operatorname{Poisson}(\lambda),$$<br />
-即<br />
-$$\lim_{n\to\infty}\binom{n}{k}p^k(1-p)^{n-k}=\frac{\lambda^k}{k!}e^{-\lambda}.$$</p>
-<p>**证明要点：</p>
-<ul>
-<li>
-<p>写出二项项：<br />
-$$\binom{n}{k}p^k(1-p)^{n-k}<br />
-=\frac{n!}{k!(n-k)!}\Big(\frac{np}{n}\Big)^k\Big(1-\frac{np}{n}\Big)^{n-k}.$$</p>
-</li>
-<li>
-<p>令 $np=\lambda$，并做 $n\to\infty$ 的极限，利用<br />
-$$\frac{n!}{(n-k)!}\sim n^k\quad (n\to\infty),\qquad \Big(1-\frac{\lambda}{n}\Big)^n\to e^{-\lambda},$$<br />
-得到右端 $\frac{\lambda^k}{k!}e^{-\lambda}$。<br />
-（考试写法：强调 $n\to\infty$ 时组合项收敛为 $n^k/k!$，并使用 $(1-\lambda/n)^n\to e^{-\lambda}$。）</p>
-</li>
-</ul>
-<p><strong>与教材图中语句对应</strong>：把单位时间段分为 $n$ 个小单元，每单元发生事件的概率很小且相互独立 → 总发生次数近似二项 → 极限为泊松。此为泊松“稀疏独立事件的极限定律”。</p>
-<h2>三、指数分布的无记忆性</h2>
-<ul>
-<li>
-<p>指数分布满足：对任意 $s,t\ge0$，<br />
-$$P(T&gt;s+t\mid T&gt;s)=\frac{P(T&gt;s+t)}{P(T&gt;s)}=e^{-\lambda t}=P(T&gt;t).$$</p>
-</li>
-<li>
-<p><strong>唯一性</strong>：只有指数分布具有无记忆性（考研理论题中常提到）。</p>
-</li>
-<li>
-<p><strong>应用</strong>：在条件概率题中（例题第（2）问），已过去时间不改变未来的生存概率。</p>
-</li>
-</ul>
-<h2>四、重要性质速记</h2>
-<ul>
-<li>
-<p><strong>均值 = 方差 = $\lambda t$</strong>（刻画平均速率与波动）。</p>
-</li>
-<li>
-<p><strong>独立增量（Independent increments）</strong>：不重叠时间区间内的计数相互独立。</p>
-</li>
-<li>
-<p><strong>可加性（Additivity）</strong>：若两个独立泊松过程速率分别为 $\lambda_1,\lambda_2$，其叠加仍为泊松，速率为 $\lambda_1+\lambda_2$。</p>
-</li>
-<li>
-<p><strong>稀疏独立来源</strong>：适用于“单位时间内概率很小且相互独立的突发事件”的建模。</p>
-</li>
-<li>
-<p><strong>间隔的无记忆性</strong>：指数分布唯一具有无记忆性（在条件概率题中经常被考查）。注意：无记忆性是关于 <em>间隔</em> 的性质，而不是计数的直接性质。</p>
-</li>
-</ul>
-<h2>五、建模判断准则</h2>
-<p>当下列条件近似成立时，可选用泊松模型：</p>
-<ol>
-<li>
-<p>事件在短时间内发生概率很小（稀疏）；</p>
-</li>
-<li>
-<p>不重叠时间段内事件数相互独立（或近似独立）；</p>
-</li>
-<li>
-<p>速率在观测窗口内近似恒定（平稳性）或可分段恒定；</p>
-</li>
-<li>
-<p>单位极小区间内同时发生两次以上的概率可以忽略。</p>
-</li>
-</ol>
-<p>若满足，计数用 $\operatorname{Poisson}(\lambda\cdot\text{length})$，相邻间隔用 $\operatorname{Exp}(\lambda)$。</p>
-<hr />
-<h1>小例子（直观）</h1>
-<ul>
-<li>
-<p>若 $\lambda=0.1$（每小时平均 0.1 次故障），则 10 小时无故障概率为 $e^{-0.1\times10}=e^{-1}\approx0.3679$。</p>
-</li>
-<li>
-<p>若把 10 小时分为 1000 个小段，用二项近似：$n=1000,p=0.0001,np=0.1$，则 $\operatorname{Bin}(1000,0.0001)\approx\operatorname{Poisson}(0.1)$。</p>
-</li>
-</ul>
-<hr />
 ]]></content:encoded>
             <author>Aexplorer</author>
         </item>

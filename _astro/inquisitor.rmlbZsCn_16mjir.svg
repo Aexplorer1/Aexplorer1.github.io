@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="762" viewBox="0 0 200 254">
+  <title>宗教大法官，塞维利亚的夜</title>
+  <defs>
+    <pattern id="wall" width="3.6" height="3.6" patternUnits="userSpaceOnUse">
+      <path d="M0 3.6 3.6 0" stroke="#b8794e" stroke-width=".75"/>
+    </pattern>
+    <pattern id="light" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M0 1h3" stroke="#2c2925" stroke-width=".8"/>
+    </pattern>
+  </defs>
+  <path fill="#232423" d="M0 0h200v254H0z"/>
+  <!-- Vault and iron door. -->
+  <path fill="url(#wall)" d="M28 183V88a88 88 0 0 1 176 0v95h-19V88a69 69 0 1 0-138 0v95z"/>
+  <g stroke="#c39b67" stroke-width=".9" fill="none">
+    <path d="M45 181V89a71 71 0 0 1 142 0v92M56 181V89a60 60 0 0 1 120 0v92M29 91H0m30-32L0 52m45-17L11 4m49 16L43-2m111 9 9-12m20 33 19-13"/>
+    <path d="M111 28 108 6h16l-3 22ZM80 39 69 23m-9 39-18-8m108-15 11-16m11 39 18-8M48 94h135"/>
+  </g>
+  <path d="M62 187V90a54 54 0 1 1 108 0v97Z" fill="#245264"/>
+  <circle cx="132" cy="74" r="18" fill="#f0d79d"/>
+  <path d="M125 52v8m-4-4h8m-28 19h4m-2-2v4m51 6h4m-2-2v4" stroke="#efddbd" stroke-width=".9"/>
+  <path d="M62 135V97l24 6 6-8 14 12 20 5 11-9 21 9 12-4v32Z" fill="#bc7045"/>
+  <path fill="#172b32" d="M62 184v-64l19-7 15 4 13-7 9 6 13-2 10 6V94h-2l4-6 4-2 3-9 3 9 4 2 4 6h-2v25l11-6v72Z"/>
+  <path fill="#ecce91" d="M145 101a1.7 2.5 0 0 1 3.4 0v5H145zm7 0a1.7 2.5 0 0 1 3.4 0v5H152zm-24 25h3v6h-3zm7 2h2v5h-2zm-44-5h3v8h-3zm71 8h2v5h-2z"/>
+  <path d="m21 75 55 16v101l-55 24Z" fill="#352c27" stroke="#b38559" stroke-width="1.4"/>
+  <path d="m23 81 48 13v94l-48 21Z" fill="url(#wall)"/>
+  <path d="m19 99 57 8v7l-57-6zm0 62 57-6v7l-57 8Z" fill="#202323"/>
+  <path d="M71 95v94m-8-97v99" stroke="#201f1f" fill="none" stroke-width="2"/>
+  <path d="M78 182q34-7 92 0l30 70H0Z" fill="#c3824d"/>
+  <path d="M97 182h59l33 72H26Z" fill="#edd29c"/>
+  <path d="M109 181h18l28 73H44Z" fill="url(#light)"/>
+  <path d="M64 196h118M45 215h148M7 244h193m-65-29 3 30m-56-47-15 17" stroke="#2c2925" fill="none" stroke-width="1.3"/>
+  <!-- The prisoner walking into the night, and his long shadow. -->
+  <path fill="#192a2d" d="M109 182h10l45 72H84l20-49z"/>
+  <path fill="#e9d5aa" d="M103 177v8l6-1 2-9m6 4 4 5 5-1-3-7"/>
+  <path d="M108 105q-4-17 5-19 11-1 10 19" fill="#222222" stroke="#d4ae71" stroke-width="1.2"/>
+  <path d="M103 108 95 148l6 2 4-10-6 37q13 5 29 0l-4-38 5 7 2-9-6-30-11-6Z" fill="#f1e4c6"/>
+  <path fill="#907c62" d="m104 115-4 31 5-15-3 37 10-42-5 43 14-44-4 38 8 10-4-29 2-32-10 13Z"/>
+  <path d="M105 107q9 12 19-1m-15 60-2 11" stroke="#725442" fill="none"/>
+  <path fill="#242626" d="M106 104q1-14 7-16 6-1 7 10l4 12-8-4q-7 4-12 3Z"/>
+  <!-- The old cardinal in profile. A key is still suspended in his hand. -->
+  <path d="M0 229 22 224l43 5 48 25H0Z" fill="#181d1e"/>
+  <path fill="#c05235" d="M0 227 9 139l8-28 17-15 13 5 12 22 8 49-11 2 13 59q-30 10-69-6Z"/>
+  <path fill="#802f27" d="m11 140 22-31 7 36-19 80L7 230Z"/>
+  <path fill="#262424" d="M0 216 11 141l12-13-14 85 18-57-10 68 31-75-11 61 19-37 9 52-26 6-39-4Z"/>
+  <path d="m13 130 26 4 18-9m-47 97 23-74-8 69m13-4 11-36" stroke="#d17a46" stroke-width="1.2" fill="none"/>
+  <path fill="#eed7ac" d="m30 95-3-16q1-17 14-18 17 1 18 21l6 9-6 1-2 12-8 2v8Z"/>
+  <path d="M27 92q-8-17 0-25 7-9 18-7l13 12-18-2 10 8-5 9 5 10 10-2q1 17-9 25l-11-16Z" fill="#afa083"/>
+  <path d="M26 90q-9-21 12-29l8 3-12 9 8 7-3 11 10 13 4 15-18-17Z" fill="#332e28"/>
+  <path d="m49 79 10 2-6 3Zm10 12-5 3 5-1-4 3 6-1Z" fill="#2d2824"/>
+  <path d="M24 69q6-17 23-11l9 9Z" fill="#bd472e"/>
+  <path d="M51 130 44 151l19-7 8 10-11 11-14 5-15-15Z" fill="#ae402d"/>
+  <path d="M49 124 34 153l9 12m-5-7 24-9" fill="none" stroke="#df8051" stroke-width="1.1"/>
+  <path fill="#dfb883" d="m61 144 11-6 9 1 4 5-6 4-6-2-5 7Z"/>
+  <path stroke="#f1cd81" stroke-width="1.8" fill="none" d="M80 145a4 4 0 1 0 .1 0m0 8v15h6v-3h-4"/>
+</svg>
