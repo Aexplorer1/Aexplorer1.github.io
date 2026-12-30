@@ -1067,15 +1067,6 @@ html.dark .entry-stage {
   transition: opacity 180ms ease-out;
 }
 .field-map__connections [data-field-thread].is-linked { opacity: .73; }
-@media (prefers-reduced-motion: no-preference) {
-  .field-map__connections [data-field-thread].is-linked {
-    animation: follow-thread 600ms var(--site-ease);
-  }
-  @keyframes follow-thread {
-    from { stroke-dashoffset: -35; }
-    to { stroke-dashoffset: 0; }
-  }
-}
 .field-map__connections :is([data-field-rails], [data-field-spine]) { display: none; }
 
 .field-map__labels {
@@ -1259,26 +1250,75 @@ html.dark .entry-stage {
   transform: translate(-50%, 0);
 }
 
-.home-scene--map-visible .field-card__media {
-  animation: field-media-float 6s ease-in-out 1;
-}
+/* Keep the anchors, labels and line endpoints fixed. Only their prints drift. */
+.field-map__zoom button[data-field-motion], .field-map__pulse { display:none; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion-ready]:not([data-static-field]) .field-map__zoom button[data-field-motion] {
+    display:inline-grid;
+    color:var(--site-muted);
+    margin-right:4px;
+  }
+  .field-map:not([data-paused]) .play-mark,
+  .field-map[data-paused] .pause-mark { display:none; }
 
-.home-scene--map-visible .field-card:nth-child(3n + 1) .field-card__media {
-  animation-delay: -2.2s;
-}
-
-.home-scene--map-visible .field-card:nth-child(3n + 2) .field-card__media {
-  animation-delay: -4.6s;
-}
-
-@keyframes field-media-float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
+  [data-stage="map"]:not([data-static-field]) .home-scene--graph-ready .field-map:not([data-paused],[data-background]) {
+    --field-play: running;
+  }
+  .home-scene--map-visible .field-card__media {
+    --lift: clamp(3px, .48cqh, 4.5px);
+    --sway: 1.65px;
+    animation: field-media-float var(--period,7.5s) ease-in-out var(--phase,0s) infinite;
+    animation-play-state: var(--field-play,paused);
+  }
+  .field-card:nth-child(3n + 1) { --phase:-2.2s; --period:8.3s; }
+  .field-card:nth-child(3n + 2) { --phase:-4.6s; --period:6.8s; }
+  .field-card:nth-child(5n) { --phase:-1.2s; --period:9s; }
+  .home-scene--map-visible .field-card--satellite .field-card__media {
+    --lift: 2.9px;
+    --sway: 1.25px;
+    animation-direction: reverse;
+  }
+  .home-scene--map-visible .field-card:nth-child(even) .field-card__media { --turn:-.5deg; }
+  .home-scene--map-visible .field-card:is(.is-linked,:focus-visible,:active) .field-card__media {
+    animation-play-state: paused;
+  }
+  @keyframes field-media-float {
+    0%, 100% { transform: translate3d(calc(-1 * var(--sway)),calc(-1 * var(--lift)),0) rotate(var(--turn,.5deg)); }
+    50% { transform: translate3d(var(--sway),calc(.5 * var(--lift)),0) rotate(calc(-1 * var(--turn,.5deg))); }
   }
 
-  50% {
-    transform: translate3d(0, -4px, 0) rotate(0.8deg);
+  /* Three dots travel together. Keep both ends clear of enlarged photos. */
+  @container scene (width >= 64rem) and (height >= 40.625rem) {
+    .home-scene--map-visible .field-map__pulse {
+      position:absolute;
+      display:block;
+      z-index:1;
+      width:4px;
+      height:4px;
+      margin:-2px;
+      border-radius:50%;
+      background:var(--site-accent);
+      box-shadow:0 0 0 3px color-mix(in srgb,var(--site-accent) 10%,transparent);
+      pointer-events:none;
+      animation: field-passage 4s ease-in-out var(--delay) infinite alternate;
+      animation-play-state:var(--field-play,paused);
+    }
+  }
+  @keyframes field-passage {
+    from { transform:translate3d(calc(var(--dx) * .47),calc(var(--dy) * .47),0); opacity:.65; }
+    to { transform:translate3d(calc(var(--dx) * .82),calc(var(--dy) * .82),0); opacity:.85; }
+  }
+
+  /* One dash and its gap occupy 5.5px. Move by whole repeats to loop cleanly. */
+  .home-scene--map-visible .field-map__connections [data-field-thread].is-linked,
+  .home-scene--map-visible .field-map__connections [data-field-spine] {
+    animation:follow-thread 2s linear infinite;
+    animation-play-state:var(--field-play,paused);
+  }
+  .home-scene--map-visible .field-map__connections [data-field-spine] { animation-duration:5s; }
+  @keyframes follow-thread { to { stroke-dashoffset:-22; } }
+  @container scene (width < 64rem) or (height < 40.625rem) {
+    .home-scene--map-visible .field-card__media { --lift:min(2.6px,.5cqh); --sway:.8px; }
   }
 }
 

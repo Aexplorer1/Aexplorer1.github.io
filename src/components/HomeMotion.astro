@@ -117,6 +117,33 @@ function initHomeMotion(resume?: { reading: boolean, indexTop: number }) {
   }
   setZoom(mapZoom)
 
+  // Pause at the current phase. The same pause preference survives a trip to an article.
+  const motionButton = fieldMap.querySelector<HTMLButtonElement>('[data-field-motion]')
+  if (motionButton && !reducedMotion) {
+    const preference = 'aexplorer:field-paused'
+    const pause = (paused: boolean) => {
+      fieldMap.toggleAttribute('data-paused', paused)
+      const label = paused ? '继续图谱动效' : '暂停图谱动效'
+      motionButton.setAttribute('aria-label', label)
+      motionButton.title = label
+    }
+    try {
+      pause(sessionStorage.getItem(preference) === '1')
+    }
+    catch {}
+    motionButton.addEventListener('click', () => {
+      const paused = !fieldMap.hasAttribute('data-paused')
+      pause(paused)
+      try {
+        sessionStorage.setItem(preference, paused ? '1' : '0')
+      }
+      catch {}
+    }, { signal })
+    const syncVisibility = () => fieldMap.toggleAttribute('data-background', document.hidden)
+    document.addEventListener('visibilitychange', syncVisibility, { signal })
+    syncVisibility()
+  }
+
   let orbit: ReturnType<typeof createFocusOrbit>
   const transition = gsap.timeline({
     paused: true,

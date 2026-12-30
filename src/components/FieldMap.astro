@@ -19,12 +19,13 @@ function compactPosition(index: number) {
   return `--node-order:${index};--wide-row:${Math.floor(index / 3)};--compact-x:${column ? 74 : 26}%;--compact-y:max(80px,${14 + row * 24}%);--wide-x:${17 + (index % 3) * 33}%;--wide-y:max(94px,${26 + Math.floor(index / 3) * 32}%)`
 }
 
+// The optional fifth value sets the phase of a travelling dot on that edge.
 const lineRoutes = [
   ['4', '16', '8', '22'],
   ['8', '22', '13', '35'],
   ['10', '42', '16', '29'],
   ['17', '61', '28', '48'],
-  ['20', '20', '28', '48'],
+  ['28', '48', '20', '20', '-0.6'],
   ['24', '29', '22', '14'],
   ['28', '48', '22', '72'],
   ['32', '80', '40', '66'],
@@ -51,12 +52,12 @@ const lineRoutes = [
   ['50', '17', '50', '26'],
   ['50', '26', '43', '34'],
   ['43', '34', '35', '43'],
-  ['43', '34', '59', '34'],
+  ['43', '34', '59', '34', '-3.2'],
   ['59', '34', '68', '27'],
   ['68', '27', '80', '21'],
   ['59', '34', '67', '47'],
   ['67', '47', '77', '38'],
-  ['67', '47', '82', '51'],
+  ['67', '47', '82', '51', '-5.9'],
   ['82', '51', '92', '45'],
   ['31', '36', '45', '20'],
   ['45', '20', '56', '17'],
@@ -97,6 +98,14 @@ const satelliteNodes = [
           <line data-field-path pathLength="1" x1={x1} y1={y1} x2={x2} y2={y2} />
         ))}
       </svg>
+
+      {lineRoutes.map(([x, y, u, v, delay]) => delay && (
+        <span
+          aria-hidden="true"
+          class="field-map__pulse"
+          style={`left:${x}%;top:${y}%;--dx:${Number(u) - Number(x)}cqw;--dy:${Number(v) - Number(y)}cqh;--delay:${delay}s`}
+        />
+      ))}
 
       <svg class="field-map__connections" fill="none" aria-hidden="true">
         <path data-field-thread />
@@ -188,7 +197,13 @@ const satelliteNodes = [
 
     <div class="field-map__controls">
       <span><a class="field-map__index" href="#index">文章索引 <span aria-hidden="true">↗</span></a></span>
-      <span class="field-map__zoom" aria-label="调整卡片大小">
+      <span class="field-map__zoom" role="group" aria-label="图谱显示">
+        <button type="button" data-field-motion aria-label="暂停图谱动效" title="暂停图谱动效">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor">
+            <path class="pause-mark" d="M4 2.5h2.5v11H4zm5.5 0H12v11H9.5z" />
+            <path class="play-mark" d="M4 2l10 6-10 6z" />
+          </svg>
+        </button>
         <span aria-hidden="true">zoom</span>
         <button type="button" data-field-zoom="in" aria-label="放大卡片" title="放大">+</button>
         <button type="button" data-field-zoom-value aria-live="polite" title="还原到 100%">100%</button>
